@@ -19,4 +19,4 @@ Start with the [walkthrough](tour.md) to see how LifeOS works on Windows and And
 
 Some feature documents record earlier versions. The [Mind](MIND.md), [Research](RESEARCH.md) and [older update](UPDATES.md) notes are historical. The current web portal handles sign-in and downloads. Use the native clients for the workspace.
 
-[Project overview](../README.md) · [Release notes](../CHANGELOG.md) · [2.8.0 file changes](changes-2.8.0.md)
+[Project overview](../README.md) · [Git history](https://github.com/mohabgabber/lifeos/commits/main/) · [2.8.0 file changes](changes-2.8.0.md)

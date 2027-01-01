@@ -2,11 +2,11 @@
 
 2027-01-01 · Mohab Gabber · [Contact](mailto:mohab.gabber@aktyvus.org)
 
-Server code and SQL live in `backend/`, native clients in `app/`, and the sign-in and download portal in `web/`. See the [backend file index](backend-files-2.8.0.md) for the complete Go and SQL move and [feature map](../backend/README.md) for package responsibilities. See the [release notes](../CHANGELOG.md) for the user-facing summary.
+Server code and SQL live in `backend/`, native clients in `app/`, and the sign-in and download portal in `web/`. See the [backend file index](backend-files-2.8.0.md) for the complete Go and SQL move and [feature map](../backend/README.md) for package responsibilities. See [Git history](https://github.com/mohabgabber/lifeos/commits/main/) for individual changes.
 
 ## Repository layout · 2027-01-01 · Mohab Gabber
 
-- Updated the README, contributor and security guides, changelog, client setup, documentation site, release instructions and issue template to reflect the public repository.
+- Updated the README, contributor and security guides, client setup, documentation site, release instructions and issue template to reflect the public repository.
 - Moved [campaigns](../backend/campaigns/), [Work Lab data](../backend/careers_data/) and [contracts](../backend/contracts/) into the backend. Updated imports, test fixtures, Docker inputs, generators, asset records and guides.
 - Moved the optional Cinema, Journal, Music and Shield files to [deployment/compose](../deployment/compose/). Updated the installer, gateway and Tor build paths, deployment tests and service guides.
 - Moved the [browser companion](../backend/extension/) into the backend. Updated Go imports, Docker inputs, Windows packaging, release checks, the asset inventory and installation links.
@@ -335,7 +335,6 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [.gitignore](../.gitignore)
 - [docs/API.md](../docs/API.md)
 - [docs/ATLAS.md](../docs/ATLAS.md)
-- [CHANGELOG.md](../CHANGELOG.md)
 - [docs/CINEMA.md](../docs/CINEMA.md)
 - [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md)
 - [CONTRIBUTING.md](../CONTRIBUTING.md)

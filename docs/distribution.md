@@ -11,7 +11,7 @@ Original LifeOS material is copyright © 2027 Mohab Gabber. For licensing questi
 
 ## Source links
 
-The first-party public build jobs use their public GitHub repository and full commit ID. They check anonymous access to the matching license, notice and changelog before publishing the server image. They never infer a public location from a private remote. Local development checks use fixtures without uploading files.
+The first-party public build jobs use their public GitHub repository and full commit ID. They check anonymous access to the matching license and notice before publishing the server image. They never infer a public location from a private remote. Local development checks use fixtures without uploading files.
 
 For an independent server, configure the public repository in the [operator guide](../deployment/README.md). A release image with a baked-in source address keeps that address. The authenticated download portal and the packaged browser extension include the matching commit link and the full terms. Load the packaged extension for distribution. The unpacked source directory is for development.
 

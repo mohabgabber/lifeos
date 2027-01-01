@@ -17,7 +17,7 @@
 
 The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](docs/distribution.md) and [third-party review](THIRD_PARTY.md).
 
-[Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Changes](CHANGELOG.md)
+[Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Git history](https://github.com/mohabgabber/lifeos/commits/main/)
 
 ## Take a tour
 

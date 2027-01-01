@@ -31,7 +31,7 @@ def source_link(env, fetch):
             repo.endswith(".git") or not re.fullmatch("[0-9a-f]{40}", sha)):
         raise ValueError("Public release requires a public repository and exact commit")
     prefix = f"https://raw.githubusercontent.com/{repo}/{sha}/"
-    for name in ("LICENSE", "NOTICE", "CHANGELOG.md"):
+    for name in ("LICENSE", "NOTICE"):
         expected = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
         # No authenticated fallback. A private repository is never eligible.
         with fetch(prefix + name, timeout=15) as response:
