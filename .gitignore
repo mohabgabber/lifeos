@@ -20,6 +20,6 @@ __pycache__/
 /web/node_modules/
 /web/dist/
 /releases/
-/expenseledger
+/.lifeos-tmp/
 /lifeos
 /app/android/.kotlin/

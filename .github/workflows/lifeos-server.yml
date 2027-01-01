@@ -1,107 +1,77 @@
-name: LifeOS server
+name: Publish main
 on:
-  pull_request:
   push:
-    branches: [main, dev]
-  workflow_dispatch:
-    inputs:
-      release_tag:
-        description: Protected version tag pointing to the current main commit
-        required: true
-        type: string
+    branches: [main]
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
-  group: lifeos-server-${{ github.event_name == 'workflow_dispatch' && 'release' || github.run_id }}
+  group: lifeos-server-release
   cancel-in-progress: false
 
 jobs:
-  clients:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
-    uses: ./.github/workflows/lifeos-native.yml
-    with:
-      release_tag: ${{ inputs.release_tag }}
-
-  verify:
+  provenance:
     runs-on: ubuntu-24.04
-    timeout-minutes: 50
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.pin.outputs.tag }}
+      run: ${{ steps.pin.outputs.run }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Verify deployment tooling
-        run: |
-          python3 -B deployment/ci/test_source_review.py
-          python3 -B deployment/ci/test_release.py
-          bash -n deployment/ci/sign_android.sh
-          python3 -B deployment/test_lifeos.py
-          node --check web/downloads.js
-          node --check web/signin.js
-          node --check backend/extension/daily/picker.js
-          node deployment/ci/browser-contract.cjs
-      - name: Check server against a disposable database
-        run: |
-          set -euo pipefail
-          docker network create lifeos-test
-          docker run -d --name pg --network lifeos-test -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
-          for i in {1..45}; do
-            if docker exec pg pg_isready -h 127.0.0.1 -U postgres; then break; fi
-            sleep 1
-          done
-          docker exec pg pg_isready -h 127.0.0.1 -U postgres
-          docker run --rm --network lifeos-test -v "$PWD:/src:ro" -w /src \
-            -e LEDGER_TEST_DATABASE_URL=postgres://postgres@pg/postgres?sslmode=disable \
-            golang:1.27.4-bookworm bash -ec 'go mod verify && go vet ./... && go test -race -timeout 30m ./...'
-      - name: Rehearse migration and recovery
-        run: |
-          docker build --build-arg REVISION="$GITHUB_SHA" -t "lifeos-ci:$GITHUB_SHA" .
-          python3 -B deployment/rehearse.py
-      - name: Prepare the same browser package served by this revision
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
+          fetch-depth: 0
+      - name: Match the exact successful stage run
+        id: pin
         env:
-          PUBLIC_SOURCE: ${{ !github.event.repository.private }}
+          GH_TOKEN: ${{ github.token }}
+          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          python3 -B deployment/ci/source_review.py --public
-          docker run --rm -v "$PWD:/src" -w /src -e LIFEOS_PACKAGE_COMPANION=1 \
-            golang:1.27.4-bookworm go test -count=1 -run '^TestReleaseExtensionBundle$' \
-            -ldflags="-X lifeos/backend.revision=$GITHUB_SHA -X lifeos/backend.publishedRepository=https://github.com/$GITHUB_REPOSITORY" ./backend
-          test -r backend/LifeOS-Browser.zip
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
-        with:
-          name: prepared-browser
-          path: backend/LifeOS-Browser.zip
-          retention-days: 1
-          if-no-files-found: error
+          [[ "$GITHUB_REF_PROTECTED" == true ]]
+          git merge-base --is-ancestor "$BEFORE" HEAD
+          for attempt in {1..36}; do
+            run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/stage.yml/runs?branch=stage&event=push&head_sha=$GITHUB_SHA&status=success" --jq '.workflow_runs[0].id // empty')
+            if [[ "$run" =~ ^[0-9]+$ ]]; then break; fi
+            sleep 5
+          done
+          [[ "$run" =~ ^[0-9]+$ ]]
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          if git diff --quiet "$BEFORE" HEAD -- app/pubspec.yaml; then
+            echo "Infrastructure only. No client version changed." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          tag=$(sed -nE 's/^version: ([0-9]+\.[0-9]+\.[0-9]+)\+[0-9]+$/v\1/p' app/pubspec.yaml)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse "refs/tags/$tag^{commit}")" = "$GITHUB_SHA"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
   sign:
-    needs: [verify, clients]
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
+    needs: provenance
+    if: needs.provenance.outputs.tag != '' && vars.LIFEOS_PUBLISH_ENABLED == 'true'
     environment: signing
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      RELEASE_TAG: ${{ inputs.release_tag }}
+      RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           fetch-depth: 0
           persist-credentials: false
       - name: Require matching reviewed sources and an existing main tag
-        env:
-          PUBLIC_SOURCE: ${{ !github.event.repository.private }}
         run: |
           set -euo pipefail
-          python3 -B deployment/ci/source_review.py --public
           python3 -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
           test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.provenance.outputs.run }}
           pattern: prepared-*
           path: prepared
           merge-multiple: true
@@ -126,13 +96,14 @@ jobs:
           if-no-files-found: error
 
   image:
-    needs: sign
+    needs: [provenance, sign]
     environment: publication
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
       packages: write
+      actions: read
     outputs:
       image: ${{ steps.publish.outputs.image }}
     steps:
@@ -142,38 +113,35 @@ jobs:
           persist-credentials: false
       - name: Verify tag and prepare release
         env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
-          PUBLIC_SOURCE: ${{ !github.event.repository.private }}
+          RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
         run: |
           set -euo pipefail
-          python3 -B deployment/ci/source_review.py --public
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+|\+build\.[1-9][0-9]{0,2})?$ ]]
           test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
-          docker build --build-arg REVISION="$GITHUB_SHA" --build-arg LIFEOS_SOURCE_REPOSITORY="https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" \
-            -t "lifeos-ci:$GITHUB_SHA" .
-          python3 -B deployment/rehearse.py
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: verified-server
+          github-token: ${{ github.token }}
+          run-id: ${{ needs.provenance.outputs.run }}
+          path: ${{ runner.temp }}
+      - name: Load the tested image by revision
+        run: |
+          set -euo pipefail
+          zstd -dc "$RUNNER_TEMP/server.tar.zst" | docker load
+          test "$(docker inspect -f '{{index .Config.Labels "org.opencontainers.image.revision"}}' "lifeos-ci:$GITHUB_SHA")" = "$GITHUB_SHA"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: signed-clients
           path: dist
       - name: Stage all clients in a single draft release
         env:
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           python3 -B deployment/ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
-          # A failed build keeps its immutable tag. Never reuse a published version.
-          if [[ "$RELEASE_TAG" == *+build.* ]]; then
-            version="${RELEASE_TAG%%+*}"
-            gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > "$RUNNER_TEMP/published"
-            if grep -Fxq "$version" "$RUNNER_TEMP/published" || grep -Fq "$version+build." "$RUNNER_TEMP/published"; then
-              echo "This version already has a release" >&2
-              exit 1
-            fi
-          fi
           flags=()
           if [[ "$RELEASE_TAG" == *-beta.* ]]; then flags+=(--prerelease); fi
           gh release create "$RELEASE_TAG" --draft --verify-tag --title "LifeOS ${RELEASE_TAG%%+*}" \
@@ -182,7 +150,7 @@ jobs:
         id: publish
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
         run: |
           set -euo pipefail
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
@@ -197,7 +165,7 @@ jobs:
       - name: Publish verified assets and the immutable server reference
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
           IMAGE: ${{ steps.publish.outputs.image }}
         run: |
           set -euo pipefail
@@ -207,8 +175,8 @@ jobs:
           gh release edit "$RELEASE_TAG" --draft=false --notes-file "$RUNNER_TEMP/release.md"
 
   deploy:
-    needs: image
-    if: github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PRODUCTION_ENABLED == 'true' && (!contains(inputs.release_tag, '-beta.') || vars.LIFEOS_BETA_CLIENTS_ENABLED == 'true')
+    needs: [provenance, image]
+    if: github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PRODUCTION_ENABLED == 'true' && (!contains(needs.provenance.outputs.tag, '-beta.') || vars.LIFEOS_BETA_CLIENTS_ENABLED == 'true')
     environment: production
     concurrency:
       group: production
@@ -219,11 +187,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Check playbook
+      - name: Install Ansible
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y ansible-core
-          ansible-playbook --syntax-check -i deployment/inventory.example.yml deployment/deploy.yml
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           name: signed-clients
@@ -231,7 +198,7 @@ jobs:
       - name: Reject a superseded release after approval
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
         run: |
           set -euo pipefail
           python3 -B deployment/ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
@@ -239,7 +206,7 @@ jobs:
       - name: Deploy approved digest
         env:
           RELEASE_IMAGE: ${{ needs.image.outputs.image }}
-          RELEASE_TAG: ${{ inputs.release_tag }}
+          RELEASE_TAG: ${{ needs.provenance.outputs.tag }}
           RELEASE_REVISION: ${{ github.sha }}
           DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
           DEPLOY_HOST_KEY: ${{ secrets.DEPLOY_HOST_KEY }}

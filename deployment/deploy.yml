@@ -7,14 +7,14 @@
     - name: Validate release identity
       ansible.builtin.assert:
         that:
-          - release_image is match('^ghcr[.]io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$')
+          - release_image is match('^ghcr[.]io/[a-z0-9][a-z0-9-]*/[a-z0-9][a-z0-9._-]*@sha256:[a-f0-9]{64}$')
           - release_revision is match('^[a-f0-9]{40}$')
           - release_tag is match('^v[0-9]+[.][0-9]+[.][0-9]+(-beta[.][0-9]+|[+]build[.][1-9][0-9]{0,2})?$')
           - release_assets is match('^/.+/dist$')
         quiet: true
       no_log: true
 
-    - name: Prepare private upload area
+    - name: Prepare private download area
       ansible.builtin.tempfile:
         state: directory
         prefix: lifeos-downloads-
@@ -24,12 +24,32 @@
     - name: Install authenticated clients
       no_log: true
       block:
-        - name: Upload only the checked client set
-          ansible.builtin.copy:
-            src: "{{ release_assets }}/"
-            dest: "{{ staging.path }}/"
+        - name: Pin each file to the signed bundle verified by the runner
+          ansible.builtin.stat:
+            path: "{{ item }}"
+            checksum_algorithm: sha256
+            get_mime: false
+            get_attributes: false
+          delegate_to: localhost
+          loop: "{{ query('ansible.builtin.fileglob', release_assets + '/*') }}"
+          register: pinned_assets
+
+        - name: Fetch public assets directly from the matching GitHub release
+          vars:
+            repository: "{{ release_image.split('@')[0].split('/', 1)[1] }}"
+            filename: "{{ item.item | basename }}"
+          ansible.builtin.get_url:
+            url: "https://github.com/{{ repository }}/releases/download/{{ release_tag | urlencode }}/{{ filename | urlencode }}"
+            dest: "{{ staging.path }}/{{ filename }}"
+            checksum: "sha256:{{ item.stat.checksum }}"
             mode: "0600"
-            local_follow: false
+            use_netrc: false
+            timeout: 90
+          loop: "{{ pinned_assets.results }}"
+          register: download
+          retries: 2
+          delay: 3
+          until: download is succeeded
 
         - name: Validate signatures locally and stage clients for the matching server
           ansible.builtin.command:
@@ -43,7 +63,7 @@
               - --folder
               - "{{ staging.path }}"
       always:
-        - name: Remove temporary uploads
+        - name: Remove temporary downloads
           ansible.builtin.file:
             path: "{{ staging.path }}"
             state: absent

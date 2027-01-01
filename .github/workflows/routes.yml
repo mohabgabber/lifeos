@@ -1,0 +1,22 @@
+name: Pull request routing
+on:
+  pull_request:
+    branches: [dev, stage, main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+permissions: {}
+jobs:
+  route:
+    name: Branch route
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Enforce branch direction without checking out contributor code
+        env:
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          set -eu
+          case "$GITHUB_BASE_REF" in
+            dev) [[ "$GITHUB_HEAD_REF" != main && "$GITHUB_HEAD_REF" != stage ]] ;;
+            stage) [[ "$HEAD_REPO" == "$GITHUB_REPOSITORY" && "$GITHUB_HEAD_REF" == dev ]] ;;
+            *) echo 'Only a verified stage promotion can update main.' >&2; exit 1 ;;
+          esac
