@@ -20,7 +20,7 @@ Local audio is encrypted. Open Music with a connection first. Offline authorizat
 
 ## Optional audio encoder
 
-Supply a separate random `MUSIC_WORKER_KEY` of at least 32 characters to both services through the deployment secret store. Merge `compose.music.yaml` with the base Compose configuration. The app must retain its database and proxy networks and additionally join the private `audio-encoding` network. Set `LIFEOS_MUSIC_WORKER=http://audio-encoder:8090` on the app. Never publish the worker port. The encoder uses a private temporary filesystem and the FFmpeg worker image shared with Cinema. It accepts only the configured service key and fixed bitrate profiles. A failed derivative is safe to retry. The original is always available without this service for supported codecs.
+Supply a separate random `MUSIC_WORKER_KEY` of at least 32 characters to both services through the deployment secret store. Merge `deployment/compose/music.yaml` with the base Compose configuration. The app must retain its database and proxy networks and additionally join the private `audio-encoding` network. Set `LIFEOS_MUSIC_WORKER=http://audio-encoder:8090` on the app. Never publish the worker port. The encoder uses a private temporary filesystem and the FFmpeg worker image shared with Cinema. It accepts only the configured service key and fixed bitrate profiles. A failed derivative is safe to retry. The original is always available without this service for supported codecs.
 
 ## Podcasts
 

@@ -1,9 +1,9 @@
-# Standalone gateway. Publish its UDP port only with shield/publish.yaml.
+# Standalone gateway. Keep port publication in a private override.
 services:
   shield:
     image: lifeos-shield:${SHIELD_IMAGE_TAG:?set immutable gateway release tag}
     build:
-      context: .
+      context: ../..
       dockerfile: shield/Dockerfile
     restart: unless-stopped
     cap_drop: [ALL]

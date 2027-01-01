@@ -10,8 +10,6 @@ COPY app/assets/updates/notes.json app/assets/updates/history.json ./app/assets/
 COPY app/assets/hobbies/data.json ./app/assets/hobbies/
 COPY campaigns/embed.go campaigns/field-notes-v1.json ./campaigns/
 COPY app/assets/icons/ ./app/assets/icons/
-COPY extension/embed.go ./extension/
-COPY extension/daily/ ./extension/daily/
 COPY contracts/embed.go ./contracts/
 COPY contracts/course/*.schema.json ./contracts/course/
 COPY contracts/research/*.schema.json ./contracts/research/

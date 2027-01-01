@@ -47,7 +47,7 @@ See the [distribution guide](../docs/distribution.md) to include the exact sourc
 
 ## Browser companion
 
-From the repository root, locate `extension/daily`. For a development installation, open Chrome's extensions manager, enable developer mode and select **Load unpacked**. Choose the directory containing `manifest.json` and keep it in place. Open the extension, authorize the intended server and complete sign-in. Disconnect on shared computers.
+From the repository root, locate `backend/extension/daily`. For a development installation, open Chrome's extensions manager, enable developer mode and select **Load unpacked**. Choose the directory containing `manifest.json` and keep it in place. Open the extension, authorize the intended server and complete sign-in. Disconnect on shared computers.
 
 ## Updates
 

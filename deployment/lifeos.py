@@ -20,8 +20,8 @@ from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 ROOT = Path(__file__).resolve().parents[1]
 GIB = 1024**3
 ADDONS = {"voice": ["deployment/voice.yaml"],
-          "transcription": ["compose.diary.yaml", "deployment/whisper.yaml"],
-          "media": ["compose.cinema.yaml", "compose.music.yaml"],
+          "transcription": ["deployment/compose/journal.yaml", "deployment/whisper.yaml"],
+          "media": ["deployment/compose/cinema.yaml", "deployment/compose/music.yaml"],
           "gateway": ["deployment/gateway.yaml"]}
 OPTIONAL = {"LIFEOS_SOURCE_REPOSITORY", "LIFEOS_OFFICIAL_ORIGIN", "LIFEOS_ANDROID_PASSKEY_ORIGIN",
             "SMTP_ADDR", "SMTP_FROM", "SMTP_USER", "SMTP_PASSWORD", "TRUSTED_PROXY_CIDRS",

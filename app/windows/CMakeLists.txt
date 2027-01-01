@@ -108,7 +108,7 @@ install(DIRECTORY "${NATIVE_ASSETS_DIR}"
 # from a previous install.
 set(FLUTTER_ASSET_DIR_NAME "flutter_assets")
 install(CODE "file(REMOVE_RECURSE \"${CMAKE_INSTALL_PREFIX}/data/browser\")" COMPONENT Runtime)
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../extension/daily/"
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/../../backend/extension/daily/"
   DESTINATION "${INSTALL_BUNDLE_DATA_DIR}/browser" COMPONENT Runtime)
 install(CODE "
   file(REMOVE_RECURSE \"${INSTALL_BUNDLE_DATA_DIR}/${FLUTTER_ASSET_DIR_NAME}\")

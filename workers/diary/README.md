@@ -44,8 +44,8 @@ For local development with an existing Compose environment and the checked
 worker image, validate the overlay before starting the services.
 
 ```sh
-docker compose -f compose.yaml -f compose.diary.yaml config --no-env-resolution --quiet
-docker compose -f compose.yaml -f compose.diary.yaml up -d
+docker compose -f compose.yaml -f deployment/compose/journal.yaml config --no-env-resolution --quiet
+docker compose -f compose.yaml -f deployment/compose/journal.yaml up -d
 ```
 
 The overlay sets `DIARY_STT_URL=http://diary-stt:8080/transcribe` only on the

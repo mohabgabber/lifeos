@@ -39,7 +39,7 @@ jobs:
           python3 -B deployment/test_lifeos.py
           node --check web/downloads.js
           node --check web/signin.js
-          node --check extension/daily/picker.js
+          node --check backend/extension/daily/picker.js
           node ci/browser-contract.cjs
       - name: Check server against a disposable database
         run: |

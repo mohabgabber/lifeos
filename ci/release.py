@@ -37,7 +37,7 @@ def release_id(tag, revision):
 def check_sources(info):
     v = info["versionName"]
     require(re.search(r"^version: " + re.escape(v) + r"\+[0-9]+$", (ROOT / "app/pubspec.yaml").read_text(), re.M)
-            and json.loads((ROOT / "extension/daily/manifest.json").read_bytes())["version"] == v
+            and json.loads((ROOT / "backend/extension/daily/manifest.json").read_bytes())["version"] == v
             and json.loads((ROOT / "app/assets/updates/notes.json").read_bytes())["version"] == v
             and f"const _desktopVersion = '{v}';" in (ROOT / "app/lib/desktop_services.dart").read_text(encoding="utf-8"),
             "Align the release tag, extension, clients and release notes.")

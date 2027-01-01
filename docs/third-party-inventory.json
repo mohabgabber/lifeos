@@ -3690,6 +3690,26 @@
       "sha256": "fb2a821211c8d0022e3e630a126783b23b58c6dc21c1855154fc77c9c6452166"
     },
     {
+      "path": "backend/extension/daily/daily.js",
+      "sha256": "35eedaedefd89eea8004a9bf638255cdc05268ec3237bc30085976791fafc14d"
+    },
+    {
+      "path": "backend/extension/daily/lifeos.png",
+      "sha256": "32702e0fae5cb3dbd21082d5274ae4cba641278131a2f1ec3306a34c0f53de01"
+    },
+    {
+      "path": "backend/extension/daily/manifest.json",
+      "sha256": "0e3eb98af376fc09284d481ccdc53fe6b3dec5c7f936045b988ca4ce0b3af4c5"
+    },
+    {
+      "path": "backend/extension/daily/picker.html",
+      "sha256": "90463f052de9888876e238cbde435fab2981abb65713b250ad1c992b43ddacb1"
+    },
+    {
+      "path": "backend/extension/daily/picker.js",
+      "sha256": "39a092cc3b7315d20bb2a0142991edde06f983f5da99c82c5003e06a5f32d334"
+    },
+    {
       "path": "backend/internal/atlas/guide.json",
       "sha256": "0f28b00a4ce1c2ebc0e746d4b0ee23e2bec42885ace2e54f1d340e9467210ff8"
     },
@@ -3808,26 +3828,6 @@
     {
       "path": "docs/badges/windows.svg",
       "sha256": "075b255b022bc35cffce7650c614622d82384a4f2aefcb1464047f1da8d0a7f6"
-    },
-    {
-      "path": "extension/daily/daily.js",
-      "sha256": "35eedaedefd89eea8004a9bf638255cdc05268ec3237bc30085976791fafc14d"
-    },
-    {
-      "path": "extension/daily/lifeos.png",
-      "sha256": "32702e0fae5cb3dbd21082d5274ae4cba641278131a2f1ec3306a34c0f53de01"
-    },
-    {
-      "path": "extension/daily/manifest.json",
-      "sha256": "0e3eb98af376fc09284d481ccdc53fe6b3dec5c7f936045b988ca4ce0b3af4c5"
-    },
-    {
-      "path": "extension/daily/picker.html",
-      "sha256": "90463f052de9888876e238cbde435fab2981abb65713b250ad1c992b43ddacb1"
-    },
-    {
-      "path": "extension/daily/picker.js",
-      "sha256": "39a092cc3b7315d20bb2a0142991edde06f983f5da99c82c5003e06a5f32d334"
     },
     {
       "path": "tools/careers-data/manifest.json",

@@ -23,8 +23,7 @@
 !contracts/embed.go
 !contracts/course/*.schema.json
 !contracts/research/*.schema.json
-!extension/embed.go
-!extension/daily/
+!backend/extension/daily/
 
 # Runtime files and notices.
 !web/
