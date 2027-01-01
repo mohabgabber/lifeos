@@ -155,9 +155,15 @@ def main():
               "This list includes development tools and dependencies targeting other platforms.", "",
               text(ROOT / "THIRD_PARTY.md"), ""]
     for name in ("backend/internal/atlas/LICENSE", "app/assets/hobbies/flags-LICENSE.txt",
-                 "backend/tools/careers-data/NOTICE.md", "app/windows/WireGuard-LICENSE.txt",
+                 "app/windows/WireGuard-LICENSE.txt",
                  "backend/workers/diary/Whisper-LICENSE"):
         output.extend(["=" * 80, name, "", text(ROOT / name), ""])
+    dataset = "backend/tools/careers-data/README.md"
+    heading = "## Careers historical exercise data"
+    _, marker, body = text(ROOT / dataset).partition("\n" + heading + "\n")
+    if not marker or not body.strip():
+        raise SystemExit("Missing historical exercise data attribution")
+    output.extend(["=" * 80, dataset, "", heading + "\n" + body, ""])
     for mark, (body, titles) in notices.items():
         output.extend(["=" * 80, *titles, "SHA-256 " + mark, "", body, ""])
     for name, content in (
