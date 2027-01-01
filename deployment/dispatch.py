@@ -19,7 +19,7 @@ def required(key, pattern):
 def dispatch():
     image = required("RELEASE_IMAGE", r"ghcr\.io/[a-z0-9._/-]+@sha256:[0-9a-f]{64}")
     revision = required("RELEASE_REVISION", "[a-f0-9]{40}")
-    tag = required("RELEASE_TAG", r"v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?")
+    tag = required("RELEASE_TAG", r"v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+|\+build\.[1-9][0-9]{0,2})?")
     assets = Path(__file__).resolve().parents[1] / "dist"
     if not assets.is_dir() or assets.is_symlink():
         raise ValueError("Missing distribution directory")
