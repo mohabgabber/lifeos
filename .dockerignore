@@ -24,7 +24,6 @@
 
 # Runtime files and notices.
 !web/
-!NOTICE
 !LICENSE
 !THIRD_PARTY.md
 !deployment/ci/legal/third-party-notices.txt

@@ -10,8 +10,10 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 def notices(root):
-    for name in ("LICENSE", "NOTICE"):
-        canonical = (root / name).read_text(encoding="utf-8")
+    license_text = (root / "LICENSE").read_text(encoding="utf-8")
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    notice = readme.partition("\n## Copyright notice\n\n")[2]
+    for name, canonical in (("LICENSE", license_text), ("NOTICE", notice)):
         if "Copyright owner: Mohab Gabber" not in canonical or "mohab.gabber@aktyvus.org" not in canonical:
             raise ValueError(f"Missing owner or contact in {name}")
         if (root / "app/assets/legal" / name).read_text(encoding="utf-8") != canonical:
@@ -31,7 +33,7 @@ def source_link(env, fetch):
             repo.endswith(".git") or not re.fullmatch("[0-9a-f]{40}", sha)):
         raise ValueError("Public release requires a public repository and exact commit")
     prefix = f"https://raw.githubusercontent.com/{repo}/{sha}/"
-    for name in ("LICENSE", "NOTICE"):
+    for name in ("LICENSE", "README.md"):
         expected = (ROOT / name).read_bytes().replace(b"\r\n", b"\n")
         # No authenticated fallback. A private repository is never eligible.
         with fetch(prefix + name, timeout=15) as response:

@@ -6,11 +6,13 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('bundled terms match the original public files', () {
-    for (final name in ['NOTICE', 'LICENSE']) {
-      String read(String file) =>
-          File(file).readAsStringSync().replaceAll('\r\n', '\n');
-      expect(read('assets/legal/$name'), read('../$name'));
-    }
+    String read(String file) =>
+        File(file).readAsStringSync().replaceAll('\r\n', '\n');
+    expect(read('assets/legal/LICENSE'), read('../LICENSE'));
+    expect(
+      read('../README.md'),
+      endsWith('\n## Copyright notice\n\n${read('assets/legal/NOTICE')}'),
+    );
   });
   testWidgets('exact source links only, with offline license and contact', (
     tester,
