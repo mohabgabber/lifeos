@@ -109,8 +109,10 @@ class Collector:
                 raise ValueError("Unexpected Maven coordinate")
             name = ":".join(parts)
             path = CACHE.joinpath(*parts)
-            pin = dict(fields(record[2]))[1].hex()
-            if len(pin) != 64:
+            # AGP also lists dependency platforms and metadata-only modules.
+            # Keep them visible for review without inventing a binary match.
+            pin = dict(fields(record[2]))[1].hex() if 2 in record else None
+            if pin is not None and len(pin) != 64:
                 raise ValueError("Expected SHA-256 for " + name)
             count += 1
             row = dict(maven=name, sha256=pin, pomLicenses=[], matched=False)
@@ -121,10 +123,12 @@ class Collector:
                     for node in root.findall("./{*}licenses/{*}license"):
                         row["pomLicenses"].append(dict(
                             name=node.findtext("{*}name"), url=node.findtext("{*}url")))
-                if f.suffix in (".aar", ".jar") and digest(f) == pin:
+                if pin and f.suffix in (".aar", ".jar") and digest(f) == pin:
                     row["matched"] = True
                     self.archive(f, name + "/" + f.name)
-            if not row["matched"]:
+            if pin is None:
+                self.gaps.append("No artifact hash in AGP report for " + name)
+            elif not row["matched"]:
                 self.gaps.append("No exact AAR/JAR in local cache for " + name)
             if not row["pomLicenses"]:
                 self.gaps.append("Missing or inherited POM terms for " + name)
