@@ -2,7 +2,7 @@ openapi: 3.0.3
 info:
   title: LifeOS Finance and household API
   version: 1.4.0
-  description: Session access is rechecked on every operation. See docs/API.md for conditional fields, visibility, upload limits and release compatibility.
+  description: Session access is rechecked on every operation. See https://github.com/mohabgabber/lifeos/wiki/API for conditional fields, visibility, upload limits and release compatibility.
 servers:
   - url: /api
 security:

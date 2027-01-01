@@ -15,7 +15,7 @@ The [LifeOS command](cmd/lifeos/) starts one API server. Features live in separa
 | Games and utilities | [Games](games/) · [Campaigns](campaigns/) · [Atlas](atlas/) · [Toolbox](toolbox/) · [Shield](shield/) |
 | Device data and operations | [Storage](storage/) · [Sync](syncdata/) · [Updates](updates/) · [Server status](serverinfo/) · [System](system/) |
 
-For example, a change to a voice entry starts in [Journal](journal/). An accounting journal entry belongs to [Finance](finance/service/). For a route shared by multiple features, check the [platform helpers](internal/platform/), [routing](routing/) and [HTTP API](../docs/API.md). Database definitions live in [SQL](sql/).
+For example, a change to a voice entry starts in [Journal](journal/). An accounting journal entry belongs to [Finance](finance/service/). For a route shared by multiple features, check the [platform helpers](internal/platform/), [routing](routing/) and [HTTP API](https://github.com/mohabgabber/lifeos/wiki/API). Database definitions live in [SQL](sql/).
 
 ## Build and check
 

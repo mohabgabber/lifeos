@@ -1,4 +1,4 @@
-// Regenerate from the April 2018 SR Legacy CSV archive. See docs/HEALTH.md.
+// Regenerate from the April 2018 SR Legacy CSV archive. See https://github.com/mohabgabber/lifeos/wiki/Health.
 import { readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { gzipSync } from 'node:zlib'
