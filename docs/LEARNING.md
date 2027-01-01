@@ -10,15 +10,15 @@ The server checks once a minute and groups reminders in five-minute windows. Sig
 
 The smallest upload is a UTF-8 text lesson, a JPEG or PNG illustration, audio, an MP4 or WebM file, or a PDF. Export slides to PDF. Playback depends on the codecs supported by the client. An authorized direct HTTPS link must support byte ranges for files over 32 MiB. Protected links requiring browser credentials are unsupported. Select the same original file or link to resume an interrupted transfer.
 
-For structured content, use [the example](../contracts/course/example/course.json) and [the course schema](../contracts/course/course.schema.json). JSON without media can be uploaded directly. Put media under an assets directory beside course.json. Reference an asset by its exact path, for example assets/lesson.pdf. Use flat filenames with letters, numbers, underscores or hyphens and a single extension. The course must reference every asset.
+For structured content, use [the example](../backend/contracts/course/example/course.json) and [the course schema](../backend/contracts/course/course.schema.json). JSON without media can be uploaded directly. Put media under an assets directory beside course.json. Reference an asset by its exact path, for example assets/lesson.pdf. Use flat filenames with letters, numbers, underscores or hyphens and a single extension. The course must reference every asset.
 
 Build the archive from the repository root.
 
 ~~~sh
-go run tools/pack-course.go contracts/course/example example.lifeos-course
+go run tools/pack-course.go backend/contracts/course/example example.lifeos-course
 ~~~
 
-The tool writes a ZIP with a [versioned manifest](../contracts/course/manifest.schema.json) and SHA-256 checksums. A [ready-to-import example](../contracts/course/example.lifeos-course) is included. Maximums are 192 MiB per course archive, 256 MiB expanded, 4096 attachments (128 MiB each), a 512 KiB manifest, 12000 cards and 12 MiB of course JSON. Individual non-package media can be up to 2 GiB subject to available space. The server validates entries, references and question keys again at approval. A preview remains private to the uploader. An unchanged hash is a duplicate. Use a higher revision with the same package ID for an update and keep lesson, question and card IDs stable. History and notes stay attached to the course. Deletion removes all revisions.
+The tool writes a ZIP with a [versioned manifest](../backend/contracts/course/manifest.schema.json) and SHA-256 checksums. A [ready-to-import example](../backend/contracts/course/example.lifeos-course) is included. Maximums are 192 MiB per course archive, 256 MiB expanded, 4096 attachments (128 MiB each), a 512 KiB manifest, 12000 cards and 12 MiB of course JSON. Individual non-package media can be up to 2 GiB subject to available space. The server validates entries, references and question keys again at approval. A preview remains private to the uploader. An unchanged hash is a duplicate. Use a higher revision with the same package ID for an update and keep lesson, question and card IDs stable. History and notes stay attached to the course. Deletion removes all revisions.
 
 ## Studying
 

@@ -9,7 +9,7 @@ import (
 )
 
 func SampleCourse(t *testing.T) academymodel.LearnCourse {
-	raw, e := os.ReadFile("../../../contracts/course/example.lifeos-course")
+	raw, e := os.ReadFile("../../contracts/course/example.lifeos-course")
 	if e != nil {
 		t.Fatal(e)
 	}

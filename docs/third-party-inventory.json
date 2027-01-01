@@ -3690,6 +3690,90 @@
       "sha256": "fb2a821211c8d0022e3e630a126783b23b58c6dc21c1855154fc77c9c6452166"
     },
     {
+      "path": "backend/campaigns/field-notes-v1.json",
+      "sha256": "8fca5ebd9db1c4a57f24f820af6ffee52d960d889585c0eb048b716faa748e41"
+    },
+    {
+      "path": "backend/careers_data/ecb.json",
+      "sha256": "b56dc24b56e3dbf1df422d3429d84b955266af1d409cb60f55adab4fac708c47"
+    },
+    {
+      "path": "backend/careers_data/missions.json",
+      "sha256": "4036e9b10c3f36297c9f5cd6dd70d171d8ff39a64aa551d62c069987c1ef0ee5"
+    },
+    {
+      "path": "backend/contracts/course/course.schema.json",
+      "sha256": "a323cbfb855bf83afbca29afe208df35b6395dea66542d6260181583b9c50985"
+    },
+    {
+      "path": "backend/contracts/course/example/course.json",
+      "sha256": "93ba80147b92560188e68e8ca0df16b0c48d493c6e78cc39542ece2d52636e9d"
+    },
+    {
+      "path": "backend/contracts/course/example.lifeos-course",
+      "sha256": "d8c4d927b4860efae245efb4ab3446d430becce18f968d528694d9051df389e2"
+    },
+    {
+      "path": "backend/contracts/course/manifest.schema.json",
+      "sha256": "e1552ef1ac7e2b2665904c2d92739f8db7189b3c8d75f2423e498fce5643e571"
+    },
+    {
+      "path": "backend/contracts/research/authors.schema.json",
+      "sha256": "0ea1ba3cd8ab07f987cdb27f30ef059a9b92651526825c9dd5ef94db8da1df14"
+    },
+    {
+      "path": "backend/contracts/research/claims.schema.json",
+      "sha256": "63d15d3e0c13a186914345892515eb11b9bef9b01cb4a6b992798bf9a189eb7e"
+    },
+    {
+      "path": "backend/contracts/research/documents.schema.json",
+      "sha256": "08d5bcdcca3fd597f81d98f788353375c7fc8a958176b86cac34272b913c10a9"
+    },
+    {
+      "path": "backend/contracts/research/edges.schema.json",
+      "sha256": "eb54ad65359c63d304255b790dc1dd88da703f453b70338dfff3592d998427e4"
+    },
+    {
+      "path": "backend/contracts/research/example.lifeos-research",
+      "sha256": "7a573e7b53d2dd71078d90f7bbd986a41fdf8f31d3f91697a11d825f29e74b25"
+    },
+    {
+      "path": "backend/contracts/research/exhibits.schema.json",
+      "sha256": "10bd9d4dc1d32cc05959e4e2318ccb8bc552394a47aa2a25ea03026f04cedc68"
+    },
+    {
+      "path": "backend/contracts/research/hundred.lifeos-research",
+      "sha256": "bb454a761428799ab0c023332e52a51d4f28a351a6f99fb42ad2b0daa0452276"
+    },
+    {
+      "path": "backend/contracts/research/invalid-digest.lifeos-research",
+      "sha256": "1a426884493f0770c0a5b33893a12cf9cf53c35298315ca71861ce3fb9c37c53"
+    },
+    {
+      "path": "backend/contracts/research/manifest.schema.json",
+      "sha256": "43b2db7aa271decd3a811f1635e57490b20cb0b4c612766e8e342f6c86b29296"
+    },
+    {
+      "path": "backend/contracts/research/passages.schema.json",
+      "sha256": "b74e3b66e638ca0d93a918c0923be395ba4069a9b9fc523745a6f8ef7460d855"
+    },
+    {
+      "path": "backend/contracts/research/references.schema.json",
+      "sha256": "552fb85bda2d0a5f9739a416d78cc531495cbd8351024cd04902388b6ffe2ac4"
+    },
+    {
+      "path": "backend/contracts/research/reused-revision.lifeos-research",
+      "sha256": "2b8c971dd0b2660c238171738419ec7dfc8463de35bddc29df4ce7003af0bc4e"
+    },
+    {
+      "path": "backend/contracts/research/revision-2.lifeos-research",
+      "sha256": "d8fe76e0f87e65f1743707f9e17eeb3b625fb8999665f1eda67a1ab1c7864f3f"
+    },
+    {
+      "path": "backend/contracts/research/terms.schema.json",
+      "sha256": "30c94e32d8daf5fd47ba936d926105d2f9a6bbb4bafe5c73b775807cb577439e"
+    },
+    {
       "path": "backend/extension/daily/daily.js",
       "sha256": "35eedaedefd89eea8004a9bf638255cdc05268ec3237bc30085976791fafc14d"
     },
@@ -3728,90 +3812,6 @@
     {
       "path": "backend/internal/foods/sr2018.json.gz",
       "sha256": "7c31218806df0ec51da3a86eabfb2d6fa1497539cfc614fc2933e78009d8b7ca"
-    },
-    {
-      "path": "campaigns/field-notes-v1.json",
-      "sha256": "8fca5ebd9db1c4a57f24f820af6ffee52d960d889585c0eb048b716faa748e41"
-    },
-    {
-      "path": "careers_data/ecb.json",
-      "sha256": "b56dc24b56e3dbf1df422d3429d84b955266af1d409cb60f55adab4fac708c47"
-    },
-    {
-      "path": "careers_data/missions.json",
-      "sha256": "4036e9b10c3f36297c9f5cd6dd70d171d8ff39a64aa551d62c069987c1ef0ee5"
-    },
-    {
-      "path": "contracts/course/course.schema.json",
-      "sha256": "a323cbfb855bf83afbca29afe208df35b6395dea66542d6260181583b9c50985"
-    },
-    {
-      "path": "contracts/course/example/course.json",
-      "sha256": "93ba80147b92560188e68e8ca0df16b0c48d493c6e78cc39542ece2d52636e9d"
-    },
-    {
-      "path": "contracts/course/example.lifeos-course",
-      "sha256": "d8c4d927b4860efae245efb4ab3446d430becce18f968d528694d9051df389e2"
-    },
-    {
-      "path": "contracts/course/manifest.schema.json",
-      "sha256": "e1552ef1ac7e2b2665904c2d92739f8db7189b3c8d75f2423e498fce5643e571"
-    },
-    {
-      "path": "contracts/research/authors.schema.json",
-      "sha256": "0ea1ba3cd8ab07f987cdb27f30ef059a9b92651526825c9dd5ef94db8da1df14"
-    },
-    {
-      "path": "contracts/research/claims.schema.json",
-      "sha256": "63d15d3e0c13a186914345892515eb11b9bef9b01cb4a6b992798bf9a189eb7e"
-    },
-    {
-      "path": "contracts/research/documents.schema.json",
-      "sha256": "08d5bcdcca3fd597f81d98f788353375c7fc8a958176b86cac34272b913c10a9"
-    },
-    {
-      "path": "contracts/research/edges.schema.json",
-      "sha256": "eb54ad65359c63d304255b790dc1dd88da703f453b70338dfff3592d998427e4"
-    },
-    {
-      "path": "contracts/research/example.lifeos-research",
-      "sha256": "7a573e7b53d2dd71078d90f7bbd986a41fdf8f31d3f91697a11d825f29e74b25"
-    },
-    {
-      "path": "contracts/research/exhibits.schema.json",
-      "sha256": "10bd9d4dc1d32cc05959e4e2318ccb8bc552394a47aa2a25ea03026f04cedc68"
-    },
-    {
-      "path": "contracts/research/hundred.lifeos-research",
-      "sha256": "bb454a761428799ab0c023332e52a51d4f28a351a6f99fb42ad2b0daa0452276"
-    },
-    {
-      "path": "contracts/research/invalid-digest.lifeos-research",
-      "sha256": "1a426884493f0770c0a5b33893a12cf9cf53c35298315ca71861ce3fb9c37c53"
-    },
-    {
-      "path": "contracts/research/manifest.schema.json",
-      "sha256": "43b2db7aa271decd3a811f1635e57490b20cb0b4c612766e8e342f6c86b29296"
-    },
-    {
-      "path": "contracts/research/passages.schema.json",
-      "sha256": "b74e3b66e638ca0d93a918c0923be395ba4069a9b9fc523745a6f8ef7460d855"
-    },
-    {
-      "path": "contracts/research/references.schema.json",
-      "sha256": "552fb85bda2d0a5f9739a416d78cc531495cbd8351024cd04902388b6ffe2ac4"
-    },
-    {
-      "path": "contracts/research/reused-revision.lifeos-research",
-      "sha256": "2b8c971dd0b2660c238171738419ec7dfc8463de35bddc29df4ce7003af0bc4e"
-    },
-    {
-      "path": "contracts/research/revision-2.lifeos-research",
-      "sha256": "d8fe76e0f87e65f1743707f9e17eeb3b625fb8999665f1eda67a1ab1c7864f3f"
-    },
-    {
-      "path": "contracts/research/terms.schema.json",
-      "sha256": "30c94e32d8daf5fd47ba936d926105d2f9a6bbb4bafe5c73b775807cb577439e"
     },
     {
       "path": "docs/badges/android.svg",

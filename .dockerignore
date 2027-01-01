@@ -16,13 +16,10 @@
 !app/assets/updates/notes.json
 !app/assets/updates/history.json
 !app/assets/icons/*.png
-!campaigns/embed.go
-!campaigns/field-notes-v1.json
-!careers_data/embed.go
-!careers_data/*.json
-!contracts/embed.go
-!contracts/course/*.schema.json
-!contracts/research/*.schema.json
+!backend/campaigns/field-notes-v1.json
+!backend/careers_data/*.json
+!backend/contracts/course/*.schema.json
+!backend/contracts/research/*.schema.json
 !backend/extension/daily/
 
 # Runtime files and notices.

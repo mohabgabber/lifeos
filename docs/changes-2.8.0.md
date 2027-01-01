@@ -7,6 +7,7 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 ## Repository layout · 2027-01-01 · Mohab Gabber
 
 - Updated the README, contributor and security guides, changelog, client setup, documentation site, release instructions and issue template to reflect the public repository.
+- Moved [campaigns](../backend/campaigns/), [Work Lab data](../backend/careers_data/) and [contracts](../backend/contracts/) into the backend. Updated imports, test fixtures, Docker inputs, generators, asset records and guides.
 - Moved the optional Cinema, Journal, Music and Shield files to [deployment/compose](../deployment/compose/). Updated the installer, gateway and Tor build paths, deployment tests and service guides.
 - Moved the [browser companion](../backend/extension/) into the backend. Updated Go imports, Docker inputs, Windows packaging, release checks, the asset inventory and installation links.
 - Removed the standalone roadmap and its navigation links.
@@ -355,7 +356,7 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [backend/atlas/atlas.go](../backend/atlas/atlas.go)
 - [backend/markets/model/backfill.go](../backend/markets/model/backfill.go)
 - [backend/markets/backfill.go](../backend/markets/backfill.go)
-- [careers_data/README.md](../careers_data/README.md)
+- [backend/careers_data/README.md](../backend/careers_data/README.md)
 - [backend/finance/model/certificate_storage.go](../backend/finance/model/certificate_storage.go)
 - [backend/integration/finance/certificate_test.go](../backend/integration/finance/certificate_test.go)
 - [backend/finance/service/certificates.go](../backend/finance/service/certificates.go)

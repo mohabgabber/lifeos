@@ -1,6 +1,6 @@
 # LifeOS HTTP API
 
-[OpenAPI contract](../contracts/openapi/finance.yaml) covers Finance, shared account services, and the existing client routes. Paths are relative to the configured site. Send money, quantity, rate and price fields as plain decimal strings without exponents. Keep opaque IDs intact. Date-only values refer to a local calendar day. Instants include their UTC offset.
+[OpenAPI contract](../backend/contracts/openapi/finance.yaml) covers Finance, shared account services, and the existing client routes. Paths are relative to the configured site. Send money, quantity, rate and price fields as plain decimal strings without exponents. Keep opaque IDs intact. Date-only values refer to a local calendar day. Instants include their UTC offset.
 
 ## Authentication and privacy
 

@@ -17,7 +17,7 @@ import (
 
 func researchExample(t *testing.T, name string) []byte {
 	t.Helper()
-	data, e := os.ReadFile("../../../contracts/research/" + name + ".lifeos-research")
+	data, e := os.ReadFile("../../contracts/research/" + name + ".lifeos-research")
 	if e != nil {
 		t.Fatal(e)
 	}

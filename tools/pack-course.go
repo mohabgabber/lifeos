@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Usage: go run tools/pack-course.go contracts/course/example path/to/example.lifeos-course
+// Usage: go run tools/pack-course.go backend/contracts/course/example path/to/example.lifeos-course
 package main
 
 import (

@@ -2,9 +2,9 @@ package worklab
 
 import (
 	"encoding/json"
+	"lifeos/backend/careers_data"
 	"lifeos/backend/narration"
 	worklabmodel "lifeos/backend/worklab/model"
-	"lifeos/careers_data"
 	"strings"
 	"testing"
 	"time"

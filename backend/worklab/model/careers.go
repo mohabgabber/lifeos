@@ -6,8 +6,8 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"lifeos/backend/careers_data"
 	"lifeos/backend/internal/platform"
-	"lifeos/careers_data"
 	"sync"
 	"time"
 )
