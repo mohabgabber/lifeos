@@ -24,7 +24,7 @@ def require(ok, why):
 
 
 def release_id(tag, revision):
-    match = re.fullmatch(r"v([1-9][0-9]{0,2})\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)(?:-beta\.([1-9][0-9]{0,2}))?", tag)
+    match = re.fullmatch(r"v([1-9][0-9]{0,2})\.(0|[1-9][0-9]?)\.(0|[1-9][0-9]?)(?:-beta\.([1-9][0-9]{0,2})|\+build\.[1-9][0-9]{0,2})?", tag)
     require(match and re.fullmatch("[a-f0-9]{40}", revision), "Use an exact protected release tag and commit.")
     major, minor, patch = map(int, match.groups()[:3])
     # Leave space for 998 beta builds before every stable version.

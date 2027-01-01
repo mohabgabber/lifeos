@@ -32,6 +32,12 @@ class VersionTests(unittest.TestCase):
         self.assertEqual([item["channel"] for item in ids], ["stable", "beta", "beta", "stable", "beta"])
         self.assertEqual(ids[2]["versionName"], "2.8.0")
 
+    def test_unpublished_build_retry_has_the_same_stable_identity(self):
+        self.assertEqual(release.release_id(TAG + "+build.2", SHA), release.release_id(TAG, SHA))
+        for suffix in ("+build.0", "+build.02", "-beta.1+build.2", "+build.2/test"):
+            with self.assertRaises(ValueError):
+                release.release_id(TAG + suffix, SHA)
+
     def test_reject_ambiguous_inputs(self):
         for tag in ("v2.08.0", TAG + "-beta.0", TAG + "-beta.999", TAG + "/test",
                     TAG + "\n", "v2.100.0", "v999.99.99"):

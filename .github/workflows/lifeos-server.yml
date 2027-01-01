@@ -147,7 +147,7 @@ jobs:
         run: |
           set -euo pipefail
           python3 -B deployment/ci/source_review.py --public
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+|\+build\.[1-9][0-9]{0,2})?$ ]]
           test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
           docker build --build-arg REVISION="$GITHUB_SHA" --build-arg LIFEOS_SOURCE_REPOSITORY="https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" \
@@ -165,9 +165,18 @@ jobs:
           set -euo pipefail
           python3 -B deployment/ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+          # A failed build keeps its immutable tag. Never reuse a published version.
+          if [[ "$RELEASE_TAG" == *+build.* ]]; then
+            version="${RELEASE_TAG%%+*}"
+            gh api --paginate "repos/$GITHUB_REPOSITORY/releases" --jq '.[].tag_name' > "$RUNNER_TEMP/published"
+            if grep -Fxq "$version" "$RUNNER_TEMP/published" || grep -Fq "$version+build." "$RUNNER_TEMP/published"; then
+              echo "This version already has a release" >&2
+              exit 1
+            fi
+          fi
           flags=()
           if [[ "$RELEASE_TAG" == *-beta.* ]]; then flags+=(--prerelease); fi
-          gh release create "$RELEASE_TAG" --draft --verify-tag --title "LifeOS $RELEASE_TAG" \
+          gh release create "$RELEASE_TAG" --draft --verify-tag --title "LifeOS ${RELEASE_TAG%%+*}" \
             --notes "Source: https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA" "${flags[@]}" dist/*
       - name: Push the rehearsed image
         id: publish
@@ -179,9 +188,10 @@ jobs:
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
           trap 'docker logout ghcr.io' EXIT
           repo="ghcr.io/${GITHUB_REPOSITORY,,}"
-          docker tag "lifeos-ci:$GITHUB_SHA" "$repo:$RELEASE_TAG"
-          docker push "$repo:$RELEASE_TAG"
-          digest="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$repo:$RELEASE_TAG" | grep -F "$repo@sha256:")"
+          image_tag="${RELEASE_TAG/+/-}"
+          docker tag "lifeos-ci:$GITHUB_SHA" "$repo:$image_tag"
+          docker push "$repo:$image_tag"
+          digest="$(docker image inspect --format '{{range .RepoDigests}}{{println .}}{{end}}' "$repo:$image_tag" | grep -F "$repo@sha256:")"
           [[ "$digest" =~ ^ghcr\.io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$ ]]
           echo "image=$digest" >> "$GITHUB_OUTPUT"
       - name: Publish verified assets and the immutable server reference
