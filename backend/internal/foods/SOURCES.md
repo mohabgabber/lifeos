@@ -1,6 +1,6 @@
 # Food and exercise sources
 
-The separate product extract [products.json.gz](products.json.gz) contains modified [Open Food Facts](https://world.openfoodfacts.org/) data made available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It can be rebuilt with [the refresh tool](../../../tools/refresh_foods.py). Regional results depend on public availability. Labels vary across markets. The original serving and source are included for user confirmation.
+The separate product extract [products.json.gz](products.json.gz) contains modified [Open Food Facts](https://world.openfoodfacts.org/) data made available under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). It can be rebuilt with [the refresh tool](../../tools/refresh_foods.py). Regional results depend on public availability. Labels vary across markets. The original serving and source are included for user confirmation.
 
 The USDA SR Legacy snapshot remains separate. Four manufacturer-labelled examples use the Tesco UK product references recorded in [the product catalog](../../health/model/health_products.go).
 

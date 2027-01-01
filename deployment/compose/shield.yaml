@@ -4,7 +4,7 @@ services:
     image: lifeos-shield:${SHIELD_IMAGE_TAG:?set immutable gateway release tag}
     build:
       context: ../..
-      dockerfile: shield/Dockerfile
+      dockerfile: deployment/shield/Dockerfile
     restart: unless-stopped
     cap_drop: [ALL]
     group_add: ["65532"]

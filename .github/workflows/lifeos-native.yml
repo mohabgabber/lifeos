@@ -86,7 +86,7 @@ jobs:
             cp "$RUNNER_TEMP/wrapper_seed/android/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/
           fi
           chmod +x android/gradlew
-          cp ../docs/third-party-notices.txt assets/legal/
+          cp ../ci/legal/third-party-notices.txt assets/legal/
           flutter build apk --release --no-pub --build-number="${BUILD:-1}" --dart-define="LIFEOS_SOURCE_URL=${LIFEOS_SOURCE_URL:-}"
           mkdir -p "$RUNNER_TEMP/prepared"
           cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/prepared/"

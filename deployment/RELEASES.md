@@ -1,6 +1,6 @@
 # Release LifeOS clients and server together
 
-Build from a clean checkout. Run local checks, verify distribution rights and protect branches, tags and environments. Follow the [distribution review](../docs/distribution.md) and [deployment guide](README.md#optional-github-deployment). Never copy private repository history, host overrides, store files or production credentials into a public checkout. Treat everything uploaded by a public workflow, including intermediate artifacts, as public.
+Build from a clean checkout. Run local checks, verify distribution rights and protect branches, tags and environments. Follow the [distribution review](https://github.com/mohabgabber/lifeos/wiki/Distribution) and [deployment guide](README.md#optional-github-deployment). Never copy private repository history, host overrides, store files or production credentials into a public checkout. Treat everything uploaded by a public workflow, including intermediate artifacts, as public.
 
 ## Prepare once
 
@@ -13,7 +13,7 @@ Build from a clean checkout. Run local checks, verify distribution rights and pr
 
 ## Publish
 
-1. Update the app and extension versions, desktop build constant, changelog and highlights. Keep the Android and Windows version names identical. A public build reserves 998 increasing Beta numbers for each version. For example, `v2.8.0-beta.1` uses 20800001 and `v2.8.0` uses 20800999. Check these exceed existing deployed codes before switching pipelines. A version name is three numeric components with minor and patch under 100.
+1. Update the app and extension versions, desktop build constant and highlights. Verify the public commit history includes authors, dates, file changes and descriptions for this version. Keep the Android and Windows version names identical. A public build reserves 998 increasing Beta numbers for each version. For example, `v2.8.0-beta.1` uses 20800001 and `v2.8.0` uses 20800999. Check these exceed existing deployed codes before switching pipelines. A version name is three numeric components with minor and patch under 100.
 2. Run `python3 -B ci/test_release.py` on Linux with OpenSSL 3 to exercise fixture keys, channel isolation, tamper rejection and retry. Run the server and client checks documented in the repository. Rehearse the real installation and upgrade on separate devices.
 3. Create a protected tag at the reviewed commit on main. Set the repository variable `LIFEOS_PUBLISH_ENABLED=true`. Manually run **LifeOS server** on main with that tag. Pull requests and regular pushes run checks without signing or publishing.
 4. The workflow validates anonymous access to source and builds on Windows and Linux. It generates the extension ZIP using the same Go function as the portal. Review the exact commit and intermediate files before approving **signing**. The signer runs separately from compilation and receives no deployment keys. It verifies Android identity, alignment, resource icons and ABI-specific builds, and checks every block of the Windows installer.
@@ -22,7 +22,7 @@ Build from a clean checkout. Run local checks, verify distribution rights and pr
 
 ## Verify and install downloads
 
-Download every client asset from the same release into an empty directory, including `third-party-notices.txt` and `third-party-inventory.json`. Exclude GitHub's auto-generated source archives. Use an independently trusted checkout with the correct public key and supply the complete 40-character source revision. The public workflow also places the notices alongside LifeOS.exe in Windows setup, inside the Android APK under `assets/flutter_assets/assets/legal/`, and in `/usr/share/doc/lifeos/` in the server image. For an independent Android release, copy `docs/third-party-notices.txt` into `app/assets/legal/` before packaging.
+Download every client asset from the same release into an empty directory, including `third-party-notices.txt` and `third-party-inventory.json`. Exclude GitHub's auto-generated source archives. Use an independently trusted checkout with the correct public key and supply the complete 40-character source revision. The public workflow also places the notices alongside LifeOS.exe in Windows setup, inside the Android APK under `assets/flutter_assets/assets/legal/`, and in `/usr/share/doc/lifeos/` in the server image. For an independent Android release, copy `ci/legal/third-party-notices.txt` into `app/assets/legal/` before packaging.
 
 ```sh
 python3 -B ci/release.py verify v2.8.0 COMMIT --folder /private/path/dist

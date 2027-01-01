@@ -9,19 +9,19 @@
 <p align="center">A self-hosted workspace for your day, your health, your projects and your household.</p>
 
 <p align="center">
-  <a href="deployment/README.md"><img src="docs/badges/server.svg" alt="Self-host the server"></a>
-  <a href="app/README.md#windows"><img src="docs/badges/windows.svg" alt="Windows installation"></a>
-  <a href="app/README.md#android"><img src="docs/badges/android.svg" alt="Android installation"></a>
-  <a href="app/README.md#browser-companion"><img src="docs/badges/chrome.svg" alt="Browser companion installation"></a>
+  <a href="deployment/README.md"><img src="https://raw.githubusercontent.com/wiki/mohabgabber/lifeos/images/badges/server.svg" alt="Self-host the server"></a>
+  <a href="app/README.md#windows"><img src="https://raw.githubusercontent.com/wiki/mohabgabber/lifeos/images/badges/windows.svg" alt="Windows installation"></a>
+  <a href="app/README.md#android"><img src="https://raw.githubusercontent.com/wiki/mohabgabber/lifeos/images/badges/android.svg" alt="Android installation"></a>
+  <a href="app/README.md#browser-companion"><img src="https://raw.githubusercontent.com/wiki/mohabgabber/lifeos/images/badges/chrome.svg" alt="Browser companion installation"></a>
 </p>
 
-The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](docs/distribution.md) and [third-party review](THIRD_PARTY.md).
+The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](https://github.com/mohabgabber/lifeos/wiki/Distribution) and [third-party review](THIRD_PARTY.md).
 
-[Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Changes](CHANGELOG.md)
+[Wiki](https://github.com/mohabgabber/lifeos/wiki/Home) · [Self-hosting](deployment/README.md) · [Privacy](https://github.com/mohabgabber/lifeos/wiki/Privacy) · [Git history](https://github.com/mohabgabber/lifeos/commits/main/)
 
 ## Take a tour
 
-[See the Windows and Android walkthrough](docs/tour.md) · [Upgrade from 2.7.1](docs/upgrade.md) · [Prepare a signed release](deployment/RELEASES.md)
+[See the Windows and Android walkthrough](https://github.com/mohabgabber/lifeos/wiki/Tour) · [Upgrade from 2.7.1](https://github.com/mohabgabber/lifeos/wiki/Upgrade) · [Prepare a signed release](deployment/RELEASES.md)
 
 | Try this | What to look for |
 | --- | --- |
@@ -66,10 +66,10 @@ Use matching versions of the server and clients. Keep Stable as the default. Bet
 
 | Area | Location |
 | --- | --- |
-| Go API and database | [Backend feature map](backend/README.md) · [SQL](backend/sql/) · [API reference](docs/API.md) |
+| Go API and database | [Backend feature map](backend/README.md) · [SQL](backend/sql/) · [API reference](https://github.com/mohabgabber/lifeos/wiki/API) |
 | Windows and Android | [Flutter app](app/) |
 | Browser | [Sign-in and downloads](web/) · [Daily extension](backend/extension/daily/) |
-| Hosting | [Deployment](deployment/) · [Optional workers](workers/) |
+| Hosting | [Deployment](deployment/) · [Optional workers](backend/workers/) · [Shield](deployment/shield/) · [Media services](deployment/services/) |
 
 ## Help improve LifeOS
 

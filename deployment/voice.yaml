@@ -5,7 +5,7 @@ services:
       LIFEOS_LISTEN: http://narration:8091
   narration:
     build:
-      context: ./narration
+      context: ./backend/workers/narration
       args:
         LIFEOS_ENABLE_KOKORO: "0"
     networks: [voice]

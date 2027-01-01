@@ -5,7 +5,7 @@ services:
       MUSIC_WORKER_KEY: ${MUSIC_WORKER_KEY:?provide a separate Music worker key}
     networks: [audio-encoding]
   audio-encoder:
-    build: ./workers/cinema
+    build: ./backend/workers/cinema
     environment:
       MUSIC_WORKER_KEY: ${MUSIC_WORKER_KEY:?provide a separate Music worker key}
     networks: [audio-encoding]

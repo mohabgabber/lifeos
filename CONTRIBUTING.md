@@ -1,6 +1,6 @@
 # Contributing to LifeOS
 
-Review the [LifeOS license](LICENSE) and [third-party notices](THIRD_PARTY.md) before offering code or assets. Contribute original changes under the same license. Identify any separate third-party material and its license. List the files, changes, date and authors in the change record.
+Review the [LifeOS license](LICENSE) and [third-party notices](THIRD_PARTY.md) before offering code or assets. Contribute original changes under the same license. Identify any separate third-party material and its license. Use atomic commits with Conventional Commit messages. Git records the files, dates and authors. Describe the change in each commit and credit co-authors.
 
 ## Reproduce an issue
 
@@ -12,14 +12,14 @@ Run commands from the repository root unless a step changes directories. The [Go
 
 ## Project icons
 
-The vector source lives in `tools/app-icons.mjs`. Use Node with `@resvg/resvg-js` 2.6.2. Set `ONLY_ICON=projects` and run `node tools/app-icons.mjs sizes.png` to update the Projects tile and inspect the preview. Leave the preview file out of source control.
+The vector source lives in `app/tool/app-icons.mjs`. Use Node with `@resvg/resvg-js` 2.6.2. Set `ONLY_ICON=projects` and run `node app/tool/app-icons.mjs sizes.png` to update the Projects tile and inspect the preview. Leave the preview file out of source control.
 
 ## Prepare a change
 
 1. Branch from the active development branch. Keep related source, tests and user-facing documentation together.
 2. Add a regression case. For UI changes, check narrow and wide windows, keyboard navigation, enlarged text and reduced motion. For changes to sync or storage, exercise two accounts and an interrupted connection.
 3. Run the relevant checks below and report any skipped prerequisites. Run database tests only against a disposable PostgreSQL database.
-4. Describe every change, data migration, compatibility consequence and rollback step. Add a dated entry to [the changelog](CHANGELOG.md). Include upstream attribution, version, license and redistribution evidence for new dependencies or content.
+4. Describe every change, data migration, compatibility consequence and rollback step. Include upstream attribution, version, license and redistribution evidence for new dependencies or content.
 
 ```sh
 go vet ./...

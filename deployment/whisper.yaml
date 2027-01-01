@@ -2,7 +2,7 @@ services:
   diary-stt:
     image: ${LIFEOS_PROJECT:?}-whisper:base
     build:
-      context: ./workers/diary
+      context: ./backend/workers/diary
       args:
         MODEL: base
         AVX2: "OFF"

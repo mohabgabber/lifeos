@@ -35,7 +35,7 @@ for icon in lifeos_monochrome audio_service_{stop,pause,play_arrow,skip_previous
 done
 abis=(arm64-v8a armeabi-v7a x86_64)
 unzip -Z1 "$src" > "$work/entries"
-unzip -p "$src" assets/flutter_assets/assets/legal/third-party-notices.txt | cmp - docs/third-party-notices.txt
+unzip -p "$src" assets/flutter_assets/assets/legal/third-party-notices.txt | cmp - ci/legal/third-party-notices.txt
 for abi in "${abis[@]}"; do
     grep -Fx "lib/$abi/libflutter.so" "$work/entries" >/dev/null
     grep -Fx "lib/$abi/libapp.so" "$work/entries" >/dev/null

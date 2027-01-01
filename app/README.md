@@ -43,7 +43,7 @@ flutter build apk --release --build-number="$BUILD_NUMBER"
 
 Verify the resulting APK signature and manifest before distribution. An existing installation requires compatible application identity, signing certificate and a newer build. Android requires installation confirmation. Back up your signing key separately.
 
-See the [distribution guide](../docs/distribution.md) to include the exact source link when sharing a client build.
+See the [distribution guide](https://github.com/mohabgabber/lifeos/wiki/Distribution) to include the exact source link when sharing a client build.
 
 ## Browser companion
 
@@ -60,7 +60,7 @@ flutter analyze
 flutter test
 ```
 
-Check a new installation, upgrades, account switching, interrupted downloads and offline reconnects on each device you intend to support. Use synthetic data. See [privacy](../docs/privacy.md) and [security reporting](../SECURITY.md).
+Check a new installation, upgrades, account switching, interrupted downloads and offline reconnects on each device you intend to support. Use synthetic data. See [privacy](https://github.com/mohabgabber/lifeos/wiki/Privacy) and [security reporting](../SECURITY.md).
 
 ---
 

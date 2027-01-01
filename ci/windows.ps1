@@ -47,7 +47,7 @@ foreach ($name in 'host','gatewayPublic','gatewayEndpoint','gatewayExit') {
 go build -trimpath -ldflags="$gatewayFlags" -o "$release/ShieldVPN.exe" ./backend/cmd/shieldlink
 if ($LASTEXITCODE) {throw 'ShieldLink build failed'}
 Copy-Item app/windows/GETTING-STARTED.txt -Destination $release
-Copy-Item docs/third-party-notices.txt -Destination $release
+Copy-Item ci/legal/third-party-notices.txt -Destination $release
 $vs=& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 $crt=Get-Item "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" | Sort-Object FullName -Descending | Select-Object -First 1
 if(!$crt){throw 'Visual C++ Redistributable missing'}
