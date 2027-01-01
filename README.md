@@ -73,7 +73,7 @@ Use matching versions of the server and clients. Keep Stable as the default. Bet
 
 ## Help improve LifeOS
 
-Make an atomic commit after each verified change and use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit messages.
+Work on `dev`. Temporary feature and agent branches merge only into `dev` and are deleted after merging. Open a `dev` → `stage` pull request for verification and automatic promotion to `main`. Make an atomic commit after each verified change and use [Conventional Commits](https://www.conventionalcommits.org/en/v1.0.0/) for commit messages.
 
 Read the [contributor guide](CONTRIBUTING.md) and [community expectations](CODE_OF_CONDUCT.md). Use a minimal synthetic reproduction for bug reports. Report sensitive issues through the [security process](SECURITY.md). Keep personal information, production configuration and private diagnostics out of public discussions.
 

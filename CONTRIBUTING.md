@@ -16,9 +16,9 @@ The vector source lives in `app/tool/app-icons.mjs`. Use Node with `@resvg/resvg
 
 ## Prepare a change
 
-1. Branch from the active development branch. Keep related source, tests and user-facing documentation together.
+1. Work on `dev`. Short-lived `feature/*` and `agent/*` branches start from `dev`, merge only into `dev` and are deleted on merge. Keep related source, tests and user-facing documentation together.
 2. Add a regression case. For UI changes, check narrow and wide windows, keyboard navigation, enlarged text and reduced motion. For changes to sync or storage, exercise two accounts and an interrupted connection.
-3. Run the relevant checks below and report any skipped prerequisites. Run database tests only against a disposable PostgreSQL database.
+3. Use GitHub Actions for the checks below and report any skipped prerequisites. Run database tests only against a disposable PostgreSQL database.
 4. Describe every change, data migration, compatibility consequence and rollback step. Include upstream attribution, version, license and redistribution evidence for new dependencies or content.
 
 ```sh
