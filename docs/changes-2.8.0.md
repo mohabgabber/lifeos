@@ -4,6 +4,12 @@
 
 This index tracks work for the preview. Server code and SQL now live in `backend/`, native clients in `app/`, and the sign-in and download portal in `web/`. See the [backend file index](backend-files-2.8.0.md) for the complete Go and SQL move and [feature map](../backend/README.md) for package responsibilities. See the [release notes](../CHANGELOG.md) for the user-facing summary.
 
+## Repository layout · 2027-01-01 · Mohab Gabber
+
+- Moved the optional Cinema, Journal, Music and Shield files to [deployment/compose](../deployment/compose/). Updated the installer, gateway and Tor build paths, deployment tests and service guides.
+- Moved the [browser companion](../backend/extension/) into the backend. Updated Go imports, Docker inputs, Windows packaging, release checks, the asset inventory and installation links.
+- Removed the standalone roadmap and its navigation links.
+
 ## Original Home and release illustrations, shared surfaces and frame timing
 
 - [app/lib/home_weather.dart](../app/lib/home_weather.dart)
@@ -113,10 +119,10 @@ This index tracks work for the preview. Server code and SQL now live in `backend
 
 ## Daily spacing, timeline layout, floating timers and focus controls
 
-- [extension/daily/daily.js](../extension/daily/daily.js)
-- [extension/daily/manifest.json](../extension/daily/manifest.json)
-- [extension/daily/picker.html](../extension/daily/picker.html)
-- [extension/daily/picker.js](../extension/daily/picker.js)
+- [backend/extension/daily/daily.js](../backend/extension/daily/daily.js)
+- [backend/extension/daily/manifest.json](../backend/extension/daily/manifest.json)
+- [backend/extension/daily/picker.html](../backend/extension/daily/picker.html)
+- [backend/extension/daily/picker.js](../backend/extension/daily/picker.js)
 - [app/lib/daily.dart](../app/lib/daily.dart)
 - [app/lib/daily_places.dart](../app/lib/daily_places.dart)
 - [app/lib/daily_plan.dart](../app/lib/daily_plan.dart)
@@ -337,7 +343,6 @@ This index tracks work for the preview. Server code and SQL now live in `backend
 - [docs/MIND.md](../docs/MIND.md)
 - [README.md](../README.md)
 - [docs/RESEARCH.md](../docs/RESEARCH.md)
-- [ROADMAP.md](../ROADMAP.md)
 - [SECURITY.md](../SECURITY.md)
 - [docs/TOOLBOX.md](../docs/TOOLBOX.md)
 - [docs/UPDATES.md](../docs/UPDATES.md)

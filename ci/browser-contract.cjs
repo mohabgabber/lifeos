@@ -1,6 +1,6 @@
 // Exercise MV3 handlers without a browser profile, network, or credentials.
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
-const root='extension/daily/'
+const root='backend/extension/daily/'
 const manifest=JSON.parse(fs.readFileSync(root+'manifest.json'))
 assert.equal(manifest.manifest_version,3)
 assert.equal(manifest.incognito,'not_allowed')

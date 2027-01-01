@@ -5,8 +5,8 @@ import (
 	"bytes"
 	"encoding/json"
 	"io"
+	"lifeos/backend/extension"
 	"lifeos/backend/internal/platform"
-	"lifeos/extension"
 	"net/http/httptest"
 	"testing"
 )

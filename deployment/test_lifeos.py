@@ -120,6 +120,22 @@ class DeploymentTest(unittest.TestCase):
         self.assertNotIn("opaque", str(err.exception))
 
     @unittest.skipUnless(shutil.which("docker"), "Docker CLI not installed")
+    def test_gateway_build_paths(self):
+        # The standalone gateway is the first Compose file, so its directory
+        # anchors the build contexts for both services.
+        result = subprocess.run(
+            ["docker", "compose", "-p", "lifeos-shield", "-f", "deployment/compose/shield.yaml",
+             "-f", "shield/tor.yaml", "config", "--format", "json"],
+            cwd=lifeos.ROOT, capture_output=True, text=True, check=True,
+            env={**self.stack.env, "SHIELD_HOST": "gateway.example.org", "SHIELD_IMAGE_TAG": "test"})
+        services = json.loads(result.stdout)["services"]
+        for service, filename in (("shield", "Dockerfile"), ("shield-tor", "Tor.Dockerfile")):
+            build = services[service]["build"]
+            dockerfile = Path(build["context"]) / build["dockerfile"]
+            self.assertEqual(dockerfile.resolve(), lifeos.ROOT / "shield" / filename)
+            self.assertTrue(dockerfile.is_file())
+
+    @unittest.skipUnless(shutil.which("docker"), "Docker CLI not installed")
     def test_compose_render(self):
         for profile in ("core", "full"):
             c = sample()
@@ -141,6 +157,9 @@ class DeploymentTest(unittest.TestCase):
                 self.assertEqual(set(services), {"app", "db"})
             else:
                 self.assertEqual(set(services), {"app", "db", "narration", "encoder", "diary-stt", "audio-encoder"})
+                for encoder in ("encoder", "audio-encoder"):
+                    self.assertEqual(Path(services[encoder]["build"]["context"]).resolve(),
+                                     lifeos.ROOT / "workers/cinema")
                 for name, service in services.items():
                     if name == "app":
                         continue

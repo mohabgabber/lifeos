@@ -4,8 +4,8 @@ import (
 	"archive/zip"
 	"bytes"
 	"encoding/json"
+	"lifeos/backend/extension"
 	"lifeos/backend/internal/platform"
-	"lifeos/extension"
 	"net/http"
 	"strconv"
 )

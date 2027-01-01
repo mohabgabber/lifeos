@@ -108,7 +108,7 @@ def asset_files():
         "app/android/app/src/main/res/**/*", "backend/internal/atlas/*", "backend/internal/foods/*.gz",
         "campaigns/*.json", "contracts/**/*.lifeos-*", "contracts/**/*.json", "careers_data/*.json",
         "tools/careers-data/*.parquet", "tools/careers-data/manifest.json", "web/*",
-        "extension/daily/*", "workers/diary/*LICENSE*", "docs/badges/*.svg",
+        "backend/extension/daily/*", "workers/diary/*LICENSE*", "docs/badges/*.svg",
     )
     for p in sorted({p for pattern in patterns for p in ROOT.glob(pattern) if p.is_file()}):
         if p.parent == APP / "assets" and p.suffix == ".go":

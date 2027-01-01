@@ -17,7 +17,7 @@
 
 **2.8.0 local preview.** Public releases and binary downloads are pending verification. The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](docs/distribution.md) and [third-party review](THIRD_PARTY.md).
 
-[Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)
+[Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Changes](CHANGELOG.md)
 
 ## Take a tour
 
@@ -70,7 +70,7 @@ Use the same reviewed revision across platforms when evaluating this preview. Ke
 | --- | --- |
 | Go API and database | [Backend feature map](backend/README.md) · [SQL](backend/sql/) · [API reference](docs/API.md) |
 | Windows and Android | [Flutter app](app/) |
-| Browser | [Sign-in and downloads](web/) · [Daily extension](extension/daily/) |
+| Browser | [Sign-in and downloads](web/) · [Daily extension](backend/extension/daily/) |
 | Hosting | [Deployment](deployment/) · [Optional workers](workers/) |
 
 ## Help improve LifeOS

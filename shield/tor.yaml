@@ -1,11 +1,11 @@
-# Optional overlay. Start together with compose.shield.yaml.
+# Optional overlay. Load after deployment/compose/shield.yaml. Paths resolve from that file.
 services:
   shield:
     environment:
       SHIELD_TOR: "yes"
   shield-tor:
     build:
-      context: .
+      context: ../..
       dockerfile: shield/Tor.Dockerfile
     restart: unless-stopped
     network_mode: service:shield
