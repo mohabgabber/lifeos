@@ -62,7 +62,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       - name: Require matching reviewed sources and an existing main tag
-        env:
         run: |
           set -euo pipefail
           python3 -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
