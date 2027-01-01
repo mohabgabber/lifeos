@@ -98,7 +98,7 @@ jobs:
           python3 -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
           test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
-          sdkmanager "build-tools;36.0.0"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;36.0.0"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           pattern: prepared-*
