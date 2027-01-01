@@ -9,9 +9,9 @@ import subprocess
 from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 APP = ROOT / "app"
-LEGAL = ROOT / "ci" / "legal"
+LEGAL = Path(__file__).resolve().parent / "legal"
 
 
 def text(p):
@@ -151,13 +151,19 @@ def main():
     records, notices = inventory()
     output = ["LifeOS | Third-party attribution texts", "",
               "Each listed component retains its own terms. See THIRD_PARTY.md for asset attribution",
-              "and ci/legal/third-party-inventory.json for versions, scope, links and lockfile checksums.",
+              "and deployment/ci/legal/third-party-inventory.json for versions, scope, links and lockfile checksums.",
               "This list includes development tools and dependencies targeting other platforms.", "",
               text(ROOT / "THIRD_PARTY.md"), ""]
     for name in ("backend/internal/atlas/LICENSE", "app/assets/hobbies/flags-LICENSE.txt",
-                 "backend/tools/careers-data/NOTICE.md", "app/windows/WireGuard-LICENSE.txt",
+                 "app/windows/WireGuard-LICENSE.txt",
                  "backend/workers/diary/Whisper-LICENSE"):
         output.extend(["=" * 80, name, "", text(ROOT / name), ""])
+    dataset = "backend/tools/careers-data/README.md"
+    heading = "## Careers historical exercise data"
+    _, marker, body = text(ROOT / dataset).partition("\n" + heading + "\n")
+    if not marker or not body.strip():
+        raise SystemExit("Missing historical exercise data attribution")
+    output.extend(["=" * 80, dataset, "", heading + "\n" + body, ""])
     for mark, (body, titles) in notices.items():
         output.extend(["=" * 80, *titles, "SHA-256 " + mark, "", body, ""])
     for name, content in (

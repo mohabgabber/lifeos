@@ -1,4 +1,4 @@
-; Built by ci/windows.ps1. The MSI is embedded, so setup needs no network.
+; Built by deployment/ci/windows.ps1. The MSI is embedded, so setup needs no network.
 [Setup]
 AppId={{14744ED6-4FC6-46D9-80C7-34C545C5376A}
 AppName=LifeOS

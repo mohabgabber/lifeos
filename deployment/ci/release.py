@@ -13,7 +13,7 @@ import tempfile
 import zipfile
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 ABIS = ("arm64-v8a", "armeabi-v7a", "x86_64")
 MIB = 1 << 20
 
@@ -124,7 +124,7 @@ def assemble(folder, info, prepared):
     for name in (installer_name(info), "LifeOS-Browser.zip"):
         shutil.copyfile(prepared / name, folder / name)
     for name in ("third-party-notices.txt", "third-party-inventory.json"):
-        shutil.copyfile(ROOT / "ci" / "legal" / name, folder / name)
+        shutil.copyfile(Path(__file__).resolve().parent / "legal" / name, folder / name)
     installer = folder / installer_name(info)
     with zipfile.ZipFile(folder / "LifeOS-Browser.zip") as archive:
         require(sorted(archive.namelist()) == sorted(["manifest.json", "daily.js", "lifeos.png", "picker.js", "picker.html"])

@@ -16,7 +16,7 @@ import (
 
 const AndroidSigningPrefix = "android:apk-key-hash:"
 
-// Matches the release certificate required by ci/android.sh. An operator
+// Matches the release certificate required by deployment/ci/sign_android.sh. An operator
 // deploying to a different domain must authorize that site's signing app.
 func OfficialAndroidSite(s *platform.Server) bool {
 	return s.Secure && s.Origin != "" && s.Origin == os.Getenv("LIFEOS_OFFICIAL_ORIGIN")

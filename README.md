@@ -69,7 +69,7 @@ Use matching versions of the server and clients. Keep Stable as the default. Bet
 | Go API and database | [Backend feature map](backend/README.md) · [SQL](backend/sql/) · [API reference](https://github.com/mohabgabber/lifeos/wiki/API) |
 | Windows and Android | [Flutter app](app/) |
 | Browser | [Sign-in and downloads](web/) · [Daily extension](backend/extension/daily/) |
-| Hosting | [Deployment](deployment/) · [Optional workers](backend/workers/) · [Shield](deployment/shield/) · [Media services](deployment/services/) |
+| Hosting | [Deployment](deployment/) · [Build and release tools](deployment/ci/) · [Optional workers](backend/workers/) · [Shield](deployment/shield/) · [Media services](deployment/services/) |
 
 ## Help improve LifeOS
 
@@ -79,4 +79,15 @@ Read the [contributor guide](CONTRIBUTING.md) and [community expectations](CODE_
 
 ---
 
-See the [copyright notice](NOTICE) for ownership and contact details.
+## Copyright notice
+
+LifeOS
+Copyright © 2027 Mohab Gabber
+Copyright owner: Mohab Gabber
+Communications and licensing: mohab.gabber@aktyvus.org
+
+This notice applies to original LifeOS material owned by Mohab Gabber.
+Third-party works remain the property of their respective rights holders.
+Original LifeOS material owned by Mohab Gabber is covered by the
+LifeOS Noncommercial Public Source License 1.0 in LICENSE.
+See THIRD_PARTY.md for the distribution review.

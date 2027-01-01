@@ -33,14 +33,14 @@ jobs:
           persist-credentials: false
       - name: Verify deployment tooling
         run: |
-          python3 -B ci/test_source_review.py
-          python3 -B ci/test_release.py
-          bash -n ci/sign_android.sh
+          python3 -B deployment/ci/test_source_review.py
+          python3 -B deployment/ci/test_release.py
+          bash -n deployment/ci/sign_android.sh
           python3 -B deployment/test_lifeos.py
           node --check web/downloads.js
           node --check web/signin.js
           node --check backend/extension/daily/picker.js
-          node ci/browser-contract.cjs
+          node deployment/ci/browser-contract.cjs
       - name: Check server against a disposable database
         run: |
           set -euo pipefail
@@ -64,7 +64,7 @@ jobs:
           PUBLIC_SOURCE: ${{ !github.event.repository.private }}
         run: |
           set -euo pipefail
-          python3 -B ci/source_review.py --public
+          python3 -B deployment/ci/source_review.py --public
           docker run --rm -v "$PWD:/src" -w /src -e LIFEOS_PACKAGE_COMPANION=1 \
             golang:1.27.4-bookworm go test -count=1 -run '^TestReleaseExtensionBundle$' \
             -ldflags="-X lifeos/backend.revision=$GITHUB_SHA -X lifeos/backend.publishedRepository=https://github.com/$GITHUB_REPOSITORY" ./backend
@@ -94,8 +94,8 @@ jobs:
           PUBLIC_SOURCE: ${{ !github.event.repository.private }}
         run: |
           set -euo pipefail
-          python3 -B ci/source_review.py --public
-          python3 -B ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
+          python3 -B deployment/ci/source_review.py --public
+          python3 -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
           test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
           sdkmanager "build-tools;36.0.0"
@@ -111,11 +111,11 @@ jobs:
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
           ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_STORE_PASSWORD }}
           ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
-        run: bash ci/sign_android.sh
+        run: bash deployment/ci/sign_android.sh
       - name: Authenticate Windows setup, incremental blocks and exact release checksums
         env:
           WINDOWS_UPDATE_KEY_B64: ${{ secrets.WINDOWS_UPDATE_KEY_B64 }}
-        run: python3 -B ci/release.py assemble "$RELEASE_TAG" "$GITHUB_SHA"
+        run: python3 -B deployment/ci/release.py assemble "$RELEASE_TAG" "$GITHUB_SHA"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: signed-clients
@@ -145,7 +145,7 @@ jobs:
           PUBLIC_SOURCE: ${{ !github.event.repository.private }}
         run: |
           set -euo pipefail
-          python3 -B ci/source_review.py --public
+          python3 -B deployment/ci/source_review.py --public
           [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-beta\.[0-9]+)?$ ]]
           test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$GITHUB_SHA"
           test "$(git rev-parse refs/remotes/origin/main)" = "$GITHUB_SHA"
@@ -162,7 +162,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          python3 -B ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
+          python3 -B deployment/ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
           flags=()
           if [[ "$RELEASE_TAG" == *-beta.* ]]; then flags+=(--prerelease); fi
@@ -223,7 +223,7 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -euo pipefail
-          python3 -B ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
+          python3 -B deployment/ci/release.py verify "$RELEASE_TAG" "$GITHUB_SHA"
           test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
       - name: Deploy approved digest
         env:

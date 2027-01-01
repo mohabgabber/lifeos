@@ -34,13 +34,13 @@ jobs:
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -eu
-          python -B ci/test_source_review.py
+          python -B deployment/ci/test_source_review.py
           if [[ "$PUBLIC_SOURCE" == true && "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            source_url=$(python -B ci/source_review.py --public)
+            source_url=$(python -B deployment/ci/source_review.py --public)
             echo "LIFEOS_SOURCE_URL=$source_url" >> "$GITHUB_ENV"
           fi
           if [[ -n "$RELEASE_TAG" ]]; then
-            python -B ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
+            python -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
           fi
       - name: Select Flutter
         run: |
@@ -72,7 +72,7 @@ jobs:
             choco install innosetup --version=6.7.4 --no-progress -y
             if ($LASTEXITCODE) { throw 'Inno Setup installation failed' }
           }
-          ./ci/windows.ps1 -OutputDirectory "$env:RUNNER_TEMP/prepared" -PrepareOnly
+          ./deployment/ci/windows.ps1 -OutputDirectory "$env:RUNNER_TEMP/prepared" -PrepareOnly
       - name: Android unsigned smoke build
         if: runner.os == 'Linux'
         working-directory: app
@@ -86,7 +86,7 @@ jobs:
             cp "$RUNNER_TEMP/wrapper_seed/android/gradle/wrapper/gradle-wrapper.jar" android/gradle/wrapper/
           fi
           chmod +x android/gradlew
-          cp ../ci/legal/third-party-notices.txt assets/legal/
+          cp ../deployment/ci/legal/third-party-notices.txt assets/legal/
           flutter build apk --release --no-pub --build-number="${BUILD:-1}" --dart-define="LIFEOS_SOURCE_URL=${LIFEOS_SOURCE_URL:-}"
           mkdir -p "$RUNNER_TEMP/prepared"
           cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/prepared/"

@@ -31,7 +31,7 @@ function worker(file){
  return run
 }
 async function main(){
- const legacy=worker('ci/browser-2.5.3.fixture')
+ const legacy=worker('deployment/ci/browser-2.5.3.fixture')
  const send=msg=>new Promise(resolve=>chrome.runtime.onMessageExternal.handler(msg,{origin:'https://life.example.org',frameId:0,tab},resolve))
  const member='member',device='device',nonce='test',ticket='x'.repeat(43)
  const login={until:Date.now()+60000,nonce,device,tab:tab.id}
