@@ -6,7 +6,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import re
 
 root = Path(__file__).resolve().parent.parent
-out = root / 'contracts' / 'research'
+out = root / 'backend' / 'contracts' / 'research'
 out.mkdir(parents=True, exist_ok=True)
 kinds = dict(documents='Document', authors='Author', passages='Passage', claims='Claim',
              terms='Term', references='Reference', edges='Edge', exhibits='Exhibit')

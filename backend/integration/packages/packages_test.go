@@ -30,7 +30,7 @@ func TestPackageAmbiguousNames(t *testing.T) {
 }
 
 func TestAcademyCourseImportEnvelope(t *testing.T) {
-	blob, err := os.ReadFile("../../../contracts/course/example.lifeos-course")
+	blob, err := os.ReadFile("../../contracts/course/example.lifeos-course")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -15,7 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'widget_test.dart' show FakeApi;
 
 List<Json> fixture(String file) =>
-    (jsonDecode(File('../careers_data/$file.json').readAsStringSync()) as List)
+    (jsonDecode(File('../backend/careers_data/$file.json').readAsStringSync()) as List)
         .cast<Json>();
 const defaults = {
   'start': '2015-01-01',

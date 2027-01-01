@@ -183,7 +183,7 @@ void main() {
   test(
     'Optional puzzle archive validates every graph and rejects changed bytes',
     () async {
-      final bytes = await File('../campaigns/field-notes-v1.json')
+      final bytes = await File('../backend/campaigns/field-notes-v1.json')
           .readAsBytes();
       final extended = decodeFieldNotes(bytes);
       for (final p in originalCampaigns) {
@@ -392,7 +392,7 @@ void main() {
   });
   test('Historical backtests are repeatable, time-bounded and allow isolated fixes', () {
     final sample = (jsonDecode(
-      File('../careers_data/ecb.json').readAsStringSync(),
+      File('../backend/careers_data/ecb.json').readAsStringSync(),
     ) as List).cast<Json>();
     final q = QuantAudit(sample, 4, 0);
     final locked = approvedAllocations({

@@ -3,16 +3,11 @@ WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
 COPY backend/ ./backend/
-COPY careers_data/ ./careers_data/
 COPY app/assets/embed.go ./app/assets/
 COPY app/assets/legal/LICENSE app/assets/legal/NOTICE ./app/assets/legal/
 COPY app/assets/updates/notes.json app/assets/updates/history.json ./app/assets/updates/
 COPY app/assets/hobbies/data.json ./app/assets/hobbies/
-COPY campaigns/embed.go campaigns/field-notes-v1.json ./campaigns/
 COPY app/assets/icons/ ./app/assets/icons/
-COPY contracts/embed.go ./contracts/
-COPY contracts/course/*.schema.json ./contracts/course/
-COPY contracts/research/*.schema.json ./contracts/research/
 ARG REVISION=local
 ARG LIFEOS_SOURCE_REPOSITORY
 RUN --mount=type=cache,target=/root/.cache/go-build CGO_ENABLED=0 go build -trimpath -ldflags="-s -w -X main.revision=$REVISION -X main.publishedRepository=$LIFEOS_SOURCE_REPOSITORY" -o /ledger ./backend/cmd/lifeos

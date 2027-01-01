@@ -2,11 +2,11 @@ package worklab
 
 import (
 	"encoding/json"
+	"lifeos/backend/careers_data"
 	homemodel "lifeos/backend/home/model"
 	"lifeos/backend/internal/platform"
 	syncdatamodel "lifeos/backend/syncdata/model"
 	worklabmodel "lifeos/backend/worklab/model"
-	"lifeos/careers_data"
 	"net/http"
 	"slices"
 	"strings"

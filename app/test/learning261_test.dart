@@ -42,7 +42,7 @@ void main() {
     '78 historical cases stay bounded, stable across rounds and reproducible',
     () {
       final sample = (jsonDecode(
-        File('../careers_data/ecb.json').readAsStringSync(),
+        File('../backend/careers_data/ecb.json').readAsStringSync(),
       ) as List).cast<Json>();
       for (int year = 2000; year <= 2025; year++) {
         for (int basket = 0; basket < QuantAudit.baskets.length; basket++) {

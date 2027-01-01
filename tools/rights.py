@@ -106,7 +106,7 @@ def asset_files():
     patterns = (
         "app/assets/**/*", "app/windows/*LICENSE*", "app/windows/runner/resources/*",
         "app/android/app/src/main/res/**/*", "backend/internal/atlas/*", "backend/internal/foods/*.gz",
-        "campaigns/*.json", "contracts/**/*.lifeos-*", "contracts/**/*.json", "careers_data/*.json",
+        "backend/campaigns/*.json", "backend/contracts/**/*.lifeos-*", "backend/contracts/**/*.json", "backend/careers_data/*.json",
         "tools/careers-data/*.parquet", "tools/careers-data/manifest.json", "web/*",
         "backend/extension/daily/*", "workers/diary/*LICENSE*", "docs/badges/*.svg",
     )

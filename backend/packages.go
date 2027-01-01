@@ -3,9 +3,9 @@ package backend
 import (
 	"encoding/json"
 	"fmt"
+	"lifeos/backend/contracts"
 	"lifeos/backend/internal/platform"
 	toolboxmodel "lifeos/backend/toolbox/model"
-	"lifeos/contracts"
 	"net/http"
 	"strings"
 )
