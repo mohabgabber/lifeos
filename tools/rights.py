@@ -10,7 +10,7 @@ from urllib.parse import urlsplit
 from urllib.request import url2pathname
 
 ROOT = Path(__file__).resolve().parents[1]
-MOBILE = ROOT / "mobile"
+APP = ROOT / "app"
 DOCS = ROOT / "docs"
 
 
@@ -53,7 +53,7 @@ def packages():
                "https://pkg.go.dev/" + name + "@" + version,
                hashes[name, version], Path(paths["GOMODCACHE"]) / cache)
 
-    config = json.loads((MOBILE / ".dart_tool/package_config.json").read_bytes())
+    config = json.loads((APP / ".dart_tool/package_config.json").read_bytes())
     folders = {p["name"]: pubpath(p["rootUri"]) for p in config["packages"]
                if p["rootUri"].startswith("file:")}
     sdk = pubpath(config["flutterRoot"])
@@ -62,7 +62,7 @@ def packages():
     yield ("dart-sdk", "Dart", config["generatorVersion"], "toolchain", "https://dart.dev/",
            None, sdk / "bin/cache/dart-sdk")
 
-    lock = text(MOBILE / "pubspec.lock")
+    lock = text(APP / "pubspec.lock")
     for name, block in re.findall(r"^  ([a-z0-9_]+):\n((?:    .*\n)+)", lock, re.M):
         values = {a: b.strip('"') for a, b in re.findall(r"^ +(\w+): (.*)$", block, re.M)}
         folder = folders[name]
@@ -104,14 +104,16 @@ def classification(raw):
 
 def asset_files():
     patterns = (
-        "mobile/assets/**/*", "mobile/windows/*LICENSE*", "mobile/windows/runner/resources/*",
-        "mobile/android/app/src/main/res/**/*", "internal/atlas/*", "internal/foods/*.gz",
+        "app/assets/**/*", "app/windows/*LICENSE*", "app/windows/runner/resources/*",
+        "app/android/app/src/main/res/**/*", "backend/internal/atlas/*", "backend/internal/foods/*.gz",
         "campaigns/*.json", "contracts/**/*.lifeos-*", "contracts/**/*.json", "careers_data/*.json",
-        "tools/careers-data/*.parquet", "tools/careers-data/manifest.json", "portal/*",
+        "tools/careers-data/*.parquet", "tools/careers-data/manifest.json", "web/*",
         "extension/daily/*", "workers/diary/*LICENSE*", "docs/badges/*.svg",
     )
     for p in sorted({p for pattern in patterns for p in ROOT.glob(pattern) if p.is_file()}):
-        if p == MOBILE / "assets/legal/third-party-notices.txt":
+        if p.parent == APP / "assets" and p.suffix == ".go":
+            continue  # Server-side Go source, outside Flutter's declared asset directories.
+        if p == APP / "assets/legal/third-party-notices.txt":
             continue  # Public Android builds copy the generated text here.
         if p.is_symlink() or ROOT not in p.resolve().parents or p.name.startswith("."):
             raise ValueError("Review unexpected asset path.")
@@ -152,8 +154,8 @@ def main():
               "and docs/third-party-inventory.json for versions, scope, links and lockfile checksums.",
               "This list includes development tools and dependencies targeting other platforms.", "",
               text(ROOT / "THIRD_PARTY.md"), ""]
-    for name in ("internal/atlas/LICENSE", "mobile/assets/hobbies/flags-LICENSE.txt",
-                 "tools/careers-data/NOTICE.md", "mobile/windows/WireGuard-LICENSE.txt",
+    for name in ("backend/internal/atlas/LICENSE", "app/assets/hobbies/flags-LICENSE.txt",
+                 "tools/careers-data/NOTICE.md", "app/windows/WireGuard-LICENSE.txt",
                  "workers/diary/Whisper-LICENSE"):
         output.extend(["=" * 80, name, "", text(ROOT / name), ""])
     for mark, (body, titles) in notices.items():

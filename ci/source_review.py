@@ -14,9 +14,9 @@ def notices(root):
         canonical = (root / name).read_text(encoding="utf-8")
         if "Copyright owner: Mohab Gabber" not in canonical or "mohab.gabber@aktyvus.org" not in canonical:
             raise ValueError(f"Missing owner or contact in {name}")
-        if (root / "mobile/assets/legal" / name).read_text(encoding="utf-8") != canonical:
+        if (root / "app/assets/legal" / name).read_text(encoding="utf-8") != canonical:
             raise ValueError(f"Bundled {name} differs from the source")
-    for name in ("portal/downloads.html", "extension/daily/picker.html"):
+    for name in ("web/downloads.html", "extension/daily/picker.html"):
         if (root / name).read_text(encoding="utf-8").count("<!-- lifeos-source -->") != 1:
             raise ValueError(f"Missing or duplicated source marker in {name}")
 

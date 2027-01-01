@@ -4,7 +4,11 @@ LifeOS 2.8.0 is a local preview. Review the [LifeOS license](LICENSE) and [third
 
 ## Reproduce an issue
 
-Start with the [operator guide](deployment/README.md) or [client setup](mobile/README.md). Reproduce against a disposable household with synthetic entries. Include the version, platform, steps, expected result and observed result. Use the [security process](SECURITY.md) for anything sensitive.
+Start with the [operator guide](deployment/README.md) or [client setup](app/README.md). Reproduce against a disposable household with synthetic entries. Include the version, platform, steps, expected result and observed result. Use the [security process](SECURITY.md) for anything sensitive.
+
+## Repository layout
+
+Run commands from the repository root unless a step changes directories. The [Go module](go.mod) covers the [API feature map](backend/README.md), [shared packages](backend/internal/) and [commands](backend/cmd/). Build the server with `go build -o lifeos ./backend/cmd/lifeos`. Run it from the repository root so the process can find the [portal](web/) and [Atlas data](backend/internal/atlas/). The [Windows and Android clients](app/) share one Flutter project.
 
 ## Project icons
 
@@ -22,13 +26,13 @@ go vet ./...
 go test ./...
 python3 -B deployment/test_lifeos.py
 node ci/browser-contract.cjs
-cd mobile
+cd app
 flutter pub get
 flutter analyze
 flutter test
 ```
 
-Use the Go version in `go.mod` and the [Flutter toolchain](mobile/README.md). Keep production credentials, personal records and unredacted screenshots out of changes. Public tests must run without signing or deployment access. Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+Use the Go version in `go.mod` and the [Flutter toolchain](app/README.md). Keep production credentials, personal records and unredacted screenshots out of changes. Public tests must run without signing or deployment access. Follow the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ---
 

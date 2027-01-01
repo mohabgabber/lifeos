@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="portal/lifeos.svg" width="88" alt="LifeOS">
+  <img src="web/lifeos.svg" width="88" alt="LifeOS">
 </p>
 
 <h1 align="center">LifeOS</h1>
@@ -10,14 +10,14 @@
 
 <p align="center">
   <a href="deployment/README.md"><img src="docs/badges/server.svg" alt="Self-host the server"></a>
-  <a href="mobile/README.md#windows"><img src="docs/badges/windows.svg" alt="Windows installation"></a>
-  <a href="mobile/README.md#android"><img src="docs/badges/android.svg" alt="Android installation"></a>
-  <a href="mobile/README.md#browser-companion"><img src="docs/badges/chrome.svg" alt="Browser companion installation"></a>
+  <a href="app/README.md#windows"><img src="docs/badges/windows.svg" alt="Windows installation"></a>
+  <a href="app/README.md#android"><img src="docs/badges/android.svg" alt="Android installation"></a>
+  <a href="app/README.md#browser-companion"><img src="docs/badges/chrome.svg" alt="Browser companion installation"></a>
 </p>
 
 **2.8.0 local preview.** Public releases and binary downloads are pending verification. The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](docs/distribution.md) and [third-party review](THIRD_PARTY.md).
 
-[Documentation](docs/index.html) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)
+[Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Roadmap](ROADMAP.md) · [Changes](CHANGELOG.md)
 
 ## Take a tour
 
@@ -43,7 +43,7 @@ A Linux host runs the Go API and PostgreSQL. The Windows and Android application
 python3 deployment/lifeos.py install --url https://home.example.org
 ```
 
-3. Run `python3 deployment/lifeos.py owner-key` privately on that machine. [Build or install a native client](mobile/README.md), enter the HTTPS address and use the key to create your household.
+3. Run `python3 deployment/lifeos.py owner-key` privately on that machine. [Build or install a native client](app/README.md), enter the HTTPS address and use the key to create your household.
 4. Run `python3 deployment/lifeos.py status` to check the services. Practice a [backup and recovery](deployment/README.md#operation-and-migration) before storing real data.
 
 Core includes the API, portal and database. Add `--profile full` to install optional local narration, transcription and media workers. These builds download additional software and model files. Review resource use, external providers and retention in the [operator guide](deployment/README.md).
@@ -63,6 +63,15 @@ These are build and evaluation targets. Device certification and clean-host test
 | Protocol | Matching server and clients | Test API v1 compatibility before mixing versions |
 
 Use the same reviewed revision across platforms when evaluating this preview. Keep Stable as the default. Beta is an opt-in for a specific device and server. See [update and rollback instructions](deployment/README.md#updates).
+
+## Find the code
+
+| Area | Location |
+| --- | --- |
+| Go API and database | [Backend feature map](backend/README.md) · [SQL](backend/sql/) · [API reference](docs/API.md) |
+| Windows and Android | [Flutter app](app/) |
+| Browser | [Sign-in and downloads](web/) · [Daily extension](extension/daily/) |
+| Hosting | [Deployment](deployment/) · [Optional workers](workers/) |
 
 ## Help improve LifeOS
 

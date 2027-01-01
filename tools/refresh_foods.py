@@ -2,7 +2,7 @@
 Never query for user-entered terms. Run from the repository root for maintenance.
 """
 import gzip, json, math, pathlib, re, time, urllib.request, urllib.parse
-out = pathlib.Path("internal/foods/products.json.gz")
+out = pathlib.Path("backend/internal/foods/products.json.gz")
 source = "https://world.openfoodfacts.org/api/v2/search?"
 fields = "code,brands,product_name,product_name_ar,product_name_en,quantity,nutriments,nutrition_data_per,product_quantity_unit,ingredients_text,allergens_tags,traces_tags"
 def product(row, market):

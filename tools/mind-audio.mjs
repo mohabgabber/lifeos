@@ -52,7 +52,7 @@ for (let i = 0; i < size; i++) {
       (n % 8 === 0 ? 1 : 0.68)
   }
 }
-const dirs = ['mobile/assets/mind']
+const dirs = ['app/assets/mind']
 for (const d of dirs) mkdirSync(d, { recursive: true })
 out.forEach((v, j) => {
   const rms = Math.sqrt(v.reduce((s, x) => s + x * x, 0) / size)

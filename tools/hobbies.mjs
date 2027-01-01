@@ -10,7 +10,7 @@ const codes =
     ' ',
   )
 Array.from(chars).forEach((v, i) => (morse[v] = codes[i]))
-const { words } = JSON.parse(readFileSync('mobile/assets/hobbies/data.json', 'utf8'))
+const { words } = JSON.parse(readFileSync('app/assets/hobbies/data.json', 'utf8'))
 const atlasPractice = fieldGuide()
 const drills = [
   'Sequence',
@@ -28,5 +28,5 @@ const drills = [
 ]
 const data =
   JSON.stringify({ morse, sequence, drills, words, atlasPractice }, null, 2) + '\n'
-mkdirSync('mobile/assets/hobbies', { recursive: true })
-writeFileSync('mobile/assets/hobbies/data.json', data)
+mkdirSync('app/assets/hobbies', { recursive: true })
+writeFileSync('app/assets/hobbies/data.json', data)

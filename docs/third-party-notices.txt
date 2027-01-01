@@ -10,22 +10,22 @@ This list includes development tools and dependencies targeting other platforms.
 
 ## Historical map geometry • GNU GPL v3
 
-**The [editable geometry](internal/atlas/maps.json) in `maps` has separate [GNU GPL v3 terms](internal/atlas/LICENSE). The LifeOS noncommercial restriction does not apply to this dataset.** Source material by A. Ourednik and [Historical Basemaps contributors](https://github.com/aourednik/historical-basemaps), from the [upstream GeoJSON](https://github.com/aourednik/historical-basemaps/tree/master/geojson). The original upstream revision was not recorded.
+**The [editable geometry](backend/internal/atlas/maps.json) in `maps` has separate [GNU GPL v3 terms](backend/internal/atlas/LICENSE). The LifeOS noncommercial restriction does not apply to this dataset.** Source material by A. Ourednik and [Historical Basemaps contributors](https://github.com/aourednik/historical-basemaps), from the [upstream GeoJSON](https://github.com/aourednik/historical-basemaps/tree/master/geojson). The original upstream revision was not recorded.
 
-The LifeOS adaptation dated 2026-12-16 simplifies historical boundaries, groups 15 snapshots by year from 3000 BCE to 2000 CE and encodes closed rings as absolute SVG coordinates. For editing, x is longitude plus 180 and y is 90 minus latitude. [The pack builder](atlas.go) retains overlapping boundaries, attribution and the complete GPL in regional packs. Keep this editable source and changes available with redistributed packs. The separate modern coastline layer `land` uses [Natural Earth public domain data](https://www.naturalearthdata.com/about/terms-of-use/). [Guide entries](internal/atlas/guide.json) carry their own citations.
+The LifeOS adaptation dated 2026-12-16 simplifies historical boundaries, groups 15 snapshots by year from 3000 BCE to 2000 CE and encodes closed rings as absolute SVG coordinates. For editing, x is longitude plus 180 and y is 90 minus latitude. [The pack builder](backend/atlas/atlas.go) retains overlapping boundaries, attribution and the complete GPL in regional packs. Keep this editable source and changes available with redistributed packs. The separate modern coastline layer `land` uses [Natural Earth public domain data](https://www.naturalearthdata.com/about/terms-of-use/). [Guide entries](backend/internal/atlas/guide.json) carry their own citations.
 
 ## Food and movement
 
-- [Open Food Facts contributors](https://world.openfoodfacts.org/data) supply the [modified product database](internal/foods/products.json.gz) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [The importer](tools/refresh_foods.py) selects regional products, filters nutrition records and normalizes serving data. Keep credit and the machine-readable derivative available under ODbL. Separate manufacturer examples reference Tesco UK. See [source notes](internal/foods/SOURCES.md).
-- USDA Agricultural Research Service [FoodData Central](https://fdc.nal.usda.gov/) SR Legacy, April 2018, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The [separate snapshot](internal/foods/sr2018.json.gz) selects nutrient fields and normalizes 7,793 records.
+- [Open Food Facts contributors](https://world.openfoodfacts.org/data) supply the [modified product database](backend/internal/foods/products.json.gz) under [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). [The importer](tools/refresh_foods.py) selects regional products, filters nutrition records and normalizes serving data. Keep credit and the machine-readable derivative available under ODbL. Separate manufacturer examples reference Tesco UK. See [source notes](backend/internal/foods/SOURCES.md).
+- USDA Agricultural Research Service [FoodData Central](https://fdc.nal.usda.gov/) SR Legacy, April 2018, [CC0](https://creativecommons.org/publicdomain/zero/1.0/). The [separate snapshot](backend/internal/foods/sr2018.json.gz) selects nutrient fields and normalizes 7,793 records.
 - [Free Exercise DB by yuhonas](https://github.com/yuhonas/free-exercise-db) supplies exercise data under the Unlicense. This covers the JSON. External photos have separate rights and are excluded from this distribution. Linked Mayo Clinic demonstrations remain external.
-- [Open Exercises Dataset by Laurent Wu](https://github.com/laurentwu/open-exercises-dataset), version 0.2.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [gym importer](mobile/tool/import_gym.py) adapts the taxonomy, names, equipment, aliases, difficulty, movement cues and timing for the [local catalog](mobile/assets/daily/gym_catalog.json).
+- [Open Exercises Dataset by Laurent Wu](https://github.com/laurentwu/open-exercises-dataset), version 0.2.0, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [gym importer](app/tool/import_gym.py) adapts the taxonomy, names, equipment, aliases, difficulty, movement cues and timing for the [local catalog](app/assets/daily/gym_catalog.json).
 
 ## Work Lab and other assets
 
 - Source © European Central Bank, Frankfurt am Main, Germany. [Original rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) are freely available from the ECB. [Terms](https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html). [The classroom series](careers_data/ecb.json) selects seven currencies per euro for 1999–2025, sorts observations and normalizes values.
-- [Historical exercises](tools/careers-data/NOTICE.md) combine a separate ECB subset, [US Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data. Only selected sessions from the [CC BY 4.0 archive segment](https://github.com/ff137/bitstamp-btcusd-minute-data/blob/ac496cb5b69be060c43a38f6336570c2dd87d1ad/DATA_LICENSE) are included. The [manifest](tools/careers-data/manifest.json) records input hashes and ranges. Keep the full exercise notice with both the Parquet and compact client versions.
-- [flag-icons](https://github.com/lipis/flag-icons) v7.3.2, © 2013 Panayiotis Lipiridis, [MIT](mobile/assets/hobbies/flags-LICENSE.txt), supplies flags packed into flags.js.
+- [Historical exercises](tools/careers-data/NOTICE.md) combine a separate ECB subset, [US Treasury yields](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve) and Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data. Only selected sessions from the [CC BY 4.0 archive segment](https://github.com/ff137/bitstamp-btcusd-minute-data/blob/ac496cb5b69be060c43a38f6336570c2dd87d1ad/DATA_LICENSE) are included. The [manifest](tools/careers-data/manifest.json) records input hashes and ranges. Keep the full exercise notice with the Parquet data and the compact source-cache export.
+- [flag-icons](https://github.com/lipis/flag-icons) v7.3.2, © 2013 Panayiotis Lipiridis, [MIT](app/assets/hobbies/flags-LICENSE.txt), supplies flags packed into flags.js.
 - The inventory also lists LifeOS brand and platform resources, generated app artwork and procedural audio, campaign content, the AI-generated Daily dawn image, fictional course and research examples, portal files and extension assets. User libraries, downloaded models and external media are outside this source snapshot.
 
 ## Reproducing the notices
@@ -36,14 +36,14 @@ Run `python tools/rights.py` from a checkout with the Go modules and Flutter pac
 
 The source inventory does not establish the contents or redistribution permissions of a compiled artifact. Keep unreviewed binaries and model weights out of source releases. Before sharing a build, reconcile its actual dependency versions, notices, corresponding source and redistribution conditions. Omit or replace any unverified component.
 
-- **Windows** — [WireGuard for Windows](https://github.com/WireGuard/wireguard-windows) has a [separate notice](mobile/windows/WireGuard-LICENSE.txt). Check the actual [WebView2 redistributable](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution), Visual C++ runtime and Inno Setup. The media plugin downloads [libmpv](https://github.com/media-kit/libmpv-win32-video-build/releases/tag/2023-09-24) and [ANGLE](https://github.com/alexmercerind/flutter-windows-ANGLE-OpenGL-ES/releases/tag/v1.0.1). Verify [mpv build options](https://github.com/mpv-player/mpv/blob/652a1dd90711839acdccc08004056d25514ef2d8/Copyright), codec terms, support DLLs, PDFium and Sherpa-ONNX independently of Dart wrappers.
-- **Android** — Reconcile the resolved [Gradle dependencies](mobile/android/app/build.gradle.kts) and packaged native libraries per ABI, including [WireGuard Android](https://github.com/WireGuard/wireguard-android), AndroidX, Kotlin, Google services, ZXing, OkHttp, media, PDFium and speech runtimes.
-- **Server** — Check the actual Go toolchain and [container packages](Dockerfile), including FFmpeg, eSpeak NG and Tesseract. Preserve operating-system notices and corresponding source where required. Keep the editable geometry, guide and GPL license together in the separate `internal/atlas/` runtime directory. When running a standalone server executable, start it from the project root or install that directory under the working directory alongside the portal. Separate worker recipes can add yt-dlp, LibreOffice, fonts, Poppler and other system packages.
-- **Optional downloads** — [Pyodide](https://pyodide.org/) and Python packages load at runtime. [Voice packs](mobile/lib/narration_pack.dart) fetch [Sherpa-ONNX models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models). [Narration](narration/Dockerfile) adds [Piper](https://github.com/OHF-Voice/piper1-gpl), [LJSpeech voice files](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD) and optional [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). [Transcription](workers/diary/Dockerfile) uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Whisper](workers/diary/Whisper-LICENSE). Verify model weights, training data, runtime engines and workers separately before mirroring binaries or prebuilt images.
+- **Windows** — [WireGuard for Windows](https://github.com/WireGuard/wireguard-windows) has a [separate notice](app/windows/WireGuard-LICENSE.txt). Check the actual [WebView2 redistributable](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution), Visual C++ runtime and Inno Setup. The media plugin downloads [libmpv](https://github.com/media-kit/libmpv-win32-video-build/releases/tag/2023-09-24) and [ANGLE](https://github.com/alexmercerind/flutter-windows-ANGLE-OpenGL-ES/releases/tag/v1.0.1). Verify [mpv build options](https://github.com/mpv-player/mpv/blob/652a1dd90711839acdccc08004056d25514ef2d8/Copyright), codec terms, support DLLs, PDFium and Sherpa-ONNX independently of Dart wrappers.
+- **Android** — Reconcile the resolved [Gradle dependencies](app/android/app/build.gradle.kts) and packaged native libraries per ABI, including [WireGuard Android](https://github.com/WireGuard/wireguard-android), AndroidX, Kotlin, Google services, ZXing, OkHttp, media, PDFium and speech runtimes.
+- **Server** — Check the actual Go toolchain and [container packages](Dockerfile), including FFmpeg, eSpeak NG and Tesseract. Preserve operating-system notices and corresponding source where required. Keep the editable geometry, guide and GPL license together in the separate `backend/internal/atlas/` runtime directory. When running a standalone server executable, start it from the project root or install that directory under the working directory alongside the portal in `web/`. Separate worker recipes can add yt-dlp, LibreOffice, fonts, Poppler and other system packages.
+- **Optional downloads** — [Pyodide](https://pyodide.org/) and Python packages load at runtime. [Voice packs](app/lib/narration_pack.dart) fetch [Sherpa-ONNX models](https://github.com/k2-fsa/sherpa-onnx/releases/tag/tts-models). [Narration](narration/Dockerfile) adds [Piper](https://github.com/OHF-Voice/piper1-gpl), [LJSpeech voice files](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD) and optional [Kokoro](https://github.com/thewh1teagle/kokoro-onnx). [Transcription](workers/diary/Dockerfile) uses [whisper.cpp](https://github.com/ggml-org/whisper.cpp) and [Whisper](workers/diary/Whisper-LICENSE). Verify model weights, training data, runtime engines and workers separately before mirroring binaries or prebuilt images.
 
 
 ================================================================================
-internal/atlas/LICENSE
+backend/internal/atlas/LICENSE
 
 GNU GENERAL PUBLIC LICENSE
                        Version 3, 29 June 2007
@@ -722,7 +722,7 @@ Public License instead of this License.  But first, please read
 
 
 ================================================================================
-mobile/assets/hobbies/flags-LICENSE.txt
+app/assets/hobbies/flags-LICENSE.txt
 
 Flag imagery from flag-icons 7.3.2 (https://github.com/lipis/flag-icons)
 The MIT License (MIT)
@@ -753,7 +753,7 @@ tools/careers-data/NOTICE.md
 
 # Careers historical exercise data
 
-The v1 snapshot contains observations from three sources. The data terms below apply separately to each source. LifeOS is an independent educational tool. The source providers have not endorsed it. [Manifest](manifest.json) records input URLs, ranged byte offsets, retrieval time, SHA-256 checksums, series identifiers and counts. The Parquet file and compact UI packet contain the same normalized data.
+The v1 snapshot contains observations from three sources. The data terms below apply separately to each source. LifeOS is an independent educational tool. The source providers have not endorsed it. [Manifest](manifest.json) records input URLs, ranged byte offsets, retrieval time, SHA-256 checksums, series identifiers and counts. The Parquet file and compact `catalogSnapshot.json` contain the same normalized data. The compact file stays in the source cache selected by the operator and is excluded from the application.
 
 ## Bitstamp candles
 
@@ -777,7 +777,7 @@ For daily series the observation date is a calendar label. UTC midnight the foll
 
 
 ================================================================================
-mobile/windows/WireGuard-LICENSE.txt
+app/windows/WireGuard-LICENSE.txt
 
 Copyright (C) 2018-2026 WireGuard LLC. All Rights Reserved.
 

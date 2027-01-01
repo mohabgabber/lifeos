@@ -22,4 +22,4 @@ __pycache__/
 /releases/
 /expenseledger
 /lifeos
-/mobile/android/.kotlin/
+/app/android/.kotlin/

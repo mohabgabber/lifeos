@@ -16,6 +16,7 @@ Work in progress. Inclusion here does not establish platform verification or pub
 - Expand private exports and deletion, including protection for older device writes.
 - Prepare joint client signing and deployment with separate approvals, versioned packages and rollback support.
 - Change Go, Dart and Android resource namespaces. Retain installed Android component names for upgrade continuity.
+- Organize the repository around the Go backend, Flutter app and web portal. Split the server into [feature packages](backend/README.md) with a single entry point in `backend/cmd/lifeos/`. Group SQL under the backend and feature guides under [documentation](docs/README.md).
 
 See the [dated file index](docs/changes-2.8.0.md) for changes by component.
 

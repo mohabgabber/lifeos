@@ -44,7 +44,7 @@ Two career tracks share a research and corporate simulation workspace. The cover
 | 25 | Skill matrix | Recent 300 attempts, repeat errors, assisted work and delayed recall. Optional summary in Academy. Placement adds private applications, interviews, counteroffers, transfers and an evidence-based CV. |
 | 26 | Simulated economy | Branching 320-company economy, securities, funding, operating results and macro shocks. All company and price events are fictional. |
 
-The lab workspace on Android and Windows runs the same code as the web work files, packaged locally without LifeOS credentials. After editing a lab, run `node scripts/careers-native.mjs` from web, stage the updated mobile asset and exercise both clients. Access goes through the active Careers session. The user must explicitly export files.
+The [native Work Lab workspace](../app/lib/careers_lab.dart) runs on Android and Windows. Exercise both clients after editing a lab. The sign-in portal has no lab interface.
 
 ## Source register and compatibility
 
@@ -55,6 +55,6 @@ The [v1 archive](../tools/careers-data/NOTICE.md) adds selected BTC/USD candles,
 ## Verification
 
 * Run Go tests with a disposable PostgreSQL test database. Check the workspace under a different member and a PIN lock and verify stale versions conflict. Never use a live database for integration tests.
-* Run `npm run build:lab` and `npm test` in web. The Node tests include rate calculations, leakage, capacity, annual and monthly statement reconciliation, closing adjustments and LP cash flows. Compare the generated Jupyter file with an independent Python process. The native HTML execution surface can be checked in Chromium, which does not replace a Windows WebView2 or Android device run.
-* Run `flutter analyze` and `flutter test` in mobile, including the 90-file offline case. The opt-in Windows stream test needs a test MP3 and the release libmpv binary. Check the reader with text plus a failed PDF and a PDF-only lesson. Windows offline storage keeps saved materials until removal, subject to account access. Whole-program synchronization across arbitrary linked dependencies is still open.
-* Verify the two host scripts, worker image and actual speech playback before shipping. See [deployment steps](../deployment/README.md) and [narration controls](../narration/README.md). Browser preparation needs an open reader and awake device. Native preparation can resume after reopening the panel. Do not promise unattended overnight completion or exact cross-device cursor sync for every content type.
+* Check rate calculations, data leakage, capacity, annual and monthly statement reconciliation, closing adjustments and cash flows. Compare exported Jupyter notebooks with independent calculations on synthetic data.
+* Run `flutter analyze` and `flutter test` in `app/`, including the 90-file offline case. The opt-in Windows stream test needs a test MP3 and the release libmpv binary. Check the reader with text plus a failed PDF and a PDF-only lesson. Windows offline storage keeps saved materials until removal, subject to account access. Whole-program synchronization across arbitrary linked dependencies is still open.
+* Verify the two host scripts, worker image and actual speech playback before shipping. See [deployment steps](../deployment/README.md) and [narration controls](../narration/README.md). Native preparation can resume after reopening the panel. Do not promise unattended overnight completion or exact cross-device cursor sync for every content type.

@@ -47,9 +47,9 @@ const svg = (tile, small = false) =>
   '</svg>\n'
 const png = (width, tile = true) =>
   new Resvg(svg(tile, width <= 24), { fitTo: { mode: 'width', value: width } }).render().asPng()
-write('portal/lifeos.svg', svg(true))
-fs.mkdirSync('mobile/assets/brand', { recursive: true })
-write('mobile/assets/brand/genesis.svg', svg(false))
+write('web/lifeos.svg', svg(true))
+fs.mkdirSync('app/assets/brand', { recursive: true })
+write('app/assets/brand/genesis.svg', svg(false))
 const sizes = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
 const index = Buffer.alloc(6 + sizes.length * 16)
 index.writeUInt16LE(1, 2)
@@ -66,8 +66,8 @@ const files = sizes.map((size, i) => {
   start += bytes.length
   return bytes
 })
-write('mobile/windows/runner/resources/app_icon.ico', Buffer.concat([index, ...files]))
-const android = 'mobile/android/app/src/main/res/'
+write('app/windows/runner/resources/app_icon.ico', Buffer.concat([index, ...files]))
+const android = 'app/android/app/src/main/res/'
 for (const [name, mono, tile] of [
   ['drawable/lifeos_mark', false, false],
   ['drawable/lifeos_monochrome', true, false],

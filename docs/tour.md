@@ -25,16 +25,16 @@ Choose **Focus** for timed rounds, **Timer** for an open session or **Countdown*
 With the Flutter SDK set up and package dependencies installed, run the following from the repository root.
 
 ```sh
-cd mobile
+cd app
 flutter test --no-pub tool/preview.dart
 ```
 
 This writes three PNG files into `docs/`. The renderer uses the Flutter SDK's Roboto fonts and installed Windows fonts where available. If it cannot locate the SDK, set `FLUTTER_ROOT` to your SDK folder or pass `--dart-define=LIFEOS_PREVIEW_FONT=/path/to/font.ttf` to supply a fallback font. The phone view uses an Android layout in the Flutter test environment.
 
-For a separate set of screenshots at 140% text scale, append `--dart-define=LIFEOS_PREVIEW_LARGE_TEXT=true`. These go to `mobile/build/large-text/` so the published images stay unchanged.
+For a separate set of screenshots at 140% text scale, append `--dart-define=LIFEOS_PREVIEW_LARGE_TEXT=true`. These go to `app/build/large-text/` so the published images stay unchanged.
 
 ## Check responsiveness on a device
 
-Use the same hardware, refresh rate, power mode and sample account for both builds. In the mobile directory, run `flutter run --profile -d windows --dart-define=LIFEOS_PROFILE_UI=true` or substitute an Android device ID. Compare startup, scrolling through the same entries, switching tabs and leaving the app idle. Check CPU, memory and frame timing in Flutter DevTools.
+Use the same hardware, refresh rate, power mode and sample account for both builds. In the `app/` directory, run `flutter run --profile -d windows --dart-define=LIFEOS_PROFILE_UI=true` or substitute an Android device ID. Compare startup, scrolling through the same entries, switching tabs and leaving the app idle. Check CPU, memory and frame timing in Flutter DevTools.
 
 The optional local log summarizes framework timing while frames are arriving. It compares the slower of build and raster time against one refresh interval and counts pointer presses followed by a scheduled frame that took more than 100 ms to finish on the UI thread. It cannot measure when pixels reach the display. Use a device trace to confirm any suspected delay.

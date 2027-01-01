@@ -14,7 +14,7 @@ schema = 'https://json-schema.org/draft/2020-12/schema'
 
 
 def schemas():
-    src = (root / 'research_types.go').read_text()
+    src = (root / 'backend' / 'research' / 'research_types.go').read_text()
     types = {'string': {'type':'string'}, 'int': {'type':'integer'},
              'float64': {'type':'number'}, 'bool': {'type':'boolean'}}
     def obj(fields, required=()):
@@ -22,7 +22,11 @@ def schemas():
     def array(t):
         return {'type':'array','items':t}
     for name in ['Study',*kinds.values()]:
-        block = re.search('type research'+name+r' struct\s*\{([^}]+)\}',src).group(1)
+        # Public and package-local Go type names share a wire schema.
+        match = re.search(r'type [Rr]esearch'+name+r' struct\s*\{([^}]+)\}', src)
+        if not match:
+            raise ValueError(f'Missing research struct for {name}')
+        block = match.group(1)
         fields = {}
         for val, key in re.findall(r'\w+\s+(\S+)\s+'+chr(96)+r'json:"(\w+)"',block):
             fields[key] = array(types[val[2:]]) if val.startswith('[]') else types[val]
@@ -45,7 +49,7 @@ def schemas():
         required = [k for k in fields if k in {'id','source','title','path','anchor','anchors','name','status','provenance','section','page','kind','citation','from','to','relation'}]
         if name in {'Claim','Passage'}: required.append('text')
         if name=='Claim': required.append('rationale')
-        types['research'+name] = obj(fields,required)
+        types['research'+name] = types['Research'+name] = obj(fields,required)
     types['manifest'] = obj({
       'schema':{'const':'lifeos.research/1'},'title':types['string'],'package_id':{'type':'string','pattern':'^[a-zA-Z0-9_-]{1,80}$'},
       'revision':{'type':'integer','minimum':1,'maximum':100000000},'locale':types['string'],

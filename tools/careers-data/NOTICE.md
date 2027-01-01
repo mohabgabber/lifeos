@@ -1,6 +1,6 @@
 # Careers historical exercise data
 
-The v1 snapshot contains observations from three sources. The data terms below apply separately to each source. LifeOS is an independent educational tool. The source providers have not endorsed it. [Manifest](manifest.json) records input URLs, ranged byte offsets, retrieval time, SHA-256 checksums, series identifiers and counts. The Parquet file and compact UI packet contain the same normalized data.
+The v1 snapshot contains observations from three sources. The data terms below apply separately to each source. LifeOS is an independent educational tool. The source providers have not endorsed it. [Manifest](manifest.json) records input URLs, ranged byte offsets, retrieval time, SHA-256 checksums, series identifiers and counts. The Parquet file and compact `catalogSnapshot.json` contain the same normalized data. The compact file stays in the source cache selected by the operator and is excluded from the application.
 
 ## Bitstamp candles
 

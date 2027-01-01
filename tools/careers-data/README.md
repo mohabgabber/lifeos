@@ -1,6 +1,6 @@
 # Historical exercise warehouse
 
-[NOTICE.md](NOTICE.md) covers rights, units and coverage. [manifest.json](manifest.json) identifies exact release inputs. All code here uses Python 3.12 and DuckDB 1.4.4. Run from the repository root. The Careers UI requires no external database or live vendor access.
+[NOTICE.md](NOTICE.md) covers rights, units and coverage. [manifest.json](manifest.json) identifies exact release inputs. All code here uses Python 3.12 and DuckDB 1.4.4. Run from the repository root. The Work Lab exercises use local data.
 
 ## Read the release
 
@@ -16,7 +16,7 @@ The query verifies the Parquet file, projects recognized columns and filters by 
 uv run --python 3.12 --with duckdb==1.4.4 python tools/careers-data/snapshot.py /path/to/source-cache
 ```
 
-The acquisition script reads a caller-selected cache or downloads each missing source. GitHub ranges are pinned to a commit. The standing ECB and Treasury links can change. An unmatched hash stops a normal rebuild. The released Parquet file remains independently accessible even after a provider revision.
+The acquisition script reads a caller-selected cache or downloads each missing source. The script writes the compact `catalogSnapshot.json` to the supplied source cache for independent review. Keep this file outside the repository and client bundles. GitHub ranges are pinned to a commit. The standing ECB and Treasury links can change. An unmatched hash stops a normal rebuild. The released Parquet file remains independently accessible even after a provider revision.
 
 For a reviewed update, create a fresh input directory, check provider rights and coverage again, then append `--new-version v2` using an unused alphanumeric name. Keep the preceding Parquet version. Compare affected periods and hash changes in version control. Source files and ingestion metadata are distinct from observation dates. v1 includes observations with no documented individual release time. Never infer availability from the download date.
 
@@ -33,4 +33,4 @@ It compares identical rows through ingest, a five-year fixing chart, a full minu
 
 ## Research links
 
-The searchable source register lives in `web/src/careers/sourceRegister.ts`. External links identify source types and limitations. They do not activate premium feeds or authorize redistribution. The on-device extract is generated in `web/src/careers/catalogSnapshot.ts` independently of the operating system. Catalog exports preserve attribution and identify conversion assumptions.
+See [the source manifest](manifest.json) and [the accompanying notices](NOTICE.md) for coverage and attribution. An external link grants no rights to a feed or to redistribution. Preserve attribution and conversion assumptions on export.

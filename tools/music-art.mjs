@@ -99,7 +99,7 @@ function sleeve([night, mid, dawn, sun, edge], index) {
     '</svg>\n',
   ].join('\n')
 }
-for (const path of ['../mobile/assets/music/']) {
+for (const path of ['../app/assets/music/']) {
   const dir = new URL(path, import.meta.url)
   mkdirSync(dir, { recursive: true })
   colors.forEach((palette, i) => writeFileSync(new URL(i + '.svg', dir), sleeve(palette, i)))

@@ -11,7 +11,7 @@ printf '%s' "$ANDROID_STORE_B64" | base64 -d > "$work/signing.p12"
 unset ANDROID_STORE_B64
 [[ "$ANDROID_CERT_SHA256" =~ ^[a-f0-9]{64}$ ]]
 [[ "$BUILD" =~ ^[0-9]+$ && "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-app_id=$(sed -n 's/^ *applicationId = "\([^"]*\)"/\1/p' mobile/android/app/build.gradle.kts)
+app_id=$(sed -n 's/^ *applicationId = "\([^"]*\)"/\1/p' app/android/app/build.gradle.kts)
 [[ "$app_id" =~ ^[A-Za-z][A-Za-z0-9_.]+$ ]]
 mkdir dist
 

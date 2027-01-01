@@ -35,33 +35,22 @@ docker exec -i diary-qa python -B -c "$(cat workers/diary/smoke.py)" hello < hel
 
 ## Connect
 
-Use `compose.diary.yaml` as an overlay alongside the existing base Compose
-file. For local development with the normal app environment and a checked
-worker image, run:
+For managed installations, use [the operator guide](../../deployment/README.md#full-and-individual-workers).
+A Full installation includes transcription. To add only this worker to an
+existing Core installation, run `python3 deployment/lifeos.py update --enable transcription`.
+Use a synthetic test recording to check the result.
+
+For local development with an existing Compose environment and the checked
+worker image, validate the overlay before starting the services.
 
 ```sh
+docker compose -f compose.yaml -f compose.diary.yaml config --no-env-resolution --quiet
 docker compose -f compose.yaml -f compose.diary.yaml up -d
-```
-
-For production, provision the checked image on the server. On the managed
-Dokploy host run the worker with the overlay's restrictions and network alias
-`diary-stt` on the existing internal private network used by the API and Piper.
-Verify a synthetic recording. Under the publish lock install the matching
-`ci/activate.sh` with its original mode and create the empty marker
-`/opt/lifeos/diary-stt.enabled` before activation. Remove the marker
-to disable it on the next deployment. For standalone Compose instead
-include the overlay with `compose.production.yaml` in the same project.
-Check the merged configuration before activation:
-
-```sh
-docker compose -f compose.production.yaml -f compose.diary.yaml config --no-env-resolution --quiet
 ```
 
 The overlay sets `DIARY_STT_URL=http://diary-stt:8080/transcribe` only on the
 API and adds a dedicated internal network shared only by the API and this
 worker. Keep that network private. The worker trusts calls from the API.
-The ordinary app release pipeline verifies the overlay and unit tests.
-It does not publish or activate the separate worker image.
 
 ## Request contract
 

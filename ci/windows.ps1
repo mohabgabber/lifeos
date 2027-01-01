@@ -6,18 +6,18 @@ param(
     [string]$DependencyDirectory = "$env:LOCALAPPDATA\LifeOS-Build"
 )
 $ErrorActionPreference='Stop'
-$version=((Get-Content mobile/lib/desktop_services.dart | Select-String "^const _desktopVersion = '(\d+\.\d+\.\d+)';").Matches[0].Groups[1].Value)
+$version=((Get-Content app/lib/desktop_services.dart | Select-String "^const _desktopVersion = '(\d+\.\d+\.\d+)';").Matches[0].Groups[1].Value)
 if (!$version) {throw 'Windows version missing'}
 $versionParts=$version.Split('.')
 $expectedBuild=10000*[int]$versionParts[0]+100*[int]$versionParts[1]+[int]$versionParts[2]
-if (!(Select-String -Path mobile/lib/desktop_services.dart -Pattern "^const _desktopBuild = $expectedBuild;$" -Quiet)) {
+if (!(Select-String -Path app/lib/desktop_services.dart -Pattern "^const _desktopBuild = $expectedBuild;$" -Quiet)) {
     throw 'Windows build number does not match the installer version'
 }
-if (!(Select-String -Path mobile/pubspec.yaml -Pattern ("^version: "+[regex]::Escape($version)+"\+") -Quiet)) {
+if (!(Select-String -Path app/pubspec.yaml -Pattern ("^version: "+[regex]::Escape($version)+"\+") -Quiet)) {
     throw 'Windows and Android versions must agree'
 }
 $bundle=Join-Path $OutputDirectory "LifeOS-$version-Setup-x64.exe"
-$release='mobile/build/windows/x64/runner/Release'
+$release='app/build/windows/x64/runner/Release'
 if (!(Test-Path "$release/LifeOS.exe")) {throw 'Build the Flutter Windows release first'}
 if (!(Test-Path -LiteralPath $Compiler)) {throw 'Supply -Compiler with the path to Inno Setup 6.7.4 ISCC.exe'}
 New-Item -ItemType Directory -Path $OutputDirectory,$DependencyDirectory -Force | Out-Null
@@ -44,9 +44,9 @@ foreach ($name in 'host','gatewayPublic','gatewayEndpoint','gatewayExit') {
         $gatewayFlags += " -X main.$name=$value"
     }
 }
-go build -trimpath -ldflags="$gatewayFlags" -o "$release/ShieldVPN.exe" ./cmd/shieldlink
+go build -trimpath -ldflags="$gatewayFlags" -o "$release/ShieldVPN.exe" ./backend/cmd/shieldlink
 if ($LASTEXITCODE) {throw 'ShieldLink build failed'}
-Copy-Item mobile/windows/GETTING-STARTED.txt -Destination $release
+Copy-Item app/windows/GETTING-STARTED.txt -Destination $release
 Copy-Item docs/third-party-notices.txt -Destination $release
 $vs=& "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
 $crt=Get-Item "$vs\VC\Redist\MSVC\*\x64\Microsoft.VC*.CRT" | Sort-Object FullName -Descending | Select-Object -First 1
@@ -57,11 +57,11 @@ foreach ($file in @('data/app.so','data/icudtl.dat','data/flutter_assets/AssetMa
         'flutter_secure_storage_windows_plugin.dll','local_auth_windows_plugin.dll')) {
     if (!(Test-Path -LiteralPath "$release/$file")) {throw "Incomplete release. Missing $file"}
 }
-& $Compiler /Qp "/DVersion=$version" "/DReleaseDir=$(Resolve-Path $release)" "/DWireGuard=$(Resolve-Path $msi)" "/DEdge=$(Resolve-Path $edge)" "/O$(Resolve-Path $OutputDirectory)" mobile/windows/LifeOS.iss
+& $Compiler /Qp "/DVersion=$version" "/DReleaseDir=$(Resolve-Path $release)" "/DWireGuard=$(Resolve-Path $msi)" "/DEdge=$(Resolve-Path $edge)" "/O$(Resolve-Path $OutputDirectory)" app/windows/LifeOS.iss
 if ($LASTEXITCODE -or !(Test-Path -LiteralPath $bundle)) {throw 'Windows installer build failed'}
 if ($PrepareOnly) {
     # The GitHub build runner does not have access to a signing key.
-    $blocks = dart mobile/tool/windows_index.dart (Resolve-Path -LiteralPath $bundle).Path
+    $blocks = dart app/tool/windows_index.dart (Resolve-Path -LiteralPath $bundle).Path
     if ($LASTEXITCODE -or !$blocks -or $blocks -isnot [string] -or $blocks.Length -gt 54KB) {throw 'Invalid Windows block map'}
     [IO.File]::WriteAllText((Join-Path $OutputDirectory 'blocks.txt'),$blocks,[Text.Encoding]::ASCII)
     return
@@ -85,18 +85,18 @@ function New-ReleaseSignature([string]$message) {
 }
 $sig = New-ReleaseSignature $payload
 # One compact index for all previous releases, in the existing manifest.
-$blocks = dart mobile/tool/windows_index.dart (Resolve-Path -LiteralPath $bundle).Path
+$blocks = dart app/tool/windows_index.dart (Resolve-Path -LiteralPath $bundle).Path
 if ($LASTEXITCODE -or !$blocks -or $blocks -isnot [string] -or $blocks.Length -gt 54KB) { throw 'Windows update index failed' }
 $sha = [Security.Cryptography.SHA256]::Create()
 try {
     $blocksHash = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($blocks)) | ForEach-Object { $_.ToString('x2') })
 } finally { $sha.Dispose() }
 $blocksSignature = New-ReleaseSignature "LifeOS-Blocks-v1`n$hash`n$blocksHash"
-$notes=Get-Content -Raw -Encoding UTF8 mobile/assets/updates/notes.json | ConvertFrom-Json
+$notes=Get-Content -Raw -Encoding UTF8 app/assets/updates/notes.json | ConvertFrom-Json
 if ($notes.version -ne $version) {throw 'Windows release notes missing'}
 $manifest=@{versionName=$version; releaseNotes=(($notes.highlights | ForEach-Object {$_.title}) -join ' · '); versionCode=$code; sha256=$hash; sizeBytes=$bytes; signature=$sig; blocksV1=$blocks; blocksSignature=$blocksSignature} | ConvertTo-Json -Compress
 if ([Text.Encoding]::UTF8.GetByteCount($manifest) -ge 64KB) {throw 'Windows release manifest too large'}
 [IO.File]::WriteAllText((Join-Path $OutputDirectory 'windows.json'),$manifest)
-dart mobile/tool/windows_index.dart verify (Join-Path $OutputDirectory 'windows.json')
+dart app/tool/windows_index.dart verify (Join-Path $OutputDirectory 'windows.json')
 if ($LASTEXITCODE) {throw 'Signed Windows block index verification failed'}
 Get-FileHash $bundle

@@ -56,7 +56,7 @@ class DeploymentTest(unittest.TestCase):
                     self.assertEqual(keys, original)
 
     def test_clean_checkout_and_private_location(self):
-        with patch.object(lifeos, "execute", side_effect=[self.config["revision"], " M backend.go"]):
+        with patch.object(lifeos, "execute", side_effect=[self.config["revision"], " M backend/main.go"]):
             with self.assertRaisesRegex(lifeos.Problem, "clean checkout"):
                 lifeos.check_checkout(self.config)
         with patch.object(lifeos, "execute", side_effect=[self.config["revision"], ""]):

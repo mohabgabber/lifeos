@@ -21,7 +21,7 @@ For independent Flutter builds on Windows or Android, add the following flag to 
 --dart-define=LIFEOS_SOURCE_URL=https://github.com/OWNER/lifeos/tree/COMMIT
 ```
 
-Check **Settings → Preferences → App updates** for the source link and bundled terms. Development builds without a public URL keep the license available offline. Do not share builds with missing or incorrect source links. If the license or notices are edited, update the matching copies under `mobile/assets/legal/` before building.
+Check **Settings → Preferences → App updates** for the source link and bundled terms. Development builds without a public URL keep the license available offline. Do not share builds with missing or incorrect source links. If the license or notices are edited, update the matching copies under `app/assets/legal/` before building.
 
 ## Verification
 

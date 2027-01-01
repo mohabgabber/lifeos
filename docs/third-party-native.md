@@ -7,7 +7,7 @@ Use [the source inventory](../THIRD_PARTY.md) together with evidence from each r
 Run from the repository root after preparing the installer. Include each fetched prerequisite, the actual installer and all NuGet package directories used by this build. In PowerShell, set `$installer` to the generated setup path.
 
 ```powershell
-$base = "mobile/build/windows/x64"
+$base = "app/build/windows/x64"
 $deps = "$env:LOCALAPPDATA/LifeOS-Build"
 py -B tools/rights_native.py --revision (git rev-parse HEAD) --windows "$base/runner/Release" --nuget "$base/packages" --nuget "$base/plugins/webview_flutter_windows/packages" --extra "$deps/wireguard-amd64-1.1.1.msi" --extra "$deps/MicrosoftEdgeWebView2RuntimeInstallerX64.exe" --extra $installer --output "$env:TEMP/lifeos-windows-review"
 ```
@@ -22,8 +22,8 @@ Run on the build machine before deleting Gradle caches. Supply the full release 
 
 ```sh
 python3 -B tools/rights_native.py --revision "$(git rev-parse HEAD)" \
-  --apk mobile/build/app/outputs/flutter-apk/app-release.apk \
-  --metadata mobile/build/app/intermediates/metadata_library_dependencies_report/release/collectReleaseDependencies/dependencies.pb \
+  --apk app/build/app/outputs/flutter-apk/app-release.apk \
+  --metadata app/build/app/intermediates/metadata_library_dependencies_report/release/collectReleaseDependencies/dependencies.pb \
   --output "$RUNNER_TEMP/lifeos-android-review"
 ```
 

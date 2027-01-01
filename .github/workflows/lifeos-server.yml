@@ -37,8 +37,8 @@ jobs:
           python3 -B ci/test_release.py
           bash -n ci/sign_android.sh
           python3 -B deployment/test_lifeos.py
-          node --check portal/downloads.js
-          node --check portal/signin.js
+          node --check web/downloads.js
+          node --check web/signin.js
           node --check extension/daily/picker.js
           node ci/browser-contract.cjs
       - name: Check server against a disposable database
@@ -67,12 +67,12 @@ jobs:
           python3 -B ci/source_review.py --public
           docker run --rm -v "$PWD:/src" -w /src -e LIFEOS_PACKAGE_COMPANION=1 \
             golang:1.27.4-bookworm go test -count=1 -run '^TestReleaseExtensionBundle$' \
-            -ldflags="-X main.revision=$GITHUB_SHA -X main.publishedRepository=https://github.com/$GITHUB_REPOSITORY" .
+            -ldflags="-X lifeos/backend.revision=$GITHUB_SHA -X lifeos/backend.publishedRepository=https://github.com/$GITHUB_REPOSITORY" ./backend
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && github.ref_protected && vars.LIFEOS_PUBLISH_ENABLED == 'true'
         with:
           name: prepared-browser
-          path: LifeOS-Browser.zip
+          path: backend/LifeOS-Browser.zip
           retention-days: 1
           if-no-files-found: error
 

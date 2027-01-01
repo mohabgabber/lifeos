@@ -36,16 +36,16 @@ def release_id(tag, revision):
 
 def check_sources(info):
     v = info["versionName"]
-    require(re.search(r"^version: " + re.escape(v) + r"\+[0-9]+$", (ROOT / "mobile/pubspec.yaml").read_text(), re.M)
+    require(re.search(r"^version: " + re.escape(v) + r"\+[0-9]+$", (ROOT / "app/pubspec.yaml").read_text(), re.M)
             and json.loads((ROOT / "extension/daily/manifest.json").read_bytes())["version"] == v
-            and json.loads((ROOT / "mobile/assets/updates/notes.json").read_bytes())["version"] == v
-            and f"const _desktopVersion = '{v}';" in (ROOT / "mobile/lib/desktop_services.dart").read_text(encoding="utf-8"),
+            and json.loads((ROOT / "app/assets/updates/notes.json").read_bytes())["version"] == v
+            and f"const _desktopVersion = '{v}';" in (ROOT / "app/lib/desktop_services.dart").read_text(encoding="utf-8"),
             "Align the release tag, extension, clients and release notes.")
 
 
 def signing_key():
     # Read the same public verification key that ships in this client's updater.
-    src = (ROOT / "mobile/lib/windows_blocks.dart").read_text(encoding="utf-8")
+    src = (ROOT / "app/lib/windows_blocks.dart").read_text(encoding="utf-8")
     return base64.urlsafe_b64decode(re.search(r"const windowsReleaseKey = '([A-Za-z0-9_=-]+)';", src)[1])
 
 
@@ -133,7 +133,7 @@ def assemble(folder, info, prepared):
                 and archive.testzip() is None, "Companion archive or source mismatch.")
     blocks = (prepared / "blocks.txt").read_text(encoding="ascii")
     check_blocks(installer, blocks)
-    notes = json.loads((ROOT / "mobile/assets/updates/notes.json").read_bytes())
+    notes = json.loads((ROOT / "app/assets/updates/notes.json").read_bytes())
     titles = " · ".join(h["title"] for h in notes["highlights"])
     windows = dict(info, **binary(installer, 700), blocksV1=blocks, releaseNotes=titles)
     for field, message in zip(("signature", "blocksSignature"), win_messages(windows)):
