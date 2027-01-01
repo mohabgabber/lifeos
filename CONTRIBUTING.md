@@ -1,6 +1,6 @@
 # Contributing to LifeOS
 
-LifeOS 2.8.0 is a local preview. Review the [LifeOS license](LICENSE) and [third-party notices](THIRD_PARTY.md) before offering code or assets. Contribute original changes under the same license. Identify any separate third-party material and its license. List the files, changes, date and authors in the change record.
+Review the [LifeOS license](LICENSE) and [third-party notices](THIRD_PARTY.md) before offering code or assets. Contribute original changes under the same license. Identify any separate third-party material and its license. List the files, changes, date and authors in the change record.
 
 ## Reproduce an issue
 

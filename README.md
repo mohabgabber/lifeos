@@ -15,7 +15,7 @@
   <a href="app/README.md#browser-companion"><img src="docs/badges/chrome.svg" alt="Browser companion installation"></a>
 </p>
 
-**2.8.0 local preview.** Public releases and binary downloads are pending verification. The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](docs/distribution.md) and [third-party review](THIRD_PARTY.md).
+The original LifeOS code is source-available under the [LifeOS Noncommercial Public Source License 1.0](LICENSE). Commercial use is prohibited. If you distribute or host LifeOS for others, keep the exact source public indefinitely, preserve the license and notices, and publish a dated record of changes. See the [distribution guide](docs/distribution.md) and [third-party review](THIRD_PARTY.md).
 
 [Documentation](docs/README.md) · [Self-hosting](deployment/README.md) · [Privacy](docs/privacy.md) · [Changes](CHANGELOG.md)
 
@@ -30,7 +30,7 @@
 | Share selectively | Add a household expense in Finance and inspect its visibility from another member's account. |
 | Test a second device | Sign in to the same server on Android and Windows, then check a change on both. |
 
-Use fictional entries while evaluating the preview. Keep a separate test household for demos and screenshots.
+For demos and screenshots, use a separate household with fictional entries.
 
 ## Run a household
 
@@ -50,8 +50,6 @@ Core includes the API, portal and database. Add `--profile full` to install opti
 
 ## Compatibility targets
 
-These are build and evaluation targets. Device certification and clean-host testing are pending.
-
 | Component | Target | Requirements |
 | --- | --- | --- |
 | Server | Linux x86-64 | Docker Engine, Compose v2 with `--wait`, PostgreSQL 17, HTTPS |
@@ -62,7 +60,7 @@ These are build and evaluation targets. Device certification and clean-host test
 | Browser | Chrome desktop with Manifest V3 | Permission for your server and explicit account pairing |
 | Protocol | Matching server and clients | Test API v1 compatibility before mixing versions |
 
-Use the same reviewed revision across platforms when evaluating this preview. Keep Stable as the default. Beta is an opt-in for a specific device and server. See [update and rollback instructions](deployment/README.md#updates).
+Use matching versions of the server and clients. Keep Stable as the default. Beta is an opt-in for a specific device and server. See [update and rollback instructions](deployment/README.md#updates).
 
 ## Find the code
 

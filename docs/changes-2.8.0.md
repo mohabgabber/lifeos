@@ -1,11 +1,12 @@
 # LifeOS 2.8.0 file changes
 
-2027-01-01 · Local preview · Mohab Gabber · [Contact](mailto:mohab.gabber@aktyvus.org)
+2027-01-01 · Mohab Gabber · [Contact](mailto:mohab.gabber@aktyvus.org)
 
-This index tracks work for the preview. Server code and SQL now live in `backend/`, native clients in `app/`, and the sign-in and download portal in `web/`. See the [backend file index](backend-files-2.8.0.md) for the complete Go and SQL move and [feature map](../backend/README.md) for package responsibilities. See the [release notes](../CHANGELOG.md) for the user-facing summary.
+Server code and SQL live in `backend/`, native clients in `app/`, and the sign-in and download portal in `web/`. See the [backend file index](backend-files-2.8.0.md) for the complete Go and SQL move and [feature map](../backend/README.md) for package responsibilities. See the [release notes](../CHANGELOG.md) for the user-facing summary.
 
 ## Repository layout · 2027-01-01 · Mohab Gabber
 
+- Updated the README, contributor and security guides, changelog, client setup, documentation site, release instructions and issue template to reflect the public repository.
 - Moved the optional Cinema, Journal, Music and Shield files to [deployment/compose](../deployment/compose/). Updated the installer, gateway and Tor build paths, deployment tests and service guides.
 - Moved the [browser companion](../backend/extension/) into the backend. Updated Go imports, Docker inputs, Windows packaging, release checks, the asset inventory and installation links.
 - Removed the standalone roadmap and its navigation links.
