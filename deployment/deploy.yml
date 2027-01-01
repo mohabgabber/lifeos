@@ -36,7 +36,7 @@
             argv:
               - python3
               - -B
-              - /opt/lifeos/ci/release.py
+              - /opt/lifeos/deployment/ci/release.py
               - stage
               - "{{ release_tag }}"
               - "{{ release_revision }}"

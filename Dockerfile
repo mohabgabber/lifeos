@@ -19,7 +19,7 @@ WORKDIR /app
 COPY --from=backend /ledger /app/ledger
 COPY web/ /app/web/
 COPY backend/internal/atlas/ /app/backend/internal/atlas/
-COPY LICENSE NOTICE THIRD_PARTY.md ci/legal/third-party-notices.txt ci/legal/third-party-inventory.json /usr/share/doc/lifeos/
+COPY LICENSE NOTICE THIRD_PARTY.md deployment/ci/legal/third-party-notices.txt deployment/ci/legal/third-party-inventory.json /usr/share/doc/lifeos/
 ENV LISTEN_ADDR=:8080 RELEASE_DIR=/app/releases OMP_THREAD_LIMIT=1
 USER 65532:65532
 EXPOSE 8080

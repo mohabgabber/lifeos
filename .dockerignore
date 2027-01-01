@@ -27,8 +27,8 @@
 !NOTICE
 !LICENSE
 !THIRD_PARTY.md
-!ci/legal/third-party-notices.txt
-!ci/legal/third-party-inventory.json
+!deployment/ci/legal/third-party-notices.txt
+!deployment/ci/legal/third-party-inventory.json
 !deployment/shield/Dockerfile
 !deployment/shield/Tor.Dockerfile
 !deployment/shield/start.sh

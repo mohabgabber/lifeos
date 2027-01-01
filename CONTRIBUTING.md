@@ -25,7 +25,7 @@ The vector source lives in `app/tool/app-icons.mjs`. Use Node with `@resvg/resvg
 go vet ./...
 go test ./...
 python3 -B deployment/test_lifeos.py
-node ci/browser-contract.cjs
+node deployment/ci/browser-contract.cjs
 cd app
 flutter pub get
 flutter analyze

@@ -24,7 +24,7 @@ The LifeOS adaptation dated 2026-12-16 simplifies historical boundaries, groups 
 
 ## Reproducing the notices
 
-Run `python ci/rights.py` from a checkout with the Go modules and Flutter packages already resolved. It reads local metadata without downloading anything. Use `--check` with the same resolved SDKs. [The inventory](ci/legal/third-party-inventory.json) records versions, package sources, lockfile checksums and asset digests. [The notices](ci/legal/third-party-notices.txt) preserve the license texts, aggregate Flutter engine notices, additional grants and individual attributions. Search hints are approximate. Development and alternate-platform packages are included even where a particular binary omits them.
+Run `python deployment/ci/rights.py` from a checkout with the Go modules and Flutter packages already resolved. It reads local metadata without downloading anything. Use `--check` with the same resolved SDKs. [The inventory](deployment/ci/legal/third-party-inventory.json) records versions, package sources, lockfile checksums and asset digests. [The notices](deployment/ci/legal/third-party-notices.txt) preserve the license texts, aggregate Flutter engine notices, additional grants and individual attributions. Search hints are approximate. Development and alternate-platform packages are included even where a particular binary omits them.
 
 ## Separate distribution review for builds
 

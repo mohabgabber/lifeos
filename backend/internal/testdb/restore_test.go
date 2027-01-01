@@ -19,7 +19,7 @@ func TestRestoreRehearsal(t *testing.T) {
 	}
 	read := func(name string) string {
 		t.Helper()
-		src, err := os.ReadFile("../../../ci/restore-" + name + ".sql")
+		src, err := os.ReadFile("../../../deployment/ci/restore-" + name + ".sql")
 		if err != nil {
 			t.Fatal(err)
 		}
