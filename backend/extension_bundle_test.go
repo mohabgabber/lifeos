@@ -32,7 +32,7 @@ func TestReleaseExtensionBundle(t *testing.T) {
 		if link == "" || !bytes.Contains(page, []byte(link)) {
 			t.Fatal("companion lacks public source")
 		}
-		if err := os.WriteFile("LifeOS-Browser.zip", raw, 0600); err != nil {
+		if err := os.WriteFile("LifeOS-Browser.zip", raw, 0644); err != nil {
 			t.Fatal(err)
 		}
 	}
