@@ -10,7 +10,7 @@ image="$base/cinema-stage.img"
 unit=$(systemd-escape -p --suffix=mount "$stage")
 docker image inspect lifeos-transmission:4 >/dev/null
 docker compose config --quiet
-owner=$(docker exec expenseledger-house-jsc0e4-db-1 psql -U ledger -d ledger -Atc "SELECT m.id FROM members m LEFT JOIN lifeos_access l ON l.member=m.id WHERE m.role='owner' AND m.active AND NOT coalesce(l.restricted,false)")
+owner=$(docker compose exec -T db psql -U ledger -d ledger -Atc "SELECT m.id FROM members m LEFT JOIN lifeos_access l ON l.member=m.id WHERE m.role='owner' AND m.active AND NOT coalesce(l.restricted,false)")
 [[ "$owner" =~ ^[A-Za-z0-9_-]{1,128}$ ]]
 if ! mountpoint -q "$stage"; then
  if [ ! -e "$image" ]; then
