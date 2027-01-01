@@ -1,9 +1,5 @@
 name: LifeOS clients
 on:
-  pull_request:
-  push:
-    branches: [main, dev]
-  workflow_dispatch:
   workflow_call:
     inputs:
       release_tag:
@@ -28,20 +24,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - name: Validate license and exact public source for shared builds
+      - name: Set the verified source and version
         env:
-          PUBLIC_SOURCE: ${{ !github.event.repository.private }}
           RELEASE_TAG: ${{ inputs.release_tag }}
         run: |
           set -eu
-          python -B deployment/ci/test_source_review.py
-          if [[ "$PUBLIC_SOURCE" == true && "$GITHUB_EVENT_NAME" != pull_request ]]; then
-            source_url=$(python -B deployment/ci/source_review.py --public)
-            echo "LIFEOS_SOURCE_URL=$source_url" >> "$GITHUB_ENV"
-          fi
-          if [[ -n "$RELEASE_TAG" ]]; then
-            python -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
-          fi
+          echo "LIFEOS_SOURCE_URL=https://github.com/$GITHUB_REPOSITORY/tree/$GITHUB_SHA" >> "$GITHUB_ENV"
+          python -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA" >> "$GITHUB_ENV"
       - name: Select Flutter
         run: |
           set -eu
@@ -52,7 +41,8 @@ jobs:
         run: |
           flutter config --no-analytics
           flutter pub get --enforce-lockfile
-      - name: Check Dart and run client tests
+      - name: Check Dart and run client tests once
+        if: runner.os == 'Linux'
         working-directory: app
         run: |
           flutter analyze --no-pub
@@ -72,7 +62,7 @@ jobs:
             choco install innosetup --version=6.7.4 --no-progress -y
             if ($LASTEXITCODE) { throw 'Inno Setup installation failed' }
           }
-          ./deployment/ci/windows.ps1 -OutputDirectory "$env:RUNNER_TEMP/prepared" -PrepareOnly
+          ./deployment/ci/windows.ps1 -OutputDirectory "$env:RUNNER_TEMP/prepared"
       - name: Android unsigned smoke build
         if: runner.os == 'Linux'
         working-directory: app
@@ -97,5 +87,5 @@ jobs:
           name: prepared-${{ runner.os }}
           path: ${{ runner.temp }}/prepared/
           compression-level: 0
-          retention-days: 1
+          retention-days: 7
           if-no-files-found: error

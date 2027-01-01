@@ -1,0 +1,168 @@
+name: Stage
+on:
+  push:
+    branches: [stage]
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: lifeos-stage
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      tag: ${{ steps.scope.outputs.tag }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require a merged dev PR and an exact fast-forward
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_PROTECTED" == true ]]
+          git merge-base --is-ancestor origin/main HEAD
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls" |
+            jq -e --arg sha "$GITHUB_SHA" --arg repo "$GITHUB_REPOSITORY" 'any(.[]; .merged_at and .merge_commit_sha == $sha and .head.repo.full_name == $repo and .head.ref == "dev" and .base.ref == "stage")'
+          git -c core.whitespace=cr-at-eol diff --check origin/main HEAD
+      - id: scope
+        run: |
+          set -euo pipefail
+          python3 -B deployment/ci/stage.py >> "$GITHUB_OUTPUT"
+
+  checks:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Release contracts and source integrity
+        env:
+          PUBLIC_SOURCE: ${{ !github.event.repository.private }}
+          RELEASE_TAG: ${{ needs.plan.outputs.tag }}
+        run: |
+          set -euo pipefail
+          python3 -B deployment/ci/test_stage.py
+          python3 -B deployment/ci/test_source_review.py
+          python3 -B deployment/ci/test_release.py
+          python3 -B deployment/test_lifeos.py
+          python3 -B deployment/ci/source_review.py --public
+          bash -n deployment/ci/sign_android.sh
+          node --check web/downloads.js
+          node --check web/signin.js
+          node --check backend/extension/daily/picker.js
+          node deployment/ci/browser-contract.cjs
+          if [[ -n "$RELEASE_TAG" ]]; then
+            python3 -B deployment/ci/release.py identify "$RELEASE_TAG" "$GITHUB_SHA"
+          fi
+      - name: Lint workflows and validate playbook
+        run: |
+          set -euo pipefail
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 -shellcheck="" -pyflakes=""
+          if ! command -v ansible-playbook >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y ansible-core
+          fi
+          ansible-playbook --syntax-check -i deployment/inventory.example.yml deployment/deploy.yml
+
+  clients:
+    needs: plan
+    if: needs.plan.outputs.tag != ''
+    uses: ./.github/workflows/lifeos-native.yml
+    with:
+      release_tag: ${{ needs.plan.outputs.tag }}
+
+  server:
+    needs: plan
+    if: needs.plan.outputs.tag != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check reachable Go vulnerabilities
+        run: go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+      - name: Check server against a disposable database
+        run: |
+          set -euo pipefail
+          docker network create lifeos-test
+          docker run -d --name pg --network lifeos-test -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17-alpine
+          for i in {1..45}; do
+            if docker exec pg pg_isready -h 127.0.0.1 -U postgres; then break; fi
+            sleep 1
+          done
+          docker exec pg pg_isready -h 127.0.0.1 -U postgres
+          docker run --rm --network lifeos-test -v "$PWD:/src:ro" -w /src \
+            -e LEDGER_TEST_DATABASE_URL=postgres://postgres@pg/postgres?sslmode=disable \
+            golang:1.27.4-bookworm bash -ec 'go mod verify && go vet ./... && go test -race -timeout 30m ./...'
+      - name: Rehearse migration and recovery
+        run: |
+          docker build --build-arg REVISION="$GITHUB_SHA" --build-arg LIFEOS_SOURCE_REPOSITORY="https://github.com/$GITHUB_REPOSITORY" --label "org.opencontainers.image.revision=$GITHUB_SHA" -t "lifeos-ci:$GITHUB_SHA" .
+          python3 -B deployment/rehearse.py
+      - name: Prepare the same browser package served by this revision
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/src" -w /src -e LIFEOS_PACKAGE_COMPANION=1 \
+            golang:1.27.4-bookworm go test -count=1 -run '^TestReleaseExtensionBundle$' \
+            -ldflags="-X lifeos/backend.revision=$GITHUB_SHA -X lifeos/backend.publishedRepository=https://github.com/$GITHUB_REPOSITORY" ./backend
+          test -r backend/LifeOS-Browser.zip
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: prepared-browser
+          path: backend/LifeOS-Browser.zip
+          retention-days: 7
+          if-no-files-found: error
+      - name: Preserve the exact rehearsed image
+        run: |
+          set -euo pipefail
+          docker save "lifeos-ci:$GITHUB_SHA" | zstd -1 -T0 -o "$RUNNER_TEMP/server.tar.zst"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verified-server
+          path: ${{ runner.temp }}/server.tar.zst
+          compression-level: 0
+          retention-days: 7
+          if-no-files-found: error
+
+  promote:
+    needs: [plan, checks, clients, server]
+    if: >-
+      !cancelled() && needs.plan.result == 'success' && needs.checks.result == 'success' &&
+      ((needs.plan.outputs.tag == '' && needs.clients.result == 'skipped' && needs.server.result == 'skipped') ||
+      (needs.plan.outputs.tag != '' && needs.clients.result == 'success' && needs.server.result == 'success'))
+    runs-on: ubuntu-24.04
+    environment: promotion
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fast-forward main and create an immutable release tag together
+        env:
+          PROMOTION_KEY: ${{ secrets.PROMOTION_KEY }}
+          TAG: ${{ needs.plan.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/commits/stage" --jq .sha)" == "$GITHUB_SHA" ]]
+          git merge-base --is-ancestor origin/main HEAD
+          refs=("$GITHUB_SHA:refs/heads/main")
+          if [[ -n "$TAG" ]]; then
+            [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            refs+=("$GITHUB_SHA:refs/tags/$TAG")
+          fi
+          eval "$(ssh-agent -s)"
+          trap 'ssh-agent -k >/dev/null' EXIT
+          ssh-add - <<<"$PROMOTION_KEY"
+          unset PROMOTION_KEY
+          echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/github-host"
+          export GIT_SSH_COMMAND="ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/github-host"
+          git push --atomic "git@github.com:$GITHUB_REPOSITORY.git" "${refs[@]}"

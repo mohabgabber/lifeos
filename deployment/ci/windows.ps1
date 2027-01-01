@@ -1,11 +1,11 @@
 # Run from the repository root after the consolidated checks.
 param(
     [Parameter(Mandatory)][string]$OutputDirectory,
-    [switch]$PrepareOnly,
     [string]$Compiler = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
-    [string]$DependencyDirectory = "$env:LOCALAPPDATA\LifeOS-Build"
+    [string]$DependencyDirectory = "$env:RUNNER_TEMP\LifeOS-Build"
 )
 $ErrorActionPreference='Stop'
+if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Prepare LifeOS releases on GitHub Actions.' }
 $version=((Get-Content app/lib/desktop_services.dart | Select-String "^const _desktopVersion = '(\d+\.\d+\.\d+)';").Matches[0].Groups[1].Value)
 if (!$version) {throw 'Windows version missing'}
 $versionParts=$version.Split('.')
@@ -59,44 +59,7 @@ foreach ($file in @('data/app.so','data/icudtl.dat','data/flutter_assets/AssetMa
 }
 & $Compiler /Qp "/DVersion=$version" "/DReleaseDir=$(Resolve-Path $release)" "/DWireGuard=$(Resolve-Path $msi)" "/DEdge=$(Resolve-Path $edge)" "/O$(Resolve-Path $OutputDirectory)" app/windows/LifeOS.iss
 if ($LASTEXITCODE -or !(Test-Path -LiteralPath $bundle)) {throw 'Windows installer build failed'}
-if ($PrepareOnly) {
-    # The GitHub build runner does not have access to a signing key.
-    $blocks = dart app/tool/windows_index.dart (Resolve-Path -LiteralPath $bundle).Path
-    if ($LASTEXITCODE -or !$blocks -or $blocks -isnot [string] -or $blocks.Length -gt 54KB) {throw 'Invalid Windows block map'}
-    [IO.File]::WriteAllText((Join-Path $OutputDirectory 'blocks.txt'),$blocks,[Text.Encoding]::ASCII)
-    return
-}
-$hash=(Get-FileHash $bundle).Hash.ToLowerInvariant()
-$code=$expectedBuild
-$bytes=(Get-Item $bundle).Length
-$key="$env:LOCALAPPDATA\LifeOS-Build\updates.dpapi"
-$payload="LifeOS-Setup-x64`n$version`n$code`n$hash`n$bytes"
-# The release signing identity is bound to the Windows build user. Never pass it on the command line.
-$sign=@'
-const c=require('node:crypto'),fs=require('node:fs');
-const key=c.createPrivateKey({key:Buffer.from(fs.readFileSync(0,'utf8'),'base64'),type:'pkcs8',format:'der'});
-if(c.createPublicKey(key).export({format:'jwk'}).x!=='S1olxPOyCI3bgQ_aX62o4yryu88XpJXTRCWGz2pYRv8')process.exit(2);
-console.log(c.sign(null,Buffer.from(process.argv[1],'base64'),key).toString('base64'));
-'@
-function New-ReleaseSignature([string]$message) {
-    $signed=[Convert]::ToBase64String([Security.Cryptography.ProtectedData]::Unprotect([IO.File]::ReadAllBytes($key),$null,'CurrentUser')) | node -e $sign ([Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes($message)))
-    if ($LASTEXITCODE -or !$signed) {throw 'Windows update signing failed'}
-    return $signed
-}
-$sig = New-ReleaseSignature $payload
-# One compact index for all previous releases, in the existing manifest.
+# The GitHub build runner does not have access to a signing key.
 $blocks = dart app/tool/windows_index.dart (Resolve-Path -LiteralPath $bundle).Path
-if ($LASTEXITCODE -or !$blocks -or $blocks -isnot [string] -or $blocks.Length -gt 54KB) { throw 'Windows update index failed' }
-$sha = [Security.Cryptography.SHA256]::Create()
-try {
-    $blocksHash = -join ($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes($blocks)) | ForEach-Object { $_.ToString('x2') })
-} finally { $sha.Dispose() }
-$blocksSignature = New-ReleaseSignature "LifeOS-Blocks-v1`n$hash`n$blocksHash"
-$notes=Get-Content -Raw -Encoding UTF8 app/assets/updates/notes.json | ConvertFrom-Json
-if ($notes.version -ne $version) {throw 'Windows release notes missing'}
-$manifest=@{versionName=$version; releaseNotes=(($notes.highlights | ForEach-Object {$_.title}) -join ' · '); versionCode=$code; sha256=$hash; sizeBytes=$bytes; signature=$sig; blocksV1=$blocks; blocksSignature=$blocksSignature} | ConvertTo-Json -Compress
-if ([Text.Encoding]::UTF8.GetByteCount($manifest) -ge 64KB) {throw 'Windows release manifest too large'}
-[IO.File]::WriteAllText((Join-Path $OutputDirectory 'windows.json'),$manifest)
-dart app/tool/windows_index.dart verify (Join-Path $OutputDirectory 'windows.json')
-if ($LASTEXITCODE) {throw 'Signed Windows block index verification failed'}
-Get-FileHash $bundle
+if ($LASTEXITCODE -or !$blocks -or $blocks -isnot [string] -or $blocks.Length -gt 54KB) {throw 'Invalid Windows block map'}
+[IO.File]::WriteAllText((Join-Path $OutputDirectory 'blocks.txt'),$blocks,[Text.Encoding]::ASCII)
