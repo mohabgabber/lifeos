@@ -132,8 +132,11 @@ async function main(){
   if(clockTicket)assert.equal(out.at(-1).clock.version,27)
   assert.equal(local.data.limitsTicket,limitsTicket||'')
   assert.equal((await popup({type:'dashboard'})).locked,true)
-  await session.set({sample:{at:Date.now()-1500,host:'example.net'}})
-  await run('record().then(()=>background(true))')
+  // Pairing flushes prior samples. Advance past that watermark even when
+  // a fast runner executes successive uploads in the same millisecond.
+  const start=Math.max(Date.now(),...Object.values(local.data.uploaded))
+  await session.set({sample:{at:start,host:'example.net'}})
+  await run(`record({at:${start+1500}}).then(()=>background(true))`)
   const list=out.at(-1).samples
   assert(list.length>0)
   assert(!JSON.stringify(out).includes('secret'))
