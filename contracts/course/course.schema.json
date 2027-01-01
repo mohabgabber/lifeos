@@ -1,0 +1,317 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "package_id",
+    "revision",
+    "title"
+  ],
+  "properties": {
+    "package_id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "lessons": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "guide": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["kind","milestone","evidence","feedback","blueprint","start"],
+            "properties": {
+              "kind":{"enum":["prediction","simulation","teach-back"]},
+              "milestone":{"type":"string","minLength":1,"maxLength":160},
+              "evidence":{"type":"string","minLength":1,"maxLength":400},
+              "feedback":{"type":"string","minLength":1,"maxLength":1024},
+              "alt":{"type":"string","maxLength":512},
+              "rights":{"type":"string","maxLength":400},
+              "review":{"type":"string","maxLength":80},
+              "blueprint":{"type":"array","minItems":1,"maxItems":40,"uniqueItems":true,"items":{"type":"string","maxLength":80}},
+              "start":{"type":"integer","minimum":0,"maximum":30}
+            }
+          },
+          "activity": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "version": {
+                "const": 1
+              },
+              "model": {
+                "enum": [
+                  "",
+                  "conditional",
+                  "compounding",
+                  "cash-flow",
+                  "sampling",
+                  "regression",
+                  "binomial"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "concept": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+              },
+              "anchor": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240
+              },
+              "objective": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "prediction": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "worked": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "hint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "retry": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              },
+              "solution": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 4096
+              }
+            },
+            "required": [
+              "version",
+              "model",
+              "id",
+              "concept",
+              "anchor",
+              "objective",
+              "prediction",
+              "worked",
+              "hint",
+              "retry",
+              "solution"
+            ]
+          },
+          "subject": {"type":"string"},
+          "module": {"type":"string"},
+          "section": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "file": {
+            "type": "string",
+            "pattern": "^(?:assets/[a-zA-Z0-9_-]{1,64}\\.[A-Za-z0-9]{1,8})?$"
+          },
+          "requires": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+            },
+            "maxItems": 500
+          }
+        }
+      },
+      "maxItems": 500
+    },
+    "cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "deck",
+          "front"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "front": {
+            "type": "string"
+          },
+          "deck": {
+            "type": "string"
+          },
+          "back": {
+            "type": "string"
+          },
+          "reverse": {
+            "type": "boolean"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 30
+          },
+          "topic": {
+            "type": "string"
+          },
+          "lesson": {
+            "type": "string"
+          },
+          "image": {
+            "type": "string",
+            "pattern": "^(?:assets/[a-zA-Z0-9_-]{1,64}\\.[A-Za-z0-9]{1,8})?$"
+          },
+          "audio": {
+            "type": "string",
+            "pattern": "^(?:assets/[a-zA-Z0-9_-]{1,64}\\.[A-Za-z0-9]{1,8})?$"
+          }
+        }
+      },
+      "maxItems": 12000
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "prompt",
+          "kind",
+          "answers"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+          },
+          "variants": {"type":"array","items":{"type":"object","required":["prompt","answers"],"properties":{"prompt":{"type":"string"},"answers":{"type":"array","items":{"type":"string"}},"tolerance":{"type":"number"},"explanation":{"type":"string"}},"additionalProperties":false}},
+          "prompt": {
+            "type": "string"
+          },
+          "topic": {
+            "type": "string"
+          },
+          "diagram":{"const":"flow"},
+          "after":{"type":"string","pattern":"^[a-zA-Z0-9_-]{1,80}$"},
+          "unit":{"type":"string","minLength":1,"maxLength":48},
+          "kind": {
+            "enum": [
+              "single",
+              "multiple",
+              "truefalse",
+              "matching",
+              "numeric",
+              "fill",
+              "free", "ordering", "reasoning", "case", "python", "spreadsheet", "chart"
+            ]
+          },
+          "lesson": {
+            "type": "string"
+          },
+          "left": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 24
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 24
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 24,
+            "minItems": 1
+          },
+          "tolerance": {
+            "type": "number",
+            "minimum": 0
+          },
+          "explanation": {
+            "type": "string"
+          }
+        }
+      },
+      "maxItems": 500
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "lessons"
+      ],
+      "properties": {
+        "lessons": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "questions"
+      ],
+      "properties": {
+        "questions": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "cards"
+      ],
+      "properties": {
+        "cards": {
+          "minItems": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Downloads · LifeOS</title>
+  <link rel="icon" href="/lifeos.svg">
+  <script defer src="/downloads.js"></script>
+  <style>
+    [hidden]{display:none!important}
+    * {box-sizing:border-box}
+    body {
+      margin:0; min-height:100vh; min-height:100svh; padding:24px 16px;
+      display:grid; place-items:center; color:#f4f8ff; color-scheme:dark;
+      background:radial-gradient(ellipse at 50% 0%,#143b39,transparent 64%),#0c131a;
+      font:16px/1.4 system-ui,sans-serif;
+    }
+    main {
+      width:min(100%,580px); padding:clamp(20px,5vw,42px);
+      border-radius:26px; border:1px solid #ffffff17;
+      background:#111c25; box-shadow:0 24px 72px #040a1040;
+    }
+    header,a {display:flex; align-items:center; gap:12px}
+    header {font-size:20px; letter-spacing:-.6px; font-weight:700}
+    button {margin-left:auto; padding:10px 0 10px 12px; background:none; border:0;
+      color:#b0bfcd; font:500 14px system-ui; cursor:pointer}
+    button:hover {color:#fff}
+    form{display:grid;gap:14px;text-align:left}
+    form select,form input:not([type=checkbox]),form textarea{display:block;margin-top:6px;padding:12px;width:100%;font:inherit;border:1px solid #38545e;border-radius:12px;background:#0b161d;color:#fff}
+    form button{margin:0;background:#216358;border-radius:12px;padding:12px;color:#fff}
+    form button:disabled{opacity:.5}
+    form small{overflow-wrap:anywhere;color:#a1b8bd}
+    h1 {font-size:clamp(26px,6vw,34px); letter-spacing:-.04em; margin:32px 0 20px}
+    a {
+      text-decoration:none; color:inherit; font-weight:600; font-size:17px;
+      padding:18px clamp(12px,4vw,20px); border-radius:16px; border:1px solid #ffffff12;
+      background:#192934; transition:background .16s,border-color .16s;
+    }
+    a+a {margin-top:14px}
+    a:hover,a:focus-visible {background:#203940; border-color:#68eac77a}
+    :focus-visible {outline:2px solid #67ecc7; outline-offset:3px}
+    small {display:block; color:#afc2ce; font-size:13px; font-weight:400; margin-top:3px}
+    svg {width:26px; height:26px; fill:currentColor; flex:none}
+    a>svg:last-child {margin-left:auto; width:22px; color:#79e9c9; fill:none; stroke:currentColor;
+      stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+    [role=status] {color:#abf6de; font-size:14px; margin:20px 0 0}
+    [role=status]:empty {display:none}
+    #extensionGuide{margin-top:14px;color:#b8cfda;font-size:14px}
+    #extensionGuide summary{cursor:pointer}
+    #extensionGuide li{margin:8px 0}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  .source-terms {margin:12px 0;color:#bfd1dc;font-size:13px}
+      .source-terms summary {cursor:pointer}
+      .source-terms pre {white-space:pre-wrap;font:inherit;line-height:1.55;overflow-wrap:anywhere;max-height:45vh;overflow:auto}
+      a.source-link {display:inline-block;color:#7ce7ce;font-weight:600;font-size:14px;padding:8px 0;margin-top:12px;background:none;border:0;min-height:auto}
+    </style>
+</head>
+<body>
+  <main>
+    <header><img src="/lifeos.svg" width="40" height="40" alt="">LifeOS<button type="button">Sign out</button></header>
+    <h1>Downloads</h1>
+    <a href="/api/v1/windows" download>
+      <svg aria-hidden="true" viewBox="0 0 24 24" color="#81c7ff"><path d="M1 1h10v10H1zm12 0h10v10H13zM1 13h10v10H1zm12 0h10v10H13z"/></svg>
+      <span>Windows<small>64-bit installer · EXE</small></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path id="arrow" d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>
+    </a>
+    <a href="/api/app.apk" download>
+      <svg aria-hidden="true" viewBox="0 0 24 24" color="#8ce3ac"><path d="M1 19a11 11 0 0 1 22 0Z"/><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="m5 5 3 5m11-5-3 5"/><g fill="#14252e"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>
+      <span>Android<small>Phone and tablet · APK</small></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg>
+    </a>
+    <a href="/api/v1/daily/extension.zip" download>
+      <svg aria-hidden="true" viewBox="0 0 24 24" color="#c9b3ff"><path d="M2 8q0-2 2-2h4V4a3 3 0 0 1 6 0v2h4q2 0 2 2v3h1a3 3 0 0 1 0 6h-1v4q0 2-2 2h-4v-1a3 3 0 0 0-6 0v1H4q-2 0-2-2v-4h1a3 3 0 0 0 0-6H2Z"/></svg>
+      <span>Chrome extension<small>LifeOS · ZIP</small></span>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arrow"/></svg>
+    </a>
+    <!-- server-address -->
+    <details id="extensionGuide"><summary>Install or update the Chrome extension</summary>
+      <ol>
+        <li>Open the existing LifeOS popup, choose Sync now and wait for confirmation. Keep your original folder until the switch is complete.</li>
+        <li>On Windows, copy the managed extension path from Account → Downloads. For a standalone installation, download the verified ZIP and extract it to a stable folder.</li>
+        <li>Open chrome://extensions and enable Developer mode. For a new install choose Load unpacked and select the folder containing manifest.json.</li>
+        <li>Chrome keeps the original path. To switch folders, disable the previous copy before loading the managed folder. Keep only one tracker enabled. Check pairing and sync before removing any old installation.</li>
+        <li>For later updates in the same folder, choose Reload on the LifeOS extension. Check the running version in the popup.</li>
+      </ol>
+    </details>
+    <div role="status"></div>
+    <footer><!-- lifeos-source -->
+    <small>Copyright © 2027 Mohab Gabber · mohab.gabber@aktyvus.org</small></footer>
+  </main>
+</body>
+</html>

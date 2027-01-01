@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src data:; media-src blob:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Practice</title>
+    <style>
+      body:has(#practice.morse-chat) {
+        padding: 0 !important;
+      }
+    </style>
+    <link rel="stylesheet" href="arena.css" />
+  </head>
+  <body style="background: #0c141d; color: #eff6ef; margin: 0; padding: 12px 14px 36px">
+    <div id="practice"></div>
+    <script src="morse.js"></script>
+    <script src="flags.js"></script>
+    <script src="arena.js"></script>
+  </body>
+</html>

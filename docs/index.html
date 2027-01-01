@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Host LifeOS for a household, connect devices, and manage private data.">
+<title>LifeOS · Operator handbook</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#0a151a;color:#edf7f4;font:17px/1.6 system-ui,sans-serif}body{margin:auto;max-width:1120px;padding:0 clamp(20px,6vw,68px) 32px}a{color:#83ecd0;text-underline-offset:.25em}a:hover{color:white}header,nav,footer{display:flex;align-items:center;gap:18px;flex-wrap:wrap}header,footer{padding:27px 0;justify-content:space-between;font-size:.9rem}strong{letter-spacing:-.04em;font-size:1.25rem}strong i{display:inline-block;width:.75em;height:.75em;margin-right:.55em;transform:rotate(45deg);border-radius:60% 0;background:#64f2c0}nav a{text-decoration:none}section{padding:36px 0;border-top:1px solid #284049}h1,h2{letter-spacing:-.045em;line-height:1.1;text-wrap:balance}h1{font-size:clamp(2.5rem,6vw,4.5rem);margin:.25em 0}h2{font-size:1.8rem;margin-top:0}p,li{max-width:65ch;color:#c2d2d9}li{padding:.3em 0}small{color:#88e2cc;letter-spacing:.12em;font-weight:650}article{background:radial-gradient(ellipse at top right,#196054,transparent 72%),#12262e;padding:clamp(22px,5vw,50px);border-radius:26px;margin:15px 0 35px}pre{display:flex;align-items:center;justify-content:space-between;gap:18px;background:#061115;border-radius:14px;padding:16px 20px;color:#adf9dd;white-space:pre-wrap;overflow-wrap:anywhere}code{font-size:.88rem}button{padding:11px 18px;background:#88e2cc;color:#102520;font-weight:bold;border:none;border-radius:12px;cursor:pointer}summary{cursor:pointer;padding:14px 0;font-weight:600}details{border-bottom:1px solid #284049}footer{color:#acc2c8}.mini{font-size:.87rem}
+</style></head>
+<body><header><strong><i></i>LifeOS <span class="mini"> / Handbook</span></strong>
+<nav aria-label="Handbook"><a href="#install">Install</a><a href="#connect">Connect</a><a href="#operate">Maintain</a><a href="#privacy">Privacy</a></nav></header>
+<main><aside><a href="tour.md">Take the tour</a> · <a href="upgrade.md">Upgrade from 2.7.1</a> · <a href="../CHANGELOG.md">Changes</a></aside><article id="install"><small>SELF-HOSTING · 2.8 PREVIEW</small>
+<h1>Your household.<br>Your server.</h1>
+<p>Start with the API, PostgreSQL and a sign-in portal. Add media and voice services when your household needs them.</p>
+<p>On a Linux host with Docker Compose v2, Python 3.10+ and Git, point your HTTPS reverse proxy to the loopback port 8080. From your reviewed checkout, replace the example address and run</p>
+<pre><code id="command">python3 deployment/lifeos.py install --url https://lifeos.example.org</code><button type="button" id="copy">Copy</button></pre>
+<p class="mini">For optional workers, review their storage and network requirements before adding <code>--profile full</code>.</p></article>
+<section id="connect"><h2>Connect your devices</h2>
+<ol><li>Run <code>python3 deployment/lifeos.py owner-key</code> in a private terminal. Keep the result out of logs and support requests.</li>
+<li>Open the Windows or Android client. Enter the HTTPS address, check the destination and create the first household with the owner key.</li>
+<li>On the first device, open Settings → Your account → Connected server. Scan the address from Android or type it manually. Sign in separately on each device.</li>
+<li>In Chrome load <code>extension/daily</code> as an unpacked extension. Enter the same address, grant access to that site and sign in. Keep the folder in place.</li></ol>
+</section>
+<section id="operate"><h2>Keep your installation healthy</h2>
+<details open><summary>Check a service</summary><p>Run <code>python3 deployment/lifeos.py status</code>. Check the HTTPS address from another device. If the portal works but sign-in fails, verify which household you connected to before resetting credentials.</p></details>
+<details><summary>Back up and recover</summary><p>Use the backup and verify commands in the operations guide. Protect the backup like the original database. Restore to a separate state directory and verify sign-in and an attachment before directing users there. Rollback can revert data written after the upgrade.</p></details>
+<details><summary>Try new versions</summary><p>Stay on Stable for normal use. Use Beta only on an installation with a tested backup. Check build numbers and schema compatibility before changing channels.</p></details></section>
+<section id="privacy"><h2>Before sharing diagnostics</h2><p>Review the summary in Settings → Privacy Center. Remove account identifiers, server addresses and sensitive content from support requests. Never send database backups, private keys or authentication codes.</p><p>Only export to a private location. ZIP exports are unencrypted. A category deletion applies to all dates and does not remove copies from prior backups.</p></section>
+<section id="license"><h2>Sharing LifeOS</h2><p>LifeOS is source-available for noncommercial use. Read the <a href="../LICENSE">license</a> and <a href="distribution.md">distribution guide</a> before sharing a build or hosting it for others.</p></section>
+</main><footer><span>Copyright © 2027 Mohab Gabber</span><a href="mailto:mohab.gabber@aktyvus.org">mohab.gabber@aktyvus.org</a></footer>
+<script>document.getElementById('copy').onclick=async function(){const cmd=document.getElementById('command');try{await navigator.clipboard.writeText(cmd.textContent);this.textContent='Copied'}catch{getSelection().selectAllChildren(cmd);this.textContent='Selected'}}</script>
+</body></html>

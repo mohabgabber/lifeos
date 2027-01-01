@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LifeOS Browser Companion</title>
+    <style>
+      *{box-sizing:border-box}
+      [hidden]{display:none!important}
+      :root{color-scheme:dark;--ink:#ecf4ff;--soft:#b1c1d6;--mint:#73ebcc;--edge:#2a394e;--panel:#162131}
+      body{width:394px;margin:0;background:#0d1521;color:var(--ink);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+      #dashboard{max-height:596px;overflow:auto;scrollbar-width:thin;scrollbar-color:#3c526a transparent;scroll-padding:14px;overscroll-behavior:contain;padding:16px 17px;display:flex;flex-direction:column;gap:14px;background:radial-gradient(420px 250px at 0 0,#163f43,transparent)}
+      #dashboard>*{flex:none;min-width:0}
+      header,.row,.setting,#sync,.field-head,#connection,.two{display:flex;align-items:center;gap:10px}
+      header{font-weight:700;font-size:17px;letter-spacing:-.4px}
+      header img{width:31px;height:31px;border-radius:10px}
+      #running{font-size:11px;font-weight:500;color:var(--soft);letter-spacing:.2px}
+      #sync{margin-left:auto;font-size:12px;color:var(--mint);background:#163837;border-radius:20px;padding:5px 10px;gap:6px;letter-spacing:0}
+      #sync:before,#legend i{content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+      #sync[data-attention]{background:#332c24;color:#ffd19b}
+      #hello{font-size:21px;letter-spacing:-.45px;line-height:1.25;font-weight:625;overflow-wrap:anywhere}
+      p,h2{margin:0;overflow-wrap:anywhere}
+      p,small,.field-head{font-size:12.5px;line-height:1.5;color:var(--soft)}
+      h2,summary{font-size:14px;line-height:1.4;font-weight:620}
+      button,input,select{font:inherit;color:inherit;cursor:pointer;border-radius:11px;border:1px solid transparent;min-height:38px}
+      button{background:var(--mint);color:#082920;font-size:13px;font-weight:630;padding:8px 13px}
+      button.secondary{background:#1b2a3e;color:#dce9fb;border-color:#2a3b52}
+      button.link{background:none;color:var(--mint);padding:5px 0;min-height:30px}
+      button:disabled{opacity:.49;cursor:default}
+      button:enabled:hover,select:hover{filter:brightness(1.14)}
+      button:enabled:active{filter:brightness(.9)}
+      :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+      #stats,#personal,#upcoming,#serverJobs,#drafts,#liveTimer{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:15px}
+      #stats{background:linear-gradient(124deg,#173635,#162434 58%,#1b253c);border-color:#314455}
+      #overview{font-size:27px;font-weight:650;letter-spacing:-1px;margin-left:auto;font-variant-numeric:tabular-nums}
+      #distribution{display:flex;height:7px;border-radius:10px;overflow:hidden;background:#304359;margin:8px 0 10px}
+      #legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px}
+      #legend span{display:flex;align-items:center;gap:6px}
+      #site{margin-top:14px;padding-top:12px;border-top:1px solid #ffffff1a}
+      #current{font-weight:650;overflow-wrap:anywhere}
+      #minutes{color:var(--soft);font-size:12px;margin-left:auto;white-space:nowrap}
+      .field-head{margin-top:9px;align-items:flex-start}
+      .field-head label{flex:1;min-width:0}
+      select,input[type=text]{display:block;width:100%;background:#0e1929;border-color:#384b63;color:var(--ink);padding:8px;font-size:13px;margin-top:5px}
+      #tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+      #tools>.row{grid-column:1/-1;gap:8px}
+      #tools>.row button{flex:1}
+      #tools>button{padding:8px 3px}
+      details{overflow:visible}
+      summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none}
+      summary::-webkit-details-marker{display:none}
+      summary:after{content:"";width:7px;height:7px;border:solid var(--soft);border-width:0 2px 2px 0;margin:0 4px 5px auto;transform:rotate(45deg)}
+      details[open]>summary:after{transform:rotate(225deg);margin-top:6px}
+      #more{grid-column:1/-1}
+      #more summary{font-size:13px;color:var(--soft);padding:9px 4px}
+      #more>div{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+      #more button:last-child{grid-column:1/-1}
+      #personal{padding:0}
+      #personal summary{padding:15px}
+      #personal svg{color:var(--mint)}
+      .options{border-top:1px solid var(--edge);display:grid;gap:12px;padding:16px}
+      .setting{font-weight:600;cursor:pointer;justify-content:space-between}
+      #contextual{appearance:none;flex:none;margin:0;width:42px;height:25px;min-height:0;background:#536379;border:0;border-radius:20px;padding:3px}
+      #contextual:before{content:"";display:block;width:19px;height:19px;background:white;border-radius:50%}
+      #contextual:checked{background:var(--mint)}
+      #contextual:checked:before{background:#143332;transform:translateX(17px)}
+      #contextual:disabled{opacity:.7;cursor:wait}
+      #classification,#profileStatus,#glance,#counter{color:var(--mint)}
+      #profileStatus[data-attention],#classification[data-attention]{color:#ffcd95}
+      #serverChoice{font-size:12px;color:#b9ced6;overflow-wrap:anywhere}
+      #serverOrigin{display:block;box-sizing:border-box;width:100%;margin:7px 0 10px;padding:11px;border:1px solid #43606a;background:#11252c;border-radius:10px;color:inherit}
+      #connection{justify-content:space-between}
+      #connection button{flex:none}
+      #hint{font-size:12px}
+      #clear{width:100%;color:#ffb9b8}
+      #serverJobs progress{width:100%;accent-color:var(--mint)}
+      #agenda,#serverJobs,#drafts,#liveTimer{display:grid;gap:9px}
+      #agenda{margin-top:9px}
+      #counter{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+      #companionUpdate{color:#b9ddff;text-underline-offset:3px}
+      #forgetDashboard{font-size:12px;padding-top:12px}
+      #drafts button{margin-left:6px;padding:6px}
+      .two>*{flex:1}
+      body.pause{width:100%;min-height:100dvh;display:grid;place-items:center;background:#000;position:relative;isolation:isolate}
+      body.pause:before{content:'';position:fixed;inset:-6%;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 48% 55% at 10% 11%,#10545080,transparent),radial-gradient(ellipse 58% 61% at 94% 78%,#3e258c88,transparent),radial-gradient(ellipse 33% 35% at 15% 100%,#163d8266,transparent)}
+      @media(prefers-reduced-motion:no-preference){body.pause:before{animation:float 15s ease-in-out infinite alternate}@keyframes float{to{transform:translate3d(4%,-4%,0)}}}
+      #pause{width:min(540px,96%);min-height:100dvh;text-align:center;padding:clamp(22px,5vh,54px) 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+      #pause img{width:44px;height:44px;border-radius:12px;margin-bottom:auto}
+      #pause button{font-size:15px;border-radius:40px;margin-top:6px;min-width:210px;padding:13px 24px}
+      #pause p{font-size:16px;line-height:1.5}
+      #pause #message{font-size:clamp(20px,3.5vw,27px);font-weight:550;color:var(--ink)}
+      #pause h1{font-size:clamp(38px,6vw,54px);margin:36px 0 0;line-height:1.08;letter-spacing:-1.5px;overflow-wrap:anywhere}
+      #pause #group{color:var(--mint);font-weight:600}
+      #pause #urgent,#pause #leave{background:none;border-color:transparent;color:var(--soft);font-weight:500}
+      #pause #urgent{font-size:13px;margin-top:auto;color:#96a5b6;padding-top:28px}
+      #clock{font-size:21px;font-weight:500;color:var(--mint);font-variant-numeric:tabular-nums}
+      #pause #clock.focusClock{font-size:32px}
+      #ask{display:block;margin:20px 0 6px;font-size:24px;overflow-wrap:anywhere}
+      #answer{width:min(270px,100%);text-align:center;font-size:23px;padding:12px;color:var(--ink);background:#122127;border-color:#41646e;cursor:text}
+      @media(prefers-reduced-motion:no-preference){.breath{animation:breathe 6s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.13)}}#contextual:before{transition:transform .15s}button{transition:filter .15s}}
+      @media(forced-colors:active){#contextual{appearance:auto}}
+    .source-terms {margin:12px 0;color:#bfd1dc;font-size:13px}
+      .source-terms summary {cursor:pointer}
+      .source-terms pre {white-space:pre-wrap;font:inherit;line-height:1.55;overflow-wrap:anywhere;max-height:45vh;overflow:auto}
+      a.source-link {display:inline-block;color:#7ce7ce;font-weight:600;font-size:14px;padding:8px 0;margin-top:12px;background:none;border:0;min-height:auto}
+    </style>
+  </head>
+  <body>
+    <main id="dashboard">
+      <header><img src="lifeos.png" alt="">LifeOS <small id="running"></small><strong id="sync" role="status">Connecting…</strong></header>
+      <a id="companionUpdate" target="_blank" rel="noopener" hidden></a>
+      <div id="hello" hidden></div>
+      <section id="stats" hidden>
+        <div class="row"><h2>Active browsing today</h2><div id="overview"></div></div>
+        <div id="distribution" aria-hidden="true"></div><p id="legend"></p>
+        <div id="site" hidden>
+          <div class="row"><span id="current"></span><span id="minutes"></span></div>
+          <div class="field-head">
+            <label>Site category<select id="label">
+              <option value="Auto">Automatic</option><option>Work</option><option>Learning</option><option>Social</option><option>Leisure</option><option value="Other">Unclassified</option>
+            </select></label>
+            <label>Productivity<select id="productivity"><option>Neutral</option><option>Productive</option><option>Distracting</option></select></label>
+          </div>
+        </div>
+      </section>
+      <p id="glance" hidden></p>
+      <button id="endPass" hidden>End site session</button>
+      <div id="liveTimer" hidden>
+        <p id="counter" role="timer"></p>
+        <div class="two"><button id="clockToggle" hidden></button><button id="clockFinish" class="secondary" hidden>Finish</button></div>
+        <button id="clockDisconnect" class="link">Disconnect timer</button>
+      </div>
+      <div id="tools" hidden>
+        <button data-action="Focus">Focus</button>
+        <button class="secondary" data-action="Project">New task</button>
+        <button class="secondary" data-action="Card">Flashcard</button>
+        <details id="more"><summary>Calendar, media &amp; Work Lab</summary>
+        <div>
+          <button class="secondary" data-action="Event">Calendar event</button>
+          <button class="secondary" data-action="Cinema">Save video</button>
+          <button class="secondary" data-action="Music">Save audio</button>
+          <button class="secondary" data-action="Podcast">Add podcast</button>
+          <button class="secondary" data-action="Follow">Follow podcast</button>
+          <button class="secondary" data-action="Assignment">Work Lab reference</button>
+        </div></details>
+      </div>
+      <label id="serverChoice" hidden>LifeOS server
+        <input id="serverOrigin" type="url" autocomplete="url" placeholder="https://lifeos.example.org" spellcheck="false"/>
+      </label>
+      <div id="connection"><p id="hint" role="status"></p><button id="retry" class="link" hidden>Sync now</button><button id="toggle" disabled>Sign in</button></div>
+      <details id="personal" hidden>
+        <summary><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><path d="M3 6h4m6 0h8M3 17h10m6 0h2"/><circle cx="10" cy="6" r="3"/><circle cx="16" cy="17" r="3"/></svg>Browser preferences</summary>
+        <div class="options">
+          <label class="setting">Classify page titles on this device<input type="checkbox" role="switch" id="contextual" aria-describedby="privacy classification"></label>
+          <p id="privacy">Detect lessons and entertainment using local keywords. Titles and searches stay on this device.</p>
+          <details>
+            <summary>Where does my browser data go?</summary>
+            <p>This browser keeps pending activity locally. Your chosen LifeOS server receives domain names, time totals, categories and switching summaries. Manually saving a page sends the selected link to the server.</p>
+            <p>Pause to stop recording. Disconnect to clear local data. To export or erase synced history, open Settings → Privacy Center → Website and app usage history in LifeOS. Backups follow your operator’s retention policy.</p>
+          </details>
+          <p id="classification" role="status"></p>
+          <p>LifeOS syncs site categories, productivity labels and this preference with your account. Activity reports include domains and time, never private windows.</p>
+          <button id="reminders" class="secondary" hidden>Allow reminders here</button>
+          <button class="secondary" id="reconnect">Review browser permissions</button>
+          <button id="clear" class="link" hidden>Disconnect and clear local data</button>
+          <!-- lifeos-source -->
+    <small>Copyright © 2027 Mohab Gabber<br>mohab.gabber@aktyvus.org</small>
+        </div>
+      </details>
+      <p id="profileStatus" role="status" hidden></p>
+      <section id="drafts" hidden aria-label="Unconfirmed saves"></section>
+      <div id="serverJobs" aria-label="Server transfers" hidden></div>
+      <div id="upcoming" hidden>
+        <h2>Next 48 hours</h2>
+        <div id="agenda" aria-live="polite"></div>
+        <button id="forgetDashboard" class="link">Disconnect agenda and downloads</button>
+      </div>
+    </main>
+    <main id="pause" hidden><img src="lifeos.png" alt="LifeOS"><h1 id="target"></h1><p id="message"></p><p id="group"></p><div id="clock" role="timer" aria-label="Time remaining"></div>
+      <p id="why" role="status"></p><label id="ask" hidden></label><input id="answer" hidden aria-labelledby="ask"/>
+      <button id="alternative" class="secondary" hidden>Use a written intention instead</button><div id="allow"></div><button id="leave">Leave this site</button><button class="secondary" id="urgent">Emergency access · 2 minutes</button>
+    </main><script src="picker.js"></script>
+  </body>
+</html>

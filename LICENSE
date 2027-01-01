@@ -1,0 +1,29 @@
+LifeOS Noncommercial Public Source License 1.0
+Copyright © 2027 Mohab Gabber
+Copyright owner: Mohab Gabber
+Contact: mohab.gabber@aktyvus.org
+
+1. Scope
+This license covers original LifeOS code and materials explicitly marked as covered by their rights holders (the Software). Preserve copyright, attribution and third-party notices. Independent dependencies and other third-party works retain their own licenses. No rights in trademarks, user content, credentials or private deployment data are granted.
+
+2. Permission
+Subject to these terms each rights holder grants a worldwide, royalty-free, nonexclusive copyright license to inspect, run, copy, modify and distribute the Software and modified versions solely for noncommercial purposes. These terms do not restrict rights that applicable law gives you independently.
+
+3. No commercialization
+You may not use the Software or modified versions for commercial advantage or monetary compensation. This includes sales, internal commercial operations, paid hosting, advertising, commercial bundles, subscriptions, resale and paid access. Paying an independent infrastructure provider for your own noncommercial installation is permitted.
+
+4. Public source and identical terms
+Whenever you distribute a copy in any form or make the Software available to others over a network, display to each user a prominent, working link to complete corresponding source for that exact version. Keep the source publicly downloadable without charge, registration or access restrictions indefinitely, including after distribution or service ends. You may link to matching upstream source for unchanged copies while it remains available. Private use by a single person does not itself trigger publication.
+
+Include the preferred form for editing, build and installation scripts, dependency versions, interface definitions and instructions needed to reproduce the covered version. Exclude credentials, private data and private deployment values. Document safe substitutes.
+
+Distribute covered code and modifications exclusively under this exact license. Include its complete text. You may not relicense them, add terms or restrict recipients from exercising these rights. Independent works may be included only when their terms permit the combination. Preserve their original terms and notices.
+
+5. Changes
+Maintain a public, dated change record for each distributed or hosted version. Identify every modified file, describe the changes and credit authors using their chosen public identifiers. Distinguish modified versions from official builds and preserve all prior notices.
+
+6. Termination
+Permissions terminate automatically on violation. They are restored if a first violation is cured within 30 days of discovery. Obligations to provide source for previous distributions survive termination. Compliant downstream recipients retain their rights.
+
+7. Warranty
+To the extent permitted by law the Software is supplied as is without warranties, including merchantability, fitness for a particular purpose or noninfringement. To that extent the rights holders and contributors are not liable for damages arising from use or inability to use the Software.

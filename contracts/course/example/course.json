@@ -1,0 +1,23 @@
+{
+  "package_id": "geometry-starter",
+  "revision": 1,
+  "title": "Everyday geometry",
+  "summary": "Measure a rectangular garden, then work out how many square tiles fit a path.",
+  "lessons": [
+    {"id":"edges","section":"01 · Length","title":"A walk around a garden","text":"A garden measures 8 m by 3 m. Walking along all four edges takes 8 + 3 + 8 + 3 = 22 m. This total length is the perimeter."},
+    {"id":"tiles","section":"02 · Area","title":"Laying the tiles","requires":["edges"],"text":"One row holds eight square tiles. Three rows hold 24 tiles. Each tile is a square metre, so the area is $8 \\times 3 = 24\\,m^2$."}
+  ],
+  "cards":[
+    {"id":"perimeter","deck":"Geometry","topic":"Shapes / Rectangles","lesson":"edges","front":"Perimeter","back":"The length around the outside of a shape","reverse":true,"tags":["length"]},
+    {"id":"area","deck":"Geometry","topic":"Shapes / Rectangles","lesson":"tiles","front":"To find the area of a rectangle, {{multiply}} its length and width.","back":"$A=l\\times w$","tags":["area"]}
+  ],
+  "questions":[
+    {"id":"walk","kind":"single","lesson":"edges","topic":"Length","prompt":"What is the perimeter of the garden?","options":["11 m","22 m","24 m"],"answers":["22 m"],"explanation":"Add the lengths of all four sides."},
+    {"id":"units","kind":"multiple","topic":"Area","prompt":"Select all units of area.","options":["cm","square metres","square feet"],"answers":["square metres","square feet"],"explanation":"Both square units describe an area."},
+    {"id":"unit","kind":"truefalse","topic":"Length","prompt":"A metre is a unit of length.","options":["True","False"],"answers":["True"]},
+    {"id":"match","kind":"matching","topic":"Area","prompt":"Match each quantity to its unit.","left":["Length","Area"],"options":["square metres","metres"],"answers":["metres","square metres"]},
+    {"id":"count","kind":"numeric","topic":"Area","lesson":"tiles","prompt":"How many square metre tiles fit the garden?","answers":["24"],"tolerance":0,"explanation":"Multiply 8 by 3."},
+    {"id":"name","kind":"fill","topic":"Length","prompt":"What do we call the length around a shape?","answers":["perimeter"]},
+    {"id":"why","kind":"free","topic":"Area","prompt":"Describe how to find the number of tiles.","answers":["Count one row, then multiply by the number of rows."]}
+  ]
+}

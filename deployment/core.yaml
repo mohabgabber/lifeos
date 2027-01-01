@@ -1,0 +1,60 @@
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ledger
+      POSTGRES_USER: ledger
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: [database:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ledger -d ledger"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    networks: [private]
+  app:
+    image: ${LIFEOS_IMAGE:?}
+    pull_policy: never
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=128m
+    mem_limit: 1500m
+    environment:
+      DATABASE_URL: postgres://ledger:${POSTGRES_PASSWORD:?}@db/${LIFEOS_DATABASE:?}?sslmode=disable
+      SETUP_KEY: ${SETUP_KEY:?}
+      LIFEOS_SECURITY_KEY: ${LIFEOS_SECURITY_KEY:?}
+      PUBLIC_URL: ${PUBLIC_URL:?}
+      LIFEOS_TIMEZONE: ${LIFEOS_TIMEZONE:?}
+      LEDGER_TIMEZONE: ${LIFEOS_TIMEZONE:?}
+      LIFEOS_SOURCE_REPOSITORY: ${LIFEOS_SOURCE_REPOSITORY:-}
+      LIFEOS_OFFICIAL_ORIGIN: ${LIFEOS_OFFICIAL_ORIGIN:-}
+      LIFEOS_ANDROID_PASSKEY_ORIGIN: ${LIFEOS_ANDROID_PASSKEY_ORIGIN:-}
+      TRUSTED_PROXY_CIDRS: ${TRUSTED_PROXY_CIDRS:-}
+      LIFEOS_CF_ACCOUNT: ${LIFEOS_CF_ACCOUNT:-}
+      LIFEOS_CF_TOKEN: ${LIFEOS_CF_TOKEN:-}
+      LIFEOS_CF_FREE_ONLY: ${LIFEOS_CF_FREE_ONLY:-0}
+      SMTP_ADDR: ${SMTP_ADDR:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM: ${SMTP_FROM:-}
+    volumes:
+      - type: bind
+        source: ${LIFEOS_STATE:?}/releases
+        target: /app/releases
+        read_only: true
+    ports:
+      - "127.0.0.1:${LIFEOS_PORT:?}:8080"
+    networks: [private, outbound]
+networks:
+  private:
+    internal: true
+  outbound: {}
+volumes:
+  database:

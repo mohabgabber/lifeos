@@ -1,0 +1,1227 @@
+{
+  "sources": {
+    "church": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/byzantine.pdf#page=8",
+    "mem": "https://egymonuments.gov.eg/en/world-heritage/memphis-and-its-necropolis/",
+    "ptah": "https://www.ucl.ac.uk/museums-static/digitalegypt/memphis/background.html",
+    "alex": "https://egymonuments.gov.eg/en/archaeological-sites/alexandria",
+    "cairo": "https://egymonuments.gov.eg/collections/historical-cairo/",
+    "athens": "https://www.metmuseum.org/es/essays/architecture-in-ancient-greece",
+    "rome": "https://www.metmuseum.org/it/essays/the-roman-empire-27-b-c-393-a-d",
+    "istanbul": "https://www.metmuseum.org/de/essays/byzantium-ca-330-1453",
+    "port": "https://www.worldhistory.org/Constantinople/",
+    "road": "https://whc.unesco.org/en/list/1442",
+    "sam": "https://whc.unesco.org/document/205746#page=4",
+    "cave": "https://smarthistory.org/the-paintings-and-manuscripts-from-cave-17-at-mogao-1-of-2/",
+    "art": "https://smarthistory.org/jataka-tales-dunhuang/",
+    "population": "https://depts.washington.edu/silkroad/exhibit/tang/essay2.html",
+    "press": "https://www.unesco.org/en/articles/200-years-gutenberg-master-printers-koryo-0",
+    "djn": "https://whc.unesco.org/en/list/116/",
+    "tmb": "https://whc.unesco.org/en/list/119/",
+    "ask": "https://whc.unesco.org/en/list/1139/",
+    "mrk": "https://whc.unesco.org/en/list/331/",
+    "gzw": "https://whc.unesco.org/en/list/364/",
+    "klw": "https://whc.unesco.org/en/list/144/",
+    "lam": "https://whc.unesco.org/en/list/1055/",
+    "znz": "https://whc.unesco.org/en/list/173/",
+    "baba": "https://doi.org/10.1093/acrefore/9780190277734.013.95",
+    "lamHistory": "https://whc.unesco.org/uploads/nominations/1055.pdf#page=134",
+    "cathedral": "https://www.zanzibaranglican.or.tz/heritage/",
+    "teotihuacan": "https://whc.unesco.org/en/list/414/",
+    "tikal": "https://whc.unesco.org/en/list/64/",
+    "chichen-itza": "https://whc.unesco.org/en/list/483/",
+    "templo": "https://www.difusion.inah.gob.mx/images/guias/115_zona-arqueologica-templo-mayor.pdf#page=1",
+    "mexico-city": "https://whc.unesco.org/en/list/412/",
+    "caral": "https://whc.unesco.org/en/list/1269/",
+    "chan-chan": "https://whc.unesco.org/en/list/366/",
+    "cusco": "https://whc.unesco.org/en/list/273/",
+    "machu-picchu": "https://whc.unesco.org/en/list/274/",
+    "lima": "https://whc.unesco.org/en/list/500/",
+    "andeanCities": "https://www.metmuseum.org/ru/toah/ht/08/sanc"
+  },
+  "journeys": [
+    {
+      "name": "Capitals along the Nile",
+      "stops": [
+        "memphis",
+        "alexandria",
+        "cairo"
+      ]
+    },
+    {
+      "name": "Across the Mediterranean",
+      "stops": [
+        "athens",
+        "rome",
+        "istanbul"
+      ]
+    },
+    {
+      "name": "Cities of the Silk Roads",
+      "stops": [
+        "xian",
+        "dunhuang",
+        "samarkand"
+      ]
+    },
+    {
+      "name": "Cities of the Sahel",
+      "stops": [
+        "djenne",
+        "gao",
+        "timbuktu"
+      ]
+    },
+    {
+      "name": "Ahmad Baba in exile",
+      "stops": [
+        "timbuktu",
+        "marrakesh"
+      ]
+    },
+    {
+      "name": "From the plateau to the Swahili coast",
+      "stops": [
+        "great-zimbabwe",
+        "kilwa",
+        "lamu",
+        "zanzibar"
+      ]
+    },
+    {
+      "name": "Cities of Mesoamerica",
+      "stops": [
+        "teotihuacan",
+        "tikal",
+        "chichen-itza",
+        "mexico-city"
+      ]
+    },
+    {
+      "name": "From the Supe Valley to Lima",
+      "stops": [
+        "caral",
+        "chan-chan",
+        "cusco",
+        "machu-picchu",
+        "lima"
+      ]
+    }
+  ],
+  "places": [
+    {
+      "id": "memphis",
+      "name": "Memphis",
+      "aliases": "Mn-nfr · منف",
+      "x": 211.25,
+      "y": 60.15,
+      "year": -3000,
+      "from": -3000,
+      "to": -200,
+      "span": 23,
+      "about": "Near the head of the Delta, a royal capital anchored the pyramid fields on the west bank. Its traditional founding story is disputed.",
+      "sources": [
+        "mem",
+        "ptah"
+      ],
+      "events": [
+        {
+          "from": -3000,
+          "to": -2686,
+          "layer": "Rule",
+          "title": "An early capital",
+          "detail": "Tradition credits Menes with the foundation. The date and identity of the founder remain uncertain.",
+          "approx": true
+        },
+        {
+          "from": -2686,
+          "to": -2181,
+          "layer": "Culture",
+          "title": "Ptah and the crafts",
+          "detail": "Ptah, patron of crafts, held a central place in Old Kingdom Memphis.",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "alexandria",
+      "name": "Alexandria",
+      "aliases": "Ἀλεξάνδρεια · الإسكندرية",
+      "x": 209.92,
+      "y": 58.8,
+      "year": -200,
+      "from": -331,
+      "to": 2000,
+      "span": 25,
+      "about": "The new city on the western edge of the Delta faced the Mediterranean. Its lighthouse and library are known today through evidence beyond the lost buildings.",
+      "sources": [
+        "alex"
+      ],
+      "events": [
+        {
+          "from": -331,
+          "to": -331,
+          "layer": "Rule",
+          "title": "Alexander the Great",
+          "detail": "Alexander founded the city on the coast in 331 BCE.",
+          "approx": false
+        },
+        {
+          "from": -305,
+          "to": -283,
+          "layer": "Culture",
+          "title": "A Ptolemaic capital",
+          "detail": "Ptolemy I established a dynasty that lasted until Cleopatra VII. Ancient accounts of the city include the library and lighthouse.",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "cairo",
+      "name": "Cairo",
+      "aliases": "القاهرة · Al-Qahira",
+      "x": 211.26,
+      "y": 59.95,
+      "year": 1000,
+      "from": 969,
+      "to": 2000,
+      "span": 20,
+      "about": "Find the new Fatimid capital north of Fustat. The older capitals nearby help explain why the historic city has several distinct centers.",
+      "sources": [
+        "cairo"
+      ],
+      "events": [
+        {
+          "from": 969,
+          "to": 969,
+          "layer": "Rule",
+          "title": "Foundation of al-Qahira",
+          "detail": "Jawhar al-Siqilli established the city on the orders of the caliph al-Muizz.",
+          "approx": false
+        },
+        {
+          "from": 969,
+          "to": 1171,
+          "layer": "Culture",
+          "title": "Fatimid Cairo",
+          "detail": "The Fatimid court gave the new capital its political and religious institutions.",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "athens",
+      "name": "Athens",
+      "aliases": "Ἀθῆναι · Αθήνα",
+      "x": 203.73,
+      "y": 52.02,
+      "year": -447,
+      "from": -500,
+      "to": 2000,
+      "span": 38,
+      "about": "Compare the building campaign on the Acropolis with the small extent of Attica. Wealth accumulated after the Persian Wars helped fund this work.",
+      "sources": [
+        "athens"
+      ],
+      "events": [
+        {
+          "from": -447,
+          "to": -432,
+          "layer": "Culture",
+          "title": "The Parthenon",
+          "detail": "The temple was part of the building programme associated with Perikles.",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "rome",
+      "name": "Rome",
+      "aliases": "Roma",
+      "x": 192.49,
+      "y": 48.1,
+      "year": 100,
+      "from": -500,
+      "to": 2000,
+      "span": 65,
+      "about": "The city gave its name to an empire. Compare the Mediterranean at 100 CE and 500 CE to see how political groupings change.",
+      "sources": [
+        "rome"
+      ],
+      "events": [
+        {
+          "from": -27,
+          "to": -27,
+          "layer": "Rule",
+          "title": "The title Augustus",
+          "detail": "The Roman Senate gave Octavian the title Augustus.",
+          "approx": false
+        },
+        {
+          "from": -27,
+          "to": 180,
+          "layer": "Exchange",
+          "title": "Trade across the empire",
+          "detail": "Political stability in the early imperial period encouraged long-distance commerce and artistic production.",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "istanbul",
+      "name": "Istanbul",
+      "aliases": "Byzantium · Constantinople · Κωνσταντινούπολις · İstanbul",
+      "x": 208.98,
+      "y": 49,
+      "year": 500,
+      "from": -500,
+      "to": 2000,
+      "span": 42,
+      "about": "This port became a Roman imperial capital. Many people now called Byzantine described themselves as Romans. The modern period label can hide that continuity.",
+      "sources": [
+        "port",
+        "church",
+        "istanbul"
+      ],
+      "events": [
+        {
+          "from": 330,
+          "to": 330,
+          "layer": "Rule",
+          "title": "A new imperial capital",
+          "detail": "Constantine dedicated the city as an imperial capital in 330 CE.",
+          "approx": false
+        },
+        {
+          "from": 532,
+          "to": 537,
+          "layer": "Culture",
+          "title": "Hagia Sophia",
+          "detail": "Justinian I commissioned the great domed church in the sixth century.",
+          "approx": false
+        },
+        {
+          "from": 1453,
+          "to": 1453,
+          "layer": "Rule",
+          "title": "Ottoman conquest",
+          "detail": "The conquest ended Byzantine rule in the capital.",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "xian",
+      "name": "Xi’an",
+      "aliases": "Chang’an · 長安 · 西安",
+      "x": 288.94,
+      "y": 55.74,
+      "year": 750,
+      "from": -200,
+      "to": 2000,
+      "span": 46,
+      "about": "A starting point for several roads west, the Han and Tang capital connected court life, merchants and religious travelers.",
+      "sources": [
+        "road",
+        "population"
+      ],
+      "events": [
+        {
+          "from": 700,
+          "to": 799,
+          "layer": "Exchange",
+          "title": "The scale of Chang’an",
+          "detail": "One reconstruction puts the population near a million. Estimates depend on how the urban boundary is drawn.",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "dunhuang",
+      "name": "Dunhuang",
+      "aliases": "敦煌 · Mogao",
+      "x": 274.66,
+      "y": 49.86,
+      "year": 570,
+      "from": 390,
+      "to": 2000,
+      "span": 41,
+      "about": "Caravan traffic brought artists, merchants and religious communities to this desert crossroads. Paintings and manuscripts survive in the caves nearby.",
+      "sources": [
+        "cave",
+        "art",
+        "press"
+      ],
+      "events": [
+        {
+          "from": 557,
+          "to": 581,
+          "layer": "Culture",
+          "title": "Stories on a cave wall",
+          "detail": "The Mahasattva story in Cave 428 shows Buddhist narrative painting under the Northern Zhou.",
+          "approx": true
+        },
+        {
+          "from": 868,
+          "to": 868,
+          "layer": "Culture",
+          "title": "A printed scroll",
+          "detail": "The dated Diamond Sutra records the use of woodblock printing under the Tang. The marker locates the collection area, not a known printing workshop.",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "samarkand",
+      "name": "Samarkand",
+      "aliases": "Samarqand · Самарқанд",
+      "x": 246.97,
+      "y": 50.35,
+      "year": 800,
+      "from": 600,
+      "to": 2000,
+      "span": 55,
+      "about": "Routes in the Zarafshan valley connected several trading centers. Settlement and migration carried languages, beliefs and skills between them.",
+      "sources": [
+        "sam",
+        "road"
+      ],
+      "events": [
+        {
+          "from": 700,
+          "to": 899,
+          "layer": "Exchange",
+          "title": "Merchants and migration",
+          "detail": "Communities settled along the trading routes through Samarkand, Bukhara and Merv. Their journeys followed many different paths.",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "djenne",
+      "name": "Djenné",
+      "aliases": "Jenne · Djenné-Djeno · جني",
+      "x": 175.43,
+      "y": 76.11,
+      "year": 1500,
+      "from": -250,
+      "to": 2000,
+      "span": 14,
+      "about": "The marker covers several settlements in the Niger floodplain. Archaeological finds at Djenné-Djeno predate the present town.",
+      "sources": [
+        "djn"
+      ],
+      "events": [
+        {
+          "from": -250,
+          "to": -200,
+          "layer": "Culture",
+          "title": "Earliest settlement evidence",
+          "detail": "Occupation in the area reaches back to roughly 250 BCE. This estimate concerns finds around the older settlement.",
+          "source": "djn",
+          "approx": true
+        },
+        {
+          "from": 1401,
+          "to": 1600,
+          "layer": "Exchange",
+          "title": "Gold and learning",
+          "detail": "The market linked gold traders to Saharan commerce. In these centuries Djenné was also a center of Islamic learning.",
+          "source": "djn",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "gao",
+      "name": "Gao",
+      "aliases": "Tomb of Askia · Songhai · غاو",
+      "x": 180.045,
+      "y": 73.71,
+      "year": 1495,
+      "from": 1401,
+      "to": 2000,
+      "span": 15,
+      "about": "The Songhai capital stood in a region where control over salt and gold commerce underpinned imperial power.",
+      "sources": [
+        "ask"
+      ],
+      "events": [
+        {
+          "from": 1401,
+          "to": 1600,
+          "layer": "Exchange",
+          "title": "Salt and gold",
+          "detail": "Songhai drew revenue and influence from commerce across the Sahel and Sahara.",
+          "source": "ask",
+          "approx": true
+        },
+        {
+          "from": 1495,
+          "to": 1495,
+          "layer": "Rule",
+          "title": "Askia Mohamed’s monument",
+          "detail": "The ruler commissioned a pyramid-shaped monument in Gao. Its height, about 17 meters, still distinguishes it in the city.",
+          "source": "ask",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "timbuktu",
+      "name": "Timbuktu",
+      "aliases": "Tombouctou · Sankore · تمبكتو · أحمد بابا",
+      "x": 177,
+      "y": 73.227,
+      "year": 1594,
+      "from": 1301,
+      "to": 2000,
+      "span": 15,
+      "about": "Books changed hands here alongside grain, cattle and Saharan salt. The city attracted scholars who taught, copied manuscripts and wrote their own works.",
+      "sources": [
+        "tmb",
+        "baba"
+      ],
+      "events": [
+        {
+          "from": 1301,
+          "to": 1400,
+          "layer": "Culture",
+          "title": "Sankore Mosque",
+          "detail": "Construction of Sankore belongs to the fourteenth century. Imam Al Aqib later oversaw restoration work.",
+          "source": "tmb",
+          "approx": true
+        },
+        {
+          "from": 1401,
+          "to": 1600,
+          "layer": "Exchange",
+          "title": "A market for manuscripts",
+          "detail": "Merchants negotiated the sale of manuscripts in a city where schools and teachers drew students from afar.",
+          "source": "tmb",
+          "approx": true
+        },
+        {
+          "from": 1594,
+          "to": 1594,
+          "layer": "Movement",
+          "title": "The exile of Ahmad Baba",
+          "detail": "Following the Moroccan occupation, the scholar was taken to Marrakesh. The line joins the two cities without reconstructing his itinerary.",
+          "source": "baba",
+          "approx": false
+        },
+        {
+          "from": 1608,
+          "to": 1627,
+          "layer": "Culture",
+          "title": "Return to teaching",
+          "detail": "Ahmad Baba returned to Timbuktu and resumed teaching and writing.",
+          "source": "baba",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "marrakesh",
+      "name": "Marrakesh",
+      "aliases": "Marrakech · مراكش · أحمد بابا",
+      "x": 172.014,
+      "y": 58.37,
+      "year": 1594,
+      "from": 1070,
+      "to": 2000,
+      "span": 35,
+      "about": "A city founded by the Almoravids became the place of exile of a scholar from Timbuktu five centuries later.",
+      "sources": [
+        "mrk",
+        "baba"
+      ],
+      "events": [
+        {
+          "from": 1070,
+          "to": 1072,
+          "layer": "Rule",
+          "title": "An Almoravid foundation",
+          "detail": "The city began in the early 1070s and grew into a seat of political and cultural influence in the Maghreb.",
+          "source": "mrk",
+          "approx": true
+        },
+        {
+          "from": 1594,
+          "to": 1608,
+          "layer": "Movement",
+          "title": "Ahmad Baba in Marrakesh",
+          "detail": "After two years in prison, the scholar remained in the city under restrictions. He gained permission to return to Timbuktu in 1608.",
+          "source": "baba",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "great-zimbabwe",
+      "name": "Great Zimbabwe",
+      "aliases": "Great Enclosure · Shona · زيمبابوي الكبرى",
+      "x": 210.933,
+      "y": 110.271,
+      "year": 1350,
+      "from": 1001,
+      "to": 1500,
+      "span": 38,
+      "about": "Stone walls, imported ceramics and coins preserve different parts of the history of this Shona center. Estimates of its population depend on archaeological interpretation.",
+      "sources": [
+        "gzw"
+      ],
+      "events": [
+        {
+          "from": 1001,
+          "to": 1100,
+          "layer": "Culture",
+          "title": "A Shona settlement",
+          "detail": "Evidence places the emergence of the city in the eleventh century. People had lived here earlier on a smaller scale.",
+          "source": "gzw",
+          "approx": true
+        },
+        {
+          "from": 1301,
+          "to": 1400,
+          "layer": "Rule",
+          "title": "The Great Enclosure",
+          "detail": "The city served as a political center. UNESCO reports an estimate of over 10,000 residents for this period. The enclosure south of the hill dates to this century.",
+          "source": "gzw",
+          "approx": true
+        },
+        {
+          "from": 1301,
+          "to": 1400,
+          "layer": "Exchange",
+          "title": "Material signs of exchange",
+          "detail": "Coins from Kilwa and ceramics from Asia reached the settlement. The finds connect markets but leave the intermediaries and paths uncertain.",
+          "source": "gzw",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "kilwa",
+      "name": "Kilwa Kisiwani",
+      "aliases": "Kilwa · كيلوا",
+      "x": 219.52,
+      "y": 98.96,
+      "year": 1350,
+      "from": 801,
+      "to": 1900,
+      "span": 34,
+      "about": "An island port linked inland markets with Indian Ocean merchants. Its coral buildings give a second record of prosperity alongside traded objects.",
+      "sources": [
+        "klw"
+      ],
+      "events": [
+        {
+          "from": 1001,
+          "to": 1100,
+          "layer": "Culture",
+          "title": "The Great Mosque",
+          "detail": "Builders began the mosque in the eleventh century and extended it substantially in the thirteenth.",
+          "source": "klw",
+          "approx": true
+        },
+        {
+          "from": 1201,
+          "to": 1400,
+          "layer": "Exchange",
+          "title": "A port at its height",
+          "detail": "Gold and ivory moved out from the interior. Imported goods included perfume, glazed ceramics and porcelain.",
+          "source": "klw",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "lamu",
+      "name": "Lamu",
+      "aliases": "Lamu Old Town · لامو",
+      "x": 220.85,
+      "y": 92.285,
+      "year": 1850,
+      "from": 1101,
+      "to": 2000,
+      "span": 21,
+      "about": "Builders worked with coral and mangrove wood. Courtyards, carved doors and shaded verandas show how they shaped domestic space.",
+      "sources": [
+        "lamHistory",
+        "lam"
+      ],
+      "events": [
+        {
+          "from": 1101,
+          "to": 1200,
+          "layer": "Culture",
+          "title": "An early town",
+          "detail": "The documented town traces its beginnings to the twelfth century. The site may have been occupied earlier.",
+          "source": "lamHistory",
+          "approx": true
+        },
+        {
+          "from": 1801,
+          "to": 1900,
+          "layer": "Culture",
+          "title": "Festivals and study",
+          "detail": "Muslim festivals and scholarship drew visitors to Lamu, where religious learning and the study of Swahili culture flourished.",
+          "source": "lam",
+          "approx": true
+        }
+      ]
+    },
+    {
+      "id": "zanzibar",
+      "name": "Stone Town",
+      "aliases": "Zanzibar · Mkunazini · زنجبار",
+      "x": 219.19,
+      "y": 96.163,
+      "year": 1873,
+      "from": 1701,
+      "to": 2000,
+      "span": 21,
+      "about": "The port’s streets and buildings record centuries of contact between people from the African coast, Arabia, India and Europe.",
+      "sources": [
+        "znz",
+        "cathedral"
+      ],
+      "events": [
+        {
+          "from": 1701,
+          "to": 1900,
+          "layer": "Exchange",
+          "title": "A port built in layers",
+          "detail": "Many of the surviving landmarks date to the eighteenth and nineteenth centuries. The town retains buildings from multiple religious communities.",
+          "source": "znz",
+          "approx": true
+        },
+        {
+          "from": 1873,
+          "to": 1873,
+          "layer": "Movement",
+          "title": "Closure of the Mkunazini market",
+          "detail": "The market where enslaved people had been sold closed in June. Construction of an Anglican cathedral began on the site that December.",
+          "source": "cathedral",
+          "approx": false
+        }
+      ]
+    },
+    {
+      "id": "teotihuacan",
+      "name": "Teotihuacán",
+      "aliases": "Teotihuacan · Basin of Mexico",
+      "x": 81.16,
+      "y": 70.31,
+      "year": 500,
+      "from": 1,
+      "to": 650,
+      "span": 16,
+      "about": "Look beyond the pyramids. Excavated residential quarters show how far the city extended beyond its ceremonial centre. The name we use today comes from a later Aztec tradition.",
+      "sources": [
+        "teotihuacan"
+      ],
+      "events": [
+        {
+          "from": 1,
+          "to": 650,
+          "layer": "Culture",
+          "title": "An avenue and two pyramids",
+          "detail": "The Pyramids of the Sun and Moon and the Temple of Quetzalcoatl form part of a planned arrangement of monuments.",
+          "approx": true,
+          "source": "teotihuacan"
+        },
+        {
+          "from": 1,
+          "to": 650,
+          "layer": "Exchange",
+          "title": "The scale of the city",
+          "detail": "UNESCO gives a lower estimate of 25,000 inhabitants. The figure describes the developed city and cannot be applied to every year.",
+          "approx": true,
+          "source": "teotihuacan"
+        },
+        {
+          "from": 650,
+          "to": 650,
+          "layer": "Culture",
+          "title": "Fire and abandonment",
+          "detail": "UNESCO places the abandonment of the city around this date. Its ruins retained religious significance for later visitors.",
+          "approx": true,
+          "source": "teotihuacan"
+        }
+      ]
+    },
+    {
+      "id": "tikal",
+      "name": "Tikal",
+      "aliases": "Petén · Guatemala · Maya",
+      "x": 90.38,
+      "y": 72.78,
+      "year": 600,
+      "from": -600,
+      "to": 900,
+      "span": 16,
+      "about": "Stone inscriptions record dynastic history in a Maya city. Look for references to distant centres, including Teotihuacán, in the surviving carved and painted texts.",
+      "sources": [
+        "tikal"
+      ],
+      "events": [
+        {
+          "from": -600,
+          "to": 900,
+          "layer": "Culture",
+          "title": "Life around the plazas",
+          "detail": "The surviving city includes temples, ball courts and homes. Water reservoirs and further residences lay beyond the monumental core.",
+          "approx": true,
+          "source": "tikal"
+        },
+        {
+          "from": -600,
+          "to": 900,
+          "layer": "Exchange",
+          "title": "Roads beyond the centre",
+          "detail": "Smaller sites around the city served as checkpoints along trade routes. The dates cover the broad urban period.",
+          "approx": true,
+          "source": "tikal"
+        },
+        {
+          "from": 900,
+          "to": 900,
+          "layer": "Rule",
+          "title": "Decline of the urban centre",
+          "detail": "The decline of this city around 900 is a local milestone in the much longer history of Maya communities.",
+          "approx": true,
+          "source": "tikal"
+        }
+      ]
+    },
+    {
+      "id": "chichen-itza",
+      "name": "Chichén Itzá",
+      "aliases": "Chichen Itza · Yucatán · Maya",
+      "x": 91.43,
+      "y": 69.32,
+      "year": 1100,
+      "from": 415,
+      "to": 1440,
+      "span": 16,
+      "about": "Two cenotes gave people access to groundwater. The city’s stone buildings brought Maya techniques together with forms associated with central Mexico.",
+      "sources": [
+        "chichen-itza"
+      ],
+      "events": [
+        {
+          "from": 415,
+          "to": 455,
+          "layer": "Culture",
+          "title": "Different accounts of settlement",
+          "detail": "One later manuscript places settlement between 415 and 435. Other accounts give 455. These dates represent competing traditions.",
+          "approx": true,
+          "source": "chichen-itza"
+        },
+        {
+          "from": 901,
+          "to": 1440,
+          "layer": "Culture",
+          "title": "Architecture across the peninsula",
+          "detail": "Buildings such as El Castillo and the circular El Caracol survive. Local architectural forms influenced other centres in Yucatán.",
+          "approx": true,
+          "source": "chichen-itza"
+        }
+      ]
+    },
+    {
+      "id": "mexico-city",
+      "name": "Mexico City",
+      "aliases": "Ciudad de México · Tenochtitlán · México-Tenochtitlan",
+      "x": 80.87,
+      "y": 70.57,
+      "year": 1500,
+      "from": 1325,
+      "to": 2000,
+      "span": 16,
+      "about": "Compare 1500 with 1600 to see two capitals at one location. The ruins of the Templo Mayor and the colonial cathedral document different uses of the same urban space.",
+      "sources": [
+        "mexico-city",
+        "templo"
+      ],
+      "names": [
+        {
+          "from": 1325,
+          "to": 1521,
+          "name": "Tenochtitlán",
+          "source": "templo"
+        }
+      ],
+      "events": [
+        {
+          "from": 1325,
+          "to": 1325,
+          "layer": "Rule",
+          "title": "The traditional foundation date",
+          "detail": "The INAH guide dates the foundation of the Mexica capital to 1325. The city grew on an island in Lake Texcoco.",
+          "approx": true,
+          "source": "templo"
+        },
+        {
+          "from": 1521,
+          "to": 1521,
+          "layer": "Rule",
+          "title": "The fall of Tenochtitlán",
+          "detail": "The Mexica capital fell in 1521. The map changes its display name after this year as a guide to the political transition.",
+          "approx": false,
+          "source": "templo"
+        },
+        {
+          "from": 1522,
+          "to": 1600,
+          "layer": "Culture",
+          "title": "A capital rebuilt",
+          "detail": "Spanish rulers built the capital of New Spain over the island city. Indigenous workers and artisans shaped the new buildings.",
+          "approx": true,
+          "source": "mexico-city"
+        }
+      ]
+    },
+    {
+      "id": "caral",
+      "name": "Caral",
+      "aliases": "Caral-Supe · Supe Valley",
+      "x": 102.48,
+      "y": 100.89,
+      "year": -2400,
+      "from": -3000,
+      "to": -1800,
+      "span": 16,
+      "about": "An elevated desert terrace overlooks the Supe Valley. Radiocarbon dates place the development of Caral within the broad period shown here.",
+      "sources": [
+        "caral"
+      ],
+      "events": [
+        {
+          "from": -3000,
+          "to": -1800,
+          "layer": "Culture",
+          "title": "Pyramids on a terrace",
+          "detail": "Six large pyramidal structures formed part of an urban plan with spaces for ceremonies and elite residences.",
+          "approx": true,
+          "source": "caral"
+        },
+        {
+          "from": -3000,
+          "to": -1800,
+          "layer": "Culture",
+          "title": "Records in knots",
+          "detail": "A quipu found here offers evidence of recording information with knots. The range shown is the period of the site.",
+          "approx": true,
+          "source": "caral"
+        }
+      ]
+    },
+    {
+      "id": "chan-chan",
+      "name": "Chan Chan",
+      "aliases": "Chimú · Moche Valley",
+      "x": 100.93,
+      "y": 98.11,
+      "year": 1430,
+      "from": 900,
+      "to": 1470,
+      "span": 16,
+      "about": "Nine walled compounds divided the earthen capital into distinct units. Friezes on their walls depict animals, people and abstract designs.",
+      "sources": [
+        "chan-chan",
+        "andeanCities"
+      ],
+      "events": [
+        {
+          "from": 900,
+          "to": 1470,
+          "layer": "Exchange",
+          "title": "Water and workshops",
+          "detail": "A canal system supplied the surrounding farmland. Inside the city, workshops produced textiles and worked wood and metal.",
+          "approx": true,
+          "source": "chan-chan"
+        },
+        {
+          "from": 1401,
+          "to": 1470,
+          "layer": "Rule",
+          "title": "A Chimú capital",
+          "detail": "The kingdom reached its height in the fifteenth century before its incorporation into the Inca realm.",
+          "approx": true,
+          "source": "chan-chan"
+        },
+        {
+          "from": 1470,
+          "to": 1470,
+          "layer": "Movement",
+          "title": "Metalworkers taken to Cusco",
+          "detail": "After the Inca conquest of Chan Chan, metalsmiths were taken to Cusco. The line joins the two cities. Their route is unknown here.",
+          "approx": true,
+          "source": "andeanCities"
+        }
+      ]
+    },
+    {
+      "id": "cusco",
+      "name": "Cusco",
+      "aliases": "Cuzco · Tawantinsuyu · Peru",
+      "x": 108.02,
+      "y": 103.52,
+      "year": 1450,
+      "from": 1401,
+      "to": 2000,
+      "span": 16,
+      "about": "Follow the street plan across changes of government. Churches and houses from the colonial period stand over earlier Inca structures.",
+      "sources": [
+        "cusco",
+        "andeanCities"
+      ],
+      "events": [
+        {
+          "from": 1401,
+          "to": 1500,
+          "layer": "Rule",
+          "title": "Pachacuteq reshapes the capital",
+          "detail": "In the fifteenth century the Inca ruler Pachacuteq reorganized an existing settlement into the imperial centre of Tawantinsuyu.",
+          "approx": true,
+          "source": "cusco"
+        },
+        {
+          "from": 1470,
+          "to": 1470,
+          "layer": "Movement",
+          "title": "Metalworkers taken to Cusco",
+          "detail": "After the Inca conquest of Chan Chan, metalsmiths were taken to Cusco. The line joins the two cities. Their route is unknown here.",
+          "approx": true,
+          "source": "andeanCities"
+        },
+        {
+          "from": 1501,
+          "to": 1600,
+          "layer": "Culture",
+          "title": "Building over Inca foundations",
+          "detail": "After the Spanish conquest, existing streets and squares shaped the construction of monasteries and houses.",
+          "approx": true,
+          "source": "cusco"
+        },
+        {
+          "from": 1950,
+          "to": 1950,
+          "layer": "Culture",
+          "title": "Damage to the historic centre",
+          "detail": "An earthquake damaged historic buildings. The cost and complexity of repairs prolonged deterioration.",
+          "approx": false,
+          "source": "cusco"
+        }
+      ]
+    },
+    {
+      "id": "machu-picchu",
+      "name": "Machu Picchu",
+      "aliases": "La Ciudadela · Peru · Andes",
+      "x": 107.47,
+      "y": 103.18,
+      "year": 1490,
+      "from": 1401,
+      "to": 1550,
+      "span": 16,
+      "about": "A steep ridge shaped the layout of this Inca site. A central square separates farming terraces from living quarters.",
+      "sources": [
+        "machu-picchu"
+      ],
+      "events": [
+        {
+          "from": 1401,
+          "to": 1500,
+          "layer": "Culture",
+          "title": "Planning a ridge settlement",
+          "detail": "Builders connected roughly 200 structures with terraces and paths. The complex supported agriculture and ceremonies.",
+          "approx": true,
+          "source": "machu-picchu"
+        },
+        {
+          "from": 1501,
+          "to": 1550,
+          "layer": "Culture",
+          "title": "An approximate end date",
+          "detail": "UNESCO places abandonment in the sixteenth century. The guide uses a broad estimate for this transition.",
+          "approx": true,
+          "source": "machu-picchu"
+        }
+      ]
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "aliases": "Ciudad de los Reyes · Rímac · Peru",
+      "x": 102.97,
+      "y": 102.05,
+      "year": 1551,
+      "from": 1535,
+      "to": 2000,
+      "span": 16,
+      "about": "The Spanish colonial city occupied land in the Rímac Valley. Its religious buildings reflect the work of local craftspeople and artisans from overseas.",
+      "sources": [
+        "lima"
+      ],
+      "events": [
+        {
+          "from": 1535,
+          "to": 1535,
+          "layer": "Rule",
+          "title": "A colonial foundation",
+          "detail": "Francisco Pizarro founded the city in January on land held by the Rímac chiefdom.",
+          "approx": false,
+          "source": "lima"
+        },
+        {
+          "from": 1542,
+          "to": 1750,
+          "layer": "Exchange",
+          "title": "A viceregal centre",
+          "detail": "Lima served as the economic and administrative capital of the Viceroyalty of Peru. New jurisdictions gradually reduced its reach.",
+          "approx": true,
+          "source": "lima"
+        },
+        {
+          "from": 1551,
+          "to": 1551,
+          "layer": "Culture",
+          "title": "San Marcos University",
+          "detail": "The university joined a growing network of institutions for study in the city.",
+          "approx": false,
+          "source": "lima"
+        }
+      ]
+    }
+  ],
+  "routes": [
+    {
+      "name": "Silk Roads · trade",
+      "from": -100,
+      "to": 1500,
+      "points": [
+        [
+          288.94,
+          55.74
+        ],
+        [
+          274.66,
+          49.86
+        ],
+        [
+          263,
+          48
+        ],
+        [
+          255,
+          50
+        ],
+        [
+          246.97,
+          50.35
+        ]
+      ],
+      "source": "road"
+    },
+    {
+      "name": "Zarafshan · settlement and migration",
+      "from": 700,
+      "to": 899,
+      "points": [
+        [
+          246.97,
+          50.35
+        ],
+        [
+          244.4,
+          50.2
+        ],
+        [
+          242.2,
+          52.3
+        ]
+      ],
+      "source": "sam",
+      "layer": "Movement"
+    },
+    {
+      "name": "Kilwa coins at Great Zimbabwe · endpoints only",
+      "from": 1301,
+      "to": 1400,
+      "points": [
+        [
+          210.933,
+          110.271
+        ],
+        [
+          219.52,
+          98.96
+        ]
+      ],
+      "source": "gzw",
+      "approx": true
+    },
+    {
+      "name": "Exile of Ahmad Baba · endpoints only",
+      "layer": "Movement",
+      "from": 1594,
+      "to": 1608,
+      "points": [
+        [
+          177,
+          73.227
+        ],
+        [
+          172.014,
+          58.37
+        ]
+      ],
+      "source": "baba"
+    },
+    {
+      "name": "Metalsmiths taken to Cusco",
+      "layer": "Movement",
+      "from": 1470,
+      "to": 1470,
+      "approx": true,
+      "points": [
+        [
+          100.93,
+          98.11
+        ],
+        [
+          108.02,
+          103.52
+        ]
+      ],
+      "source": "andeanCities"
+    }
+  ],
+  "sourceNames": {
+    "djn": "UNESCO · Old Towns of Djenné",
+    "tmb": "UNESCO · Timbuktu",
+    "ask": "UNESCO · Tomb of Askia",
+    "mrk": "UNESCO · Medina of Marrakesh",
+    "gzw": "UNESCO · Great Zimbabwe",
+    "klw": "UNESCO · Kilwa Kisiwani and Songo Mnara",
+    "lam": "UNESCO · Lamu Old Town",
+    "znz": "UNESCO · Stone Town of Zanzibar",
+    "baba": "Hamadou Adama · Ahmed Bâba at-Timbuktî",
+    "lamHistory": "Lamu Old Town · nomination dossier",
+    "cathedral": "Diocese of Zanzibar · Cathedral history",
+    "teotihuacan": "UNESCO · Teotihuacán",
+    "tikal": "UNESCO · Tikal",
+    "chichen-itza": "UNESCO · Chichén Itzá",
+    "templo": "INAH · Templo Mayor",
+    "mexico-city": "UNESCO · Mexico City",
+    "caral": "UNESCO · Caral",
+    "chan-chan": "UNESCO · Chan Chan",
+    "cusco": "UNESCO · Cusco",
+    "machu-picchu": "UNESCO · Machu Picchu",
+    "lima": "UNESCO · Lima",
+    "andeanCities": "The Met · Central and Southern Andes, 1400–1600"
+  }
+}

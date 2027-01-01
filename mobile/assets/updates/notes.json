@@ -1,0 +1,25 @@
+{
+  "version": "2.8.0",
+  "highlights": [
+    {
+      "icon": "screens",
+      "title": "A clearer day",
+      "text": "Schedule tasks alongside your timeline. Collapse the task pane to give events more room."
+    },
+    {
+      "icon": "screens",
+      "title": "Write in Journal",
+      "text": "Use the full screen for writing and type / to insert a block."
+    },
+    {
+      "icon": "screens",
+      "title": "Your LifeOS server",
+      "text": "Enter your server address or scan its QR code from another device. Pair the browser companion with the same server."
+    },
+    {
+      "icon": "screens",
+      "title": "Privacy Center",
+      "text": "See where your data goes, export private records and manage selected categories in Settings."
+    }
+  ]
+}

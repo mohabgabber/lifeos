@@ -1,0 +1,29 @@
+# Optional overlay for local Compose or the production stack. Build the
+# checked image separately before applying on hosts without the source tree.
+services:
+  app:
+    environment:
+      DIARY_STT_URL: http://diary-stt:8080/transcribe
+    networks: [diary-private]
+  diary-stt:
+    image: lifeos-diary-stt:${DIARY_MODEL:-base}-1
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 1400m
+    memswap_limit: 1400m
+    cpus: 2
+    pids_limit: 24
+    ulimits:
+      core: 0
+    networks: [diary-private]
+    labels:
+      traefik.enable: "false"
+    logging:
+      driver: none
+networks:
+  diary-private:
+    internal: true

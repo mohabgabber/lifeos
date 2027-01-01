@@ -1,0 +1,26 @@
+name: Report a problem
+description: Reproducible behavior with fictional data only
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "This is public. Report sensitive issues privately to mohab.gabber@aktyvus.org. Never include personal records, credentials or server addresses."
+  - type: input
+    id: build
+    attributes:
+      label: Version, channel and platform
+      placeholder: "2.8.0 preview, Android 14"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps using fictional entries
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

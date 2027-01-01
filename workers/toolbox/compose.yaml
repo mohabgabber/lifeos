@@ -1,0 +1,30 @@
+name: lifeos-tools
+services:
+  toolbox:
+    image: lifeos-toolbox:1
+    pull_policy: never
+    restart: unless-stopped
+    # Use two only after accounting for a second private memory and tmpfs budget.
+    deploy:
+      replicas: ${LIFEOS_TOOLBOX_REPLICAS:-1}
+    init: true
+    mem_limit: 1152m
+    memswap_limit: 1152m
+    cpus: 1.5
+    pids_limit: 48
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=480m,mode=1700,uid=61084,gid=65532"]
+    env_file: [/etc/lifeos/toolbox.env]
+    networks:
+      control:
+        aliases: [toolbox-worker]
+    labels:
+      traefik.enable: "false"
+    logging:
+      options: {max-size: "1m", max-file: "2"}
+networks:
+  control:
+    external: true
+    name: lifeos-cinema-control

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "source": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "text": {
+      "type": "string"
+    },
+    "provenance": {
+      "enum": [
+        "reported",
+        "synthesis",
+        "illustration"
+      ]
+    },
+    "language": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "supports",
+        "contradicts",
+        "qualifies",
+        "cites"
+      ]
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "review": {
+      "type": "string"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "source",
+    "provenance",
+    "status",
+    "anchors",
+    "text",
+    "rationale"
+  ]
+}

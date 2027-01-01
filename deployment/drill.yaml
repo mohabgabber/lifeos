@@ -1,0 +1,8 @@
+# Disposable Compose project only. Keep the API off the public network.
+services:
+  app:
+    environment:
+      LEDGER_STOCKS_DISABLED: "1"
+networks:
+  outbound:
+    internal: true

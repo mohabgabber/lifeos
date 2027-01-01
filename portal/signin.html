@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" href="data:," />
+    <meta name="author" content="Mohab Gabber" />
+    <title>Sign in</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: radial-gradient(ellipse at 50% 0%, #143b39, transparent 64%), #0c131a;
+        color: #edf1f7;
+        color-scheme: dark;
+        font:
+          15px/1.45 system-ui,
+          sans-serif;
+      }
+      main {
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 28px 22px;
+      }
+      form {
+        display: grid;
+        gap: 19px;
+        width: min(100%, 408px);
+        padding: clamp(22px, 6vw, 36px);
+        border: 1px solid #ffffff17;
+        border-radius: 24px;
+        background: #111c25;
+        box-shadow: 0 24px 72px #040a1040;
+        min-width: 0;
+      }
+      h1 {
+        font-size: 28px;
+        line-height: 1.2;
+        letter-spacing: -0.03em;
+        text-align: center;
+        margin: 0 0 9px;
+        font-weight: 650;
+      }
+      label {
+        display: grid;
+        gap: 7px;
+        font-size: 14px;
+        font-weight: 550;
+        color: #c6d1e1;
+      }
+      input,
+      button,
+      select {
+        width: 100%;
+        min-height: 48px;
+        padding: 10px 13px;
+        background: #151a24;
+        color: inherit;
+        border: 1px solid #323f52;
+        border-radius: 11px;
+        font: inherit;
+      }
+      input,
+      select {
+        font-size: 16px;
+        font-weight: 400;
+        color: #fff;
+      }
+      button {
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      button:hover {
+        background: #202a38;
+      }
+      button:disabled {
+        opacity: 0.55;
+        cursor: wait;
+      }
+      button[type='submit'] {
+        margin-top: 5px;
+        color: #06251e;
+        background: #70dac8;
+        border: 0;
+      }
+      button[type='submit']:hover {
+        background: #89e6d7;
+      }
+      #passkey {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        margin-top: -7px;
+      }
+      :focus-visible {
+        outline: 2px solid #70dac8;
+        outline-offset: 3px;
+      }
+      [role='alert'] {
+        margin: 0;
+        color: #ffaaa8;
+      }
+      [role='alert']:empty,
+      [hidden] {
+        display: none !important;
+      }
+    </style>
+    <script src="/signin.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <form method="post" action="/api/login" autocomplete="on" hidden>
+        <h1>Sign in</h1>
+        <label
+          >Email address<input
+            type="email"
+            name="email"
+            id="username"
+            inputmode="email"
+            autocapitalize="none"
+            spellcheck="false"
+            autocomplete="username"
+            required
+            maxlength="254"
+        /></label>
+        <label
+          >Password<input
+            type="password"
+            name="password"
+            id="password"
+            autocomplete="current-password"
+            required
+            maxlength="256"
+        /></label>
+        <p role="alert"></p>
+        <button type="submit">Sign in</button>
+        <button type="button" id="passkey" hidden>
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path d="M10 13a5 5 0 1 0 1 2L22 4l-2-2-2 2-2-2-2 2 2 2-6 7Z" />
+            <circle cx="6.5" cy="17.5" r=".75" />
+          </svg>
+          <span>Sign in with a passkey</span>
+        </button>
+      </form>
+    </main>
+  </body>
+</html>

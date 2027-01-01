@@ -1,0 +1,11 @@
+# Cinema transfer service
+
+This directory provisions the dedicated production downloader. The base app stays usable without it. Use the production Compose file only after provisioning.
+
+Build the image on the production host with `docker build -t lifeos-transmission:4 .` from this directory. Run `bash provision.sh` there as root. The script expects the existing deployment names and one active unrestricted owner. It creates a bounded ext4 loop mount for staging and daemon state, the internal control network and two local configuration files. The paired application environment file is independent of the generated release environment, so a redeploy can rotate mail credentials safely. Keep both files and the daemon state private. Never commit a generated environment file.
+
+The production app joins the internal control network and gets a read-only bind mount of the staging directory. The downloader has a separate outbound bridge. Its startup script applies a packet filter inside its own namespace, then drops capabilities and runs with UID 61081 and GID 65532. There are no published ports, file hooks or automatic port mappings. Refresh the provisioned host-address list after changing the public server address. The host must support Docker bridge networks, nftables, loop devices and systemd.
+
+Authorized transfers start automatically after the API sets the sharing policy. Both rate limits default to unlimited. The global and individual ratio targets are zero, the seed queue has zero slots, and a server task stops any completed jobs waiting to seed. Actual throughput depends on available peers, disk and network capacity. Active exchanges reveal the downloader's public address to peers. The server automatically verifies and imports completed videos into a private collection named after the transfer. Delete staged transfers after import to reclaim their space.
+
+Run `bash isolated-check.sh` for a disposable verification with no external network, no host mounts and a generated local file. To disconnect the integration, remove the app's extra environment file, staging mount and control network from its Compose definition, redeploy the app, and stop this dedicated project. Preserve the existing filesystem and state unless deletion has been requested.

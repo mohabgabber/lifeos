@@ -1,0 +1,60 @@
+# Standalone gateway. Publish its UDP port only with shield/publish.yaml.
+services:
+  shield:
+    image: lifeos-shield:${SHIELD_IMAGE_TAG:?set immutable gateway release tag}
+    build:
+      context: .
+      dockerfile: shield/Dockerfile
+    restart: unless-stopped
+    cap_drop: [ALL]
+    group_add: ["65532"]
+    cap_add: [NET_ADMIN, NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    networks: [shield-egress]
+    read_only: true
+    tmpfs: [/run/xtables]
+    mem_limit: 512m
+    sysctls:
+      net.ipv4.ip_forward: "1"
+      net.ipv6.conf.all.forwarding: "1"
+      net.ipv6.conf.all.disable_ipv6: "0"
+    environment:
+      SHIELD_HOST: ${SHIELD_HOST:?set gateway hostname}
+      SHIELD_EXIT4: ${SHIELD_EXIT4:-}
+      SHIELD_EXIT6: ${SHIELD_EXIT6:-}
+      SHIELD_ISOLATED: "yes"
+      SHIELD_LINK: "yes"
+      GOMEMLIMIT: 390MiB
+    volumes:
+      - /run/lifeos-shield/control:/run/shield/control:ro
+      - /run/lifeos-shield/report:/run/shield/report
+      - /var/lib/lifeos-shield/verified:/var/lib/shield
+      - link-grants:/run/link
+    secrets: [gateway_private]
+    labels:
+      traefik.enable: "false"
+  shield-dns:
+    image: adguard/adguardhome:v0.107.80@sha256:e2e1b48c832f7705be915873f95de0d5114de573736441d7f2923a8a6293027c
+    restart: unless-stopped
+    network_mode: service:shield
+    cap_drop: [ALL]
+    # The pinned upstream executable carries cap_net_bind_service=eip.
+    # Its bounding set must include this capability for execve to succeed.
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 192m
+    volumes:
+      - /var/lib/lifeos-shield/dns:/opt/adguardhome/conf
+    tmpfs: [/opt/adguardhome/work]
+    logging:
+      driver: none
+    labels:
+      traefik.enable: "false"
+volumes:
+  link-grants:
+secrets:
+  gateway_private:
+    file: /var/lib/lifeos-shield/private
+networks:
+  shield-egress:
+    enable_ipv6: true

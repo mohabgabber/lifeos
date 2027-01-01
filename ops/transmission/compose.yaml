@@ -1,0 +1,38 @@
+name: lifeos-cinema
+services:
+  transmission:
+    image: lifeos-transmission:4
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 512m
+    cpus: 2
+    pids_limit: 128
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=16m"]
+    volumes:
+      - {type: bind, source: /var/lib/lifeos-cinema/state, target: /state, bind: {create_host_path: false}}
+      - {type: bind, source: /var/lib/lifeos-cinema/stage, target: /stage, bind: {create_host_path: false}}
+      - {type: bind, source: /etc/lifeos/transfer-private, target: /run/private, read_only: true, bind: {create_host_path: false}}
+    networks:
+      control:
+        ipv4_address: 172.29.242.2
+        aliases: [transmission]
+      outbound:
+        gw_priority: 1
+    labels:
+      traefik.enable: "false"
+    logging:
+      options:
+        max-size: "5m"
+        max-file: "2"
+networks:
+  control:
+    external: true
+    name: lifeos-cinema-control
+  outbound:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"

@@ -1,0 +1,65 @@
+openapi: 3.1.0
+info:
+  title: Music
+  version: 1.4.0
+security:
+  - bearer: []
+  - session: []
+paths:
+  /api/v1/music/{operation}:
+    post:
+      summary: Manage a member's music library, playback and subscriptions
+      parameters:
+        - name: operation
+          in: path
+          required: true
+          schema:
+            type: string
+            enum: [access, policy, pin, unlock, lock, library, begin, chunk, finish, edit, erase, cancel, playlist, progress, queue, devices, claim, handoff, stop, history, clear, settings, stream, render, subscribe, unsubscribe, refresh, opml, export, fetch, discard]
+        - {in: header, name: X-Ledger, required: true, schema: {type: string, const: '1'}}
+        - {in: header, name: X-Upload, description: Upload ID required for chunk, schema: {type: string}}
+        - {in: header, name: X-Offset, description: Zero-based byte offset required for chunk, schema: {type: integer, minimum: 0}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: {type: string}
+                cursor: {type: string}
+                version: {type: integer}
+                audience: {enum: [private, household, collaborative]}
+                confirm: {type: boolean}
+                slot: {enum: [original, art, '64', '128', '256', '320']}
+                offline: {type: boolean}
+                metadata: {type: object}
+                mix: {type: object}
+                queue: {type: object}
+                feed: {type: object}
+                progress: {type: object}
+          application/octet-stream:
+            schema: {type: string, format: binary, maxLength: 1048576}
+      responses:
+        '200': {description: Operation result. Follow nextCursor for library pages.}
+        '403': {description: Permission denied}
+        '409': {description: Stale version or playback conflict}
+        '413': {description: Quota or upload limit}
+        '423': {description: App locked}
+        '429': {description: Rate limited}
+        '503': {description: Encoder unavailable}
+  /api/v1/music/file/{token}:
+    get:
+      summary: Stream a session-bound original, rendition or cover
+      parameters:
+        - {in: path, name: token, required: true, schema: {type: string}}
+        - {in: header, name: Range, schema: {type: string}}
+      responses:
+        '200': {description: Complete file}
+        '206': {description: Single byte range}
+        '404': {description: File or ticket unavailable}
+        '416': {description: Invalid range}
+components:
+  securitySchemes:
+    bearer: {type: http, scheme: bearer}
+    session: {type: apiKey, in: cookie, name: ledger}

@@ -1,0 +1,26 @@
+services:
+  app:
+    networks: [voice]
+    environment:
+      LIFEOS_LISTEN: http://narration:8091
+  narration:
+    build:
+      context: ./narration
+      args:
+        LIFEOS_ENABLE_KOKORO: "0"
+    networks: [voice]
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    cpus: 2
+    mem_limit: 2g
+    pids_limit: 100
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+      - /phonemes:rw,exec,nosuid,nodev,mode=1777,size=16m
+    environment:
+      TMPDIR: /phonemes
+networks:
+  voice:
+    internal: true

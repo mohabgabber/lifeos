@@ -1,0 +1,149 @@
+{
+  "version": "v1",
+  "ingested": "2026-12-29T17:45:11Z",
+  "inputs": {
+    "r6600000.csv": {
+      "url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/ac496cb5b69be060c43a38f6336570c2dd87d1ad/data/updates/btcusd_bitstamp_1min_latest.csv",
+      "byteRange": "bytes=6600000-7440000",
+      "sha256": "85c9c40c08d3adeb2840aa00ed785030cdfadb411e605dbe1ac19d90a56890ca"
+    },
+    "r21100000.csv": {
+      "url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/ac496cb5b69be060c43a38f6336570c2dd87d1ad/data/updates/btcusd_bitstamp_1min_latest.csv",
+      "byteRange": "bytes=21100000-21940000",
+      "sha256": "263eeb7c6391abdd633f371dc3dea7a71751baac6330de534dd81beb8b30099f"
+    },
+    "r21940000.csv": {
+      "url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/ac496cb5b69be060c43a38f6336570c2dd87d1ad/data/updates/btcusd_bitstamp_1min_latest.csv",
+      "byteRange": "bytes=21940000-22780000",
+      "sha256": "cd7321582e1e48c7f350b75f3e057ebb35ad38b569847a8c0ed4995a5b9c2d23"
+    },
+    "prov.csv": {
+      "url": "https://raw.githubusercontent.com/ff137/bitstamp-btcusd-minute-data/ac496cb5b69be060c43a38f6336570c2dd87d1ad/data/provenance/btcusd_bitstamp_1min.csv",
+      "byteRange": null,
+      "sha256": "aec1b6b0958b6d9af08cd08775bb3074151674fc5db157ff24cc0bba3b0532ae"
+    },
+    "ecb.zip": {
+      "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip",
+      "byteRange": null,
+      "sha256": "ee0ce280658ac50803f1d27239b7e0d54bd5452a5da13a29adce80a74164927a"
+    },
+    "ust.csv": {
+      "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2025/all?type=daily_treasury_yield_curve&field_tdr_date_value=2025&page&_format=csv",
+      "byteRange": null,
+      "sha256": "cf2fa3da7f160384b63d2ead698532b1d76cd9f789ce4911e2304db85b14e6d5"
+    }
+  },
+  "parquet_sha256": "4bd211bb117f991c9d10a61daab075edc54f8ec633fed8aae9dfcc2b25d57497",
+  "series": [
+    {
+      "id": "btc-2025-04-07",
+      "kind": "minute",
+      "input": "r6600000.csv",
+      "unit": "USD per BTC",
+      "symbol": "BTCUSD",
+      "label": "BTC / USD \u00b7 2025-04-07",
+      "sha256": "aeaa234ec6576b080b6dff002cb47e47439795c7d2274633ce5aa56211173bfc",
+      "count": 1440
+    },
+    {
+      "id": "btc-2025-10-01",
+      "kind": "minute",
+      "input": "r21100000.csv",
+      "unit": "USD per BTC",
+      "symbol": "BTCUSD",
+      "label": "BTC / USD \u00b7 2025-10-01",
+      "sha256": "1850a55c5594ad3cde107183b8b57c29abcd897a0c0c61e945e42b2f760fdec5",
+      "count": 1440
+    },
+    {
+      "id": "btc-2025-10-09",
+      "kind": "minute",
+      "input": "r21940000.csv",
+      "unit": "USD per BTC",
+      "symbol": "BTCUSD",
+      "label": "BTC / USD \u00b7 2025-10-09",
+      "sha256": "06bde83d88768d901ba485632d711bd8792427783366bdb3514cb07b555c7a66",
+      "count": 1440
+    },
+    {
+      "id": "btc-2025-10-10",
+      "kind": "minute",
+      "input": "r21940000.csv",
+      "unit": "USD per BTC",
+      "symbol": "BTCUSD",
+      "label": "BTC / USD \u00b7 2025-10-10",
+      "sha256": "3e316e94f4622e4ba5356f9febdb4c47865023a8d49496933ae754f888e02c84",
+      "count": 1380
+    },
+    {
+      "id": "ecb-USD",
+      "kind": "fx",
+      "input": "ecb.zip",
+      "unit": "USD per EUR",
+      "symbol": "EURUSD",
+      "label": "EUR / USD",
+      "sha256": "901a7560b5b74a4bbd481f90a6837ffcfa8c662291b6345c31faa810cc2cc70c",
+      "count": 4864
+    },
+    {
+      "id": "ecb-GBP",
+      "kind": "fx",
+      "input": "ecb.zip",
+      "unit": "GBP per EUR",
+      "symbol": "EURGBP",
+      "label": "EUR / GBP",
+      "sha256": "98aabbd80020e5328883eb1c97f02cb16eae504bfbe9badb73a651eac726306b",
+      "count": 4864
+    },
+    {
+      "id": "ecb-JPY",
+      "kind": "fx",
+      "input": "ecb.zip",
+      "unit": "JPY per EUR",
+      "symbol": "EURJPY",
+      "label": "EUR / JPY",
+      "sha256": "82bb17f2fcb0c40459cf5eb7033178c3c9c6b2f2a0369a0cbd659667639dfa3d",
+      "count": 4864
+    },
+    {
+      "id": "ecb-CHF",
+      "kind": "fx",
+      "input": "ecb.zip",
+      "unit": "CHF per EUR",
+      "symbol": "EURCHF",
+      "label": "EUR / CHF",
+      "sha256": "5a9bc91f25ffe54573fbf81f741bc532a2387d049330614fd61f199aea83704e",
+      "count": 4864
+    },
+    {
+      "id": "ust-2",
+      "kind": "rate",
+      "input": "ust.csv",
+      "unit": "percent per year",
+      "symbol": "UST2Y",
+      "label": "US Treasury \u00b7 2Y par",
+      "sha256": "5a3c4e03bee3406ed2c7eced0d9b068bc35b7810d023bfc8b3bd3850ef72aa80",
+      "count": 249
+    },
+    {
+      "id": "ust-10",
+      "kind": "rate",
+      "input": "ust.csv",
+      "unit": "percent per year",
+      "symbol": "UST10Y",
+      "label": "US Treasury \u00b7 10Y par",
+      "sha256": "50f4b7eb602ffc3076a589de9a23020f85709ebcb2befeb728eb2a731dd50a65",
+      "count": 249
+    },
+    {
+      "id": "ust-30",
+      "kind": "rate",
+      "input": "ust.csv",
+      "unit": "percent per year",
+      "symbol": "UST30Y",
+      "label": "US Treasury \u00b7 30Y par",
+      "sha256": "a4b13120967a3c922f1bbd59d1702eda0f897d64ac7f14dbb7fd9787a5fb0478",
+      "count": 249
+    }
+  ]
+}

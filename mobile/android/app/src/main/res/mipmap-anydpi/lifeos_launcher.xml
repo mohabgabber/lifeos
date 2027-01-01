@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp" android:height="48dp"
+    android:viewportWidth="136" android:viewportHeight="136">
+    <path android:fillColor="@color/lifeos_surface" android:pathData="M0,0H136V136H0Z" />
+    <group android:translateX="18" android:translateY="18">
+        <path android:fillColor="#6ef5c9" android:pathData="M8 78Q8 67 34 67H95L80 94H25Q8 94 8 78Z"/>
+        <path android:fillColor="#6ef5c9" android:pathData="M8 78V19L34 3V67Q9 73 12 89Q8 85 8 78Z"/>
+        <path android:fillColor="#6ef5c9" android:pathData="M34 67C55 51 55 6 97 1C94 33 78 47 34 67Z"/>
+    </group>
+</vector>

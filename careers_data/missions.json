@@ -1,0 +1,1825 @@
+[
+  {
+    "id": "q01",
+    "track": "quant",
+    "stage": 0,
+    "title": "Read the quote before you trade",
+    "brief": "Aster Peak · Maya, research lead. A client wants their euro exposure in dollars. Check the direction before you send the first figure.",
+    "lesson": "One unit of the base currency buys the number printed on the chart. The ECB series gives US dollars per euro. Multiply by euros to get dollars. On 2 January the reference rate was 1.0956. A holding of EUR 10,000 was worth USD 10,956 at that mark. On 3 January it was worth USD 10,919 at 1.0919.\n\nThe simple return for a dollar investor holding euros is new rate ÷ old rate − 1. Here it is −0.003377, or approximately −0.338%. A basis point is one hundredth of a percentage point. Multiply a decimal return by 10,000 to get basis points.\n\nCheck direction by reversing the quote. A euro investor holding dollars uses the reciprocal prices. The two returns have different denominators. These are reference valuations. Actual trade prices, interest and fees are separate inputs.",
+    "assignment": "Plot the first four published observations. Trace the dollar value of EUR 10,000 and explain the sign of the first move.",
+    "tool": "research",
+    "skill": "Return arithmetic",
+    "source": "ECB · EXR.D.USD.EUR.SP00.A · 2–15 Jan 2024 · USD per EUR",
+    "questions": [
+      {
+        "prompt": "On 4 January the rate reached 1.0953. How much did EUR 10,000 gain from 3 January?",
+        "options": [
+          "USD 3.40",
+          "USD 37",
+          "USD 34",
+          "USD 3,400"
+        ],
+        "answer": 2,
+        "explanation": "The quote rose by 0.0034 dollars per euro. Multiplying by 10,000 gives USD 34. The change since 2 January is a different interval.",
+        "hint": "Subtract the two dollar valuations for the same quantity of euros."
+      },
+      {
+        "prompt": "The 5 January rate was 1.0921. What was the return from 4 January, in basis points?",
+        "options": [
+          "About −29.22 bp",
+          "About −32.00 bp",
+          "About +29.30 bp",
+          "About −0.29 bp"
+        ],
+        "answer": 0,
+        "explanation": "(1.0921 ÷ 1.0953 − 1) × 10,000 = −29.22 bp. The raw quote fell by 32 units of the fourth decimal place. Those units measure a price change, not a return.",
+        "hint": "Divide the price change by the starting price before converting units."
+      },
+      {
+        "prompt": "Which expression values USD 500 in euros at a quote of 1.0921 USD per EUR?",
+        "options": [
+          "500 × 1.0921",
+          "500 ÷ 1.0921",
+          "500 × (1.0921 − 1)",
+          "500 ÷ (1.0921 − 1)"
+        ],
+        "answer": 1,
+        "explanation": "The dollar units cancel when dividing dollars by dollars per euro. The result is about EUR 457.83.",
+        "hint": "Write the currency unit next to every number and cancel matching units."
+      }
+    ]
+  },
+  {
+    "id": "q02",
+    "track": "quant",
+    "stage": 0,
+    "title": "Rebuild a return path",
+    "brief": "Aster Peak · Maya. Two sheets disagree about the week. Settle it with a four-line calculation that another intern can rerun.",
+    "lesson": "Wealth compounds. A gain of 10% followed by a loss of 10% turns 100 into 99 because the second move acts on 110. The arithmetic average return is zero. The cumulative return is −1%.\n\nTry this in a Python cell with the January observations.\n\np = [1.0956, 1.0919, 1.0953, 1.0921]\nr = [b / a - 1 for a, b in zip(p, p[1:])]\nfrom math import prod\nprint(prod(1 + x for x in r), p[-1] / p[0])\n\nThe two numbers agree to rounding because each intermediate price cancels. A rate repeated on consecutive dates gives a zero return. A missing observation needs investigation. Keep the first return undefined until you have a prior observation. This identity assumes uninterrupted ownership with no flows or fees.",
+    "assignment": "Run the example, extend it with the 8 January rate of 1.0946 and reconcile wealth to a direct price ratio.",
+    "tool": "notebook",
+    "skill": "Return arithmetic",
+    "source": "ECB · EXR.D.USD.EUR.SP00.A · 2–15 Jan 2024 · USD per EUR",
+    "questions": [
+      {
+        "prompt": "With 8 January appended, how many adjacent returns do you have?",
+        "options": [
+          "3",
+          "5",
+          "7",
+          "4"
+        ],
+        "answer": 3,
+        "explanation": "Five price observations define four intervals. The Friday to Monday change is one observed interval, spanning several calendar days.",
+        "hint": "Count the spaces between observations."
+      },
+      {
+        "prompt": "What is the cumulative return from 2 to 8 January, to three decimal places?",
+        "options": [
+          "−0.100%",
+          "−0.091%",
+          "+0.091%",
+          "−0.913%"
+        ],
+        "answer": 1,
+        "explanation": "1.0946 ÷ 1.0956 − 1 is about −0.00091274. Multiply by 100 for percent.",
+        "hint": "Use the first and last prices as an independent check."
+      },
+      {
+        "prompt": "An account falls from 100 to 80. Which gain restores 100?",
+        "options": [
+          "20%",
+          "16%",
+          "25%",
+          "22.5%"
+        ],
+        "answer": 2,
+        "explanation": "Twenty units of recovery on a base of 80 require a gain of 20 ÷ 80 = 25%. A loss and an equal percentage gain leave a shortfall.",
+        "hint": "What capital remains after the loss?"
+      }
+    ]
+  },
+  {
+    "id": "q03",
+    "track": "quant",
+    "stage": 1,
+    "title": "Interview · The impressive hit rate",
+    "brief": "Delta Arc · First interview. The head trader claims a screening rule catches most dangerous sessions. The risk lead wants to know how many alarms deserve action.",
+    "lesson": "Sensitivity measures how many actual events trigger the alarm. Precision measures how many alarms correspond to an actual event. In a class of 100 with 10 true events, a detector that catches 8 and raises 9 false alarms has sensitivity 8 ÷ 10 and precision 8 ÷ 17. A rare event can make the gap large.\n\nFor your interview, assume that 50 of 1,000 observation days contain a loss event. The screen identifies 40 of those days and flags another 95 quiet days. An intervention costs 12 units whenever used. It prevents 45 units of damage if a true event occurs. Treat the prevention amount as a gross benefit.\n\nThe break-even event probability is cost ÷ prevented damage. Use conditional frequencies from the trial. If market conditions or the base rate change, yesterday’s operating threshold needs fresh validation.",
+    "assignment": "Rebuild the count table from the interview card. Recommend whether the desk should intervene when the alarm fires.",
+    "tool": "brief",
+    "skill": "Probability",
+    "source": "Delta Arc · Simulated screening trial · 1,000 observation days",
+    "questions": [
+      {
+        "prompt": "What fraction of flagged days contain a loss event?",
+        "options": [
+          "40 ÷ 135, about 29.6%",
+          "40 ÷ 50, or 80%",
+          "40 ÷ 1,000, or 4%",
+          "95 ÷ 950, or 10%"
+        ],
+        "answer": 0,
+        "explanation": "There are 40 true alarms and 95 false alarms. Conditioning on an alarm restricts the denominator to 135. The 80% figure conditions on an actual event.",
+        "hint": "Start with every day the screen flagged."
+      },
+      {
+        "prompt": "What is the total modeled benefit of intervening on every alarm across the trial, after cost?",
+        "options": [
+          "+1,320 units",
+          "−1,140 units",
+          "+630 units",
+          "+180 units"
+        ],
+        "answer": 3,
+        "explanation": "Prevented damage is 40 × 45 = 1,800. Intervention cost is 135 × 12 = 1,620. Net benefit is 180.",
+        "hint": "False alarms still cost money."
+      },
+      {
+        "prompt": "The base rate halves while sensitivity and false-alarm rate stay constant. Which claim can you defend?",
+        "options": [
+          "Precision is unchanged because sensitivity is fixed.",
+          "The screen now detects twice as many events.",
+          "Precision falls, so recheck the intervention rule.",
+          "Precision rises because fewer losses occur."
+        ],
+        "answer": 2,
+        "explanation": "With 25 events per 1,000, expect 20 true alarms against 97.5 false alarms. Precision falls to about 17%, below the 26.7% break-even rate.",
+        "hint": "Build the table again with 25 events. Expected counts may be fractional."
+      }
+    ]
+  },
+  {
+    "id": "q04",
+    "track": "quant",
+    "stage": 1,
+    "title": "Interview · The signal from tomorrow",
+    "brief": "Aster Peak · Technical panel. A take-home notebook turns every rally into a winning trade. Explain the flaw, fix the timing and tell the panel what remains uncertain.",
+    "lesson": "Let r[t] denote the fractional price move ending at observation t. A colleague assigns a position of 1 whenever r[t] is positive and multiplies it by that same r[t]. This gives the strategy tomorrow’s newspaper. The position depends on the outcome it is meant to predict.\n\nFor a sequence of +2%, −1%, +3%, this flawed rule earns both gains and skips the loss. In a simple one-step research convention, a position chosen after the first observation earns the following interval. Start flat and the three strategy returns become 0%, −1%, 0% before costs.\n\nPython check for this specific convention\n\nr = [0.02, -0.01, 0.03]\nheld = [0] + [int(x > 0) for x in r[:-1]]\nprint([w * x for w, x in zip(held, r)])\n\nReal execution may require an additional delay. A published reference rate need not be available to trade when the decision is made. Document the convention before interpreting profit.",
+    "assignment": "Write a test that fails if changing tomorrow’s mark changes the position held today. Explain the earliest interval that could earn a return.",
+    "tool": "notebook",
+    "skill": "Signal timing",
+    "source": "Aster Peak · Interview notebook · synthetic unit test",
+    "questions": [
+      {
+        "prompt": "Under the stated one-step convention, which position sequence belongs to returns −2%, +1%, +4%, −3%?",
+        "options": [
+          "0, 1, 1, 0",
+          "0, 0, 1, 1",
+          "1, 0, 0, 1",
+          "0, 0, 0, 1"
+        ],
+        "answer": 1,
+        "explanation": "Start flat. Each subsequent position uses only the sign of the previous return. The final loss occurs while the strategy is invested.",
+        "hint": "Write each decision one slot to the right of its input."
+      },
+      {
+        "prompt": "What is the compounded strategy return for that sequence before fees?",
+        "options": [
+          "+1.00%",
+          "+5.04%",
+          "−0.12%",
+          "+0.88%"
+        ],
+        "answer": 3,
+        "explanation": "The two invested intervals compound to 1.04 × 0.97 = 1.0088. Adding the percentage moves would slightly overstate the return.",
+        "hint": "Only two positions are long."
+      },
+      {
+        "prompt": "What would most directly expose information leaking from future prices?",
+        "options": [
+          "Change later observations and check that earlier signals stay fixed.",
+          "Rescale the entire price history by 100.",
+          "Double the assumed initial account balance.",
+          "Plot the winning trades separately."
+        ],
+        "answer": 0,
+        "explanation": "A causal signal cannot react to prices that have yet to arrive. A change in earlier decisions after altering later inputs reveals dependence on future observations.",
+        "hint": "Hold the history known at decision time constant."
+      }
+    ]
+  },
+  {
+    "id": "q05",
+    "track": "quant",
+    "stage": 2,
+    "title": "The missing Monday mark",
+    "brief": "Aster Peak · Data desk. Friday’s chart looks suspiciously smooth. Reconcile a damaged export before the research team builds on it.",
+    "lesson": "First check the meaning of a row. The ECB records reference observations on publication days, so Saturday and Sunday do not automatically call for replacement rows. A missing expected release matters. Filling it with the previous quote creates an artificial zero and moves the whole change to a different date.\n\nThe confirmed marks for January 2024 were 1.0921 on Friday 5, 1.0946 on Monday 8, 1.0940 on Tuesday 9 and 1.0946 on Wednesday 10. The damaged export omits Monday and includes a second Tuesday line at 1.9400. Quarantine the conflict and keep the original export for audit.\n\nDrawdown at each observation is current value ÷ highest value so far − 1. With only Friday and the verified Tuesday and Wednesday observations, the path rises throughout. A missing observation can conceal a loss even when the final return reconciles.",
+    "assignment": "Restore the series, flag the conflicting row and compare the worst drawdown before and after repair.",
+    "tool": "notebook",
+    "skill": "Data integrity",
+    "source": "ECB · EXR.D.USD.EUR.SP00.A · 2–15 Jan 2024 · USD per EUR",
+    "questions": [
+      {
+        "prompt": "What should enter the cleaned file for Tuesday?",
+        "options": [
+          "1.5170, the mean of both quotes",
+          "1.9400 because it appears last",
+          "1.0946 copied from Wednesday",
+          "1.0940 with the duplicate documented"
+        ],
+        "answer": 3,
+        "explanation": "The confirmed publisher mark resolves the discrepancy. An average creates a third quote the publisher never supplied.",
+        "hint": "Use the independent source record to resolve conflicts."
+      },
+      {
+        "prompt": "For the four confirmed marks starting on Friday, how large is the worst drawdown?",
+        "options": [
+          "About 0.2289%",
+          "Zero",
+          "About 0.0548%",
+          "About 0.6000%"
+        ],
+        "answer": 2,
+        "explanation": "Tuesday’s 1.0940 is about 0.0548% below Monday’s 1.0946. Wednesday recovers the peak.",
+        "hint": "Use Monday as the first local high after Friday."
+      },
+      {
+        "prompt": "Which check passes even if the missing Monday stays missing?",
+        "options": [
+          "First-to-last return reconciliation",
+          "Required publication dates are present",
+          "Every daily drawdown has been recovered",
+          "There are exactly four verified marks"
+        ],
+        "answer": 0,
+        "explanation": "Removing an intermediate observation preserves the endpoint ratio for a continuous holding. A separate completeness check is essential.",
+        "hint": "The two endpoint observations survived the export."
+      }
+    ]
+  },
+  {
+    "id": "q06",
+    "track": "quant",
+    "stage": 2,
+    "title": "Which release did the desk see?",
+    "brief": "Aster Peak · Macro team. A revised indicator changed the strategy’s historical position. Recover the evidence available at the time of the decision.",
+    "lesson": "An economic observation often describes a period before it was published. A vintage preserves the version available at a particular time. If a January value of 100 is published on 9 February and revised to 102 on 12 March, a February decision can use the first release only after it reaches the desk.\n\nIn this simulated feed, the desk already has 98. The next release of 100 is published at 13:30 UTC on 9 February but the feed arrives at 13:32. The revision to 102 arrives on 12 March at 14:00 UTC. The rule goes long only when the latest received value exceeds 99.\n\nFor a decision at time t, select the latest eligible release with receipt time no later than t. Use one timezone. A daily vintage archive can reconstruct release dates, but an intraday decision also needs a reliable arrival log.",
+    "assignment": "Create separate observation, publication and receipt timestamps. Match each decision to its last usable value.",
+    "tool": "research",
+    "skill": "Data integrity",
+    "source": "St. Louis Fed · ALFRED real-time periods · fictional release log",
+    "questions": [
+      {
+        "prompt": "What position should the model request at 13:31 UTC on 9 February?",
+        "options": [
+          "Long, using 100",
+          "Flat, using 98",
+          "Long, using 102",
+          "Flat, using the mean of 98 and 100"
+        ],
+        "answer": 1,
+        "explanation": "The value of 100 is public but has yet to reach this particular feed. The defined strategy still sees 98.",
+        "hint": "Compare the decision with receipt time."
+      },
+      {
+        "prompt": "What change from the old reading could the desk report on 10 February?",
+        "options": [
+          "+4 points",
+          "+3 points",
+          "Zero points",
+          "+2 points"
+        ],
+        "answer": 3,
+        "explanation": "The release has reached the desk, so the comparison is 100 − 98. The later revision belongs to March.",
+        "hint": "Choose the last record received before the date in question."
+      },
+      {
+        "prompt": "Only the calendar date of an economic release is known. What is a defensible intraday audit policy?",
+        "options": [
+          "Assume receipt at midnight on the release date.",
+          "Delay use until a documented safe cutoff or exclude the row.",
+          "Join on the January observation label.",
+          "Use the most recent revision throughout."
+        ],
+        "answer": 1,
+        "explanation": "Midnight invents precision and can leak the release. Record the conservative delay and rerun the test with alternative safe cutoffs.",
+        "hint": "What can the timestamp actually establish?"
+      }
+    ]
+  },
+  {
+    "id": "q07",
+    "track": "quant",
+    "stage": 3,
+    "title": "Explain one trade from the chart",
+    "brief": "Delta Arc · Strategy desk. I need one trade I can reconstruct with a calculator. Bring the input window, decision, exposure and net result.",
+    "lesson": "A trailing mean uses only information through the decision mark. On 8, 9 and 10 January the USD per EUR observations were 1.0946, 1.0940 and 1.0946. Their mean is 1.0944. The 10 January price is higher, so the trend rule requests a long position.\n\nOur research convention delays execution by one published observation. The 10 January signal enters at the 11 January reference mark of 1.0987. The following observations are 1.0942 on 12 January and 1.0945 on 15 January. A fresh signal on the 11th uses the latest three marks through that date, even while the previous order executes. This second signal remains long.\n\nTrace the held interval separately from the signal date. Each entry or exit charges a proportional fee on wealth at that point. The model excludes carry. Reference marks illustrate a rule. Establishing executable performance requires time-stamped tradable quotes and an order policy.",
+    "assignment": "Set EUR/USD, trend and a three-observation mean. Start on 11 January 2024 and end on 15 January. Explain the entry, two holding returns and final exit.",
+    "tool": "research",
+    "skill": "Signal timing",
+    "source": "ECB · EXR.D.USD.EUR.SP00.A · 2–15 Jan 2024 · USD per EUR",
+    "questions": [
+      {
+        "prompt": "Which gross movement does the 10 January signal first earn under this convention?",
+        "options": [
+          "About −40.96 bp",
+          "About +37.46 bp",
+          "About −4.10 bp",
+          "About +40.96 bp"
+        ],
+        "answer": 0,
+        "explanation": "The fill mark is 1.0987. The next mark is 1.0942. Their fractional move × 10,000 is −40.96 bp. The rise ending at the fill belongs to the prior interval.",
+        "hint": "Separate the signal, the next mark for execution and the next return."
+      },
+      {
+        "prompt": "What does the signal calculated on 12 January request for execution on 15 January?",
+        "options": [
+          "Hold because the original mean was rising.",
+          "Go short because the price fell.",
+          "Exit because 1.0942 is below about 1.09583.",
+          "Hold until the entry price is recovered."
+        ],
+        "answer": 2,
+        "explanation": "The new average is (1.0946 + 1.0987 + 1.0942) ÷ 3. Below the mean, this long-or-flat rule sets zero exposure.",
+        "hint": "The oldest observation leaves the window."
+      },
+      {
+        "prompt": "Assume a 3 bp cost per trade. Starting flat and finishing flat, what net return does this two-interval holding earn?",
+        "options": [
+          "About −44.20 bp",
+          "About −38.23 bp",
+          "About −46.96 bp",
+          "About −41.23 bp"
+        ],
+        "answer": 0,
+        "explanation": "The entry and exit each multiply wealth by 0.9997. The cumulative net return is (0.9997² × 1.0945 ÷ 1.0987 − 1) × 10,000 ≈ −44.20 bp. The intervening hold has no extra fee.",
+        "hint": "Compound both proportional fees with the price ratio between the entry and exit marks."
+      }
+    ]
+  },
+  {
+    "id": "q08",
+    "track": "quant",
+    "stage": 3,
+    "title": "Find the cost that kills the idea",
+    "brief": "Delta Arc · Execution review. A junior reports a strong gross edge. The desk wants the price of one complete round trip and the break-even cost.",
+    "lesson": "Use a normalized portfolio with target weight w. One-way turnover at each rebalance is |new weight − prior weight|. A move from 25% to 75% turns over half of capital. At 4 basis points per unit of turnover, the cost is 2 basis points of portfolio value. A move back to 25% costs another 2.\n\nStart from zero. Your target weights are 0.5, 1.0, 1.0 and 0. Gross profit across the run is 14 basis points of fixed initial capital. The desk estimates a one-way spread and fee cost of 3 basis points plus impact of 2. Ignore weight drift and compounding in this ledger.\n\nThe linear estimate assumes identical liquidity and constant cost per unit traded. Larger orders can move the market. Re-estimate impact before scaling.",
+    "assignment": "Reconcile a four-rebalance ledger, then stress its cost input. Explain what happens if capital doubles.",
+    "tool": "model",
+    "skill": "Execution costs",
+    "source": "Delta Arc · Simulated normalized turnover ledger",
+    "questions": [
+      {
+        "prompt": "What is total one-way turnover?",
+        "options": [
+          "2.5 times starting capital",
+          "1.0 times starting capital",
+          "1.5 times starting capital",
+          "2.0 times starting capital"
+        ],
+        "answer": 3,
+        "explanation": "The absolute changes are 0.5, 0.5, 0 and 1. Holding a position unchanged creates no transaction here.",
+        "hint": "Include the exit to cash."
+      },
+      {
+        "prompt": "How much net profit remains on USD 2 million?",
+        "options": [
+          "USD 1,800",
+          "USD 2,800",
+          "USD 800",
+          "USD 400"
+        ],
+        "answer": 2,
+        "explanation": "Costs consume 2 × 5 = 10 bp of the initial account. The remaining 4 bp equal 2,000,000 × 0.0004 = 800.",
+        "hint": "One basis point on this capital is USD 200."
+      },
+      {
+        "prompt": "At what all-in one-way cost is modeled profit zero?",
+        "options": [
+          "14 bp",
+          "7 bp",
+          "5 bp",
+          "3.5 bp"
+        ],
+        "answer": 1,
+        "explanation": "Divide gross profit of 14 bp by turnover of 2. A real desk would also stress the relationship between order size and cost.",
+        "hint": "Solve gross profit = cost per unit × turnover."
+      }
+    ]
+  },
+  {
+    "id": "q09",
+    "track": "quant",
+    "stage": 3,
+    "title": "Size the order before the shock",
+    "brief": "Aster Peak · Risk. Our volatility estimate fell after a holiday. The position proposal now exceeds the desk limit. Explain how you will cap it.",
+    "lesson": "For a single risky asset with a zero-volatility cash alternative, projected portfolio volatility is approximately exposure × asset volatility. With a 6% annual risk target and 12% annual asset volatility the unconstrained weight is 0.50. Use estimates from the same horizon.\n\nOur mandate caps the weight at 0.80 and a single increase at 0.20. Current weight is 0.45. Yesterday’s annualized volatility was 5%. The desk rejects an increase on a missing or nonpositive estimate. Record the raw target, cap and actual order separately.\n\nA risk target is a forecast. New information can increase realized volatility before the next rebalance. Reducing inventory may also take time when markets are thin.",
+    "assignment": "Write a sizing rule that uses yesterday’s volatility, tests missing inputs and respects both exposure and turnover limits.",
+    "tool": "notebook",
+    "skill": "Risk sizing",
+    "source": "Aster Peak · Simulated position mandate · no leverage",
+    "questions": [
+      {
+        "prompt": "What target does the raw rule produce, and what weight is allowed today?",
+        "options": [
+          "Raw 1.20, allowed 0.80",
+          "Raw 0.83, allowed 0.65",
+          "Raw 1.20, allowed 0.65",
+          "Raw 0.50, allowed 0.50"
+        ],
+        "answer": 2,
+        "explanation": "6 ÷ 5 = 1.20. The exposure cap gives 0.80, then today’s increase limit reduces the executable weight to 0.45 + 0.20.",
+        "hint": "Apply both limits to the target."
+      },
+      {
+        "prompt": "Actual asset volatility jumps to 16% at a weight of 0.65. What annual portfolio volatility does the simple model imply?",
+        "options": [
+          "6.0%",
+          "16.0%",
+          "24.6%",
+          "10.4%"
+        ],
+        "answer": 3,
+        "explanation": "0.65 × 16% = 10.4%. The weight was chosen using a much lower estimate.",
+        "hint": "Use the actual held weight."
+      },
+      {
+        "prompt": "Tomorrow’s volatility estimate is exactly zero after a feed outage. Which action respects the mandate?",
+        "options": [
+          "Set the weight to the exposure cap.",
+          "Block increases, flag stale inputs and request a verified estimate.",
+          "Treat the missing prices as zero-return observations.",
+          "Use tomorrow’s eventual close to estimate risk today."
+        ],
+        "answer": 1,
+        "explanation": "Zero can indicate a broken series. Increasing risk on that input violates the stated control. Keep the intervention visible in the order record.",
+        "hint": "Review the explicit missing-data rule."
+      }
+    ]
+  },
+  {
+    "id": "q10",
+    "track": "quant",
+    "stage": 4,
+    "title": "Lock the test window",
+    "brief": "Aster Peak · Research review. Freeze the strategy before opening the final period. Document the exact decision that would make you abandon it.",
+    "lesson": "At each historical decision, an algorithm can train only on outcomes that would already have resolved. If a row at observation 10 predicts the price at 12, that row enters a training set only after observation 12 is known. An expanding window adds newly resolved examples at each cutoff.\n\nOur numbered exercise predicts returns from t through t + 2. Model fitting ends immediately after observation 60. The first evaluation decision occurs at 61. Rows 59 and 60 contain future outcomes relative to fitting. Exclude them. An additional gap may be appropriate when the data arrive late.\n\nUse earlier folds for tuning and inspect the final period once after freezing the method. Define in advance whether costs, drawdown or performance relative to a benchmark invalidate the strategy. A clean result can still be economically weak.",
+    "assignment": "Sketch a chronological split with a two-observation prediction horizon. Choose the last safe training label and document a rejection rule.",
+    "tool": "research",
+    "skill": "Experimental design",
+    "source": "Research protocol · expanding windows and overlapping labels",
+    "questions": [
+      {
+        "prompt": "A later fit ends after observation 90. What is the last eligible training row for a three-observation horizon?",
+        "options": [
+          "87",
+          "88",
+          "89",
+          "90"
+        ],
+        "answer": 0,
+        "explanation": "The outcome at row 87 ends at 90. Row 88 requires observation 91, which is unavailable.",
+        "hint": "Solve t + 3 ≤ 90."
+      },
+      {
+        "prompt": "Which scaling policy preserves the historical information boundary?",
+        "options": [
+          "Fit on the full series before splitting.",
+          "Estimate scaling parameters on each training window and apply them forward.",
+          "Use only the ultimate evaluation period to calibrate volatility.",
+          "Fit separately to each complete future evaluation block before its first prediction."
+        ],
+        "answer": 1,
+        "explanation": "The mean and scale can reveal future regimes. Re-estimate with eligible training data and use those frozen values for each corresponding test.",
+        "hint": "Ask when each input to the transformation became available."
+      },
+      {
+        "prompt": "A parameter is changed after inspecting the final test. How should the next result be labeled?",
+        "options": [
+          "Independent because the strategy name stayed the same",
+          "Final because only one parameter changed",
+          "Exploratory until tested on fresh untouched observations",
+          "Confirmed if the revised curve is smoother"
+        ],
+        "answer": 2,
+        "explanation": "The choice was influenced by the supposed holdout. Record the change and reserve new data for confirmation.",
+        "hint": "The selection process includes decisions made by people."
+      }
+    ]
+  },
+  {
+    "id": "q11",
+    "track": "quant",
+    "stage": 4,
+    "title": "Explain the drawdown to a client",
+    "brief": "Aster Peak · Portfolio review. The annual return is positive, yet a client who joined near the peak is underwater. Reconcile both statements.",
+    "lesson": "Use a wealth index that starts at 100. The running peak is the highest observed index to date. Drawdown = wealth ÷ peak − 1. A path of 100, 120, 108, 117 ends up 17% from inception, yet the largest observed decline was 10% and the final level is 2.5% below the peak.\n\nYour account statement reads 100, 125, 110, 100, 115. A second account paid in cash midway through the period. Before comparing, remove the effect of external flows by calculating subperiod returns around each flow and compounding them.\n\nA chart drawn from monthly statements can miss deeper intramonth losses. Give the observation frequency alongside the metric. Higher historical returns alone say little about whether a client can tolerate the path.",
+    "assignment": "Trace wealth, the running peak and drawdown. Identify the recovery required and state what the observation frequency misses.",
+    "tool": "research",
+    "skill": "Risk measurement",
+    "source": "Aster Peak · Hypothetical account statements · no deposits or withdrawals",
+    "questions": [
+      {
+        "prompt": "What is the first account’s worst observed decline from a prior peak?",
+        "options": [
+          "25%",
+          "13.04%",
+          "12%",
+          "20%"
+        ],
+        "answer": 3,
+        "explanation": "The peak is 125. The later trough is 100, a loss of 25 on a base of 125.",
+        "hint": "Track the highest value even after the first losing observation."
+      },
+      {
+        "prompt": "At the final statement, what gain restores the old peak?",
+        "options": [
+          "About 8.70%",
+          "8.00%",
+          "10.00%",
+          "25.00%"
+        ],
+        "answer": 0,
+        "explanation": "The required gain is 125 ÷ 115 − 1. The current drawdown of 8% uses the higher peak as its denominator.",
+        "hint": "Use today’s wealth as the denominator for recovery."
+      },
+      {
+        "prompt": "How should the second account’s external deposit be handled when evaluating the manager?",
+        "options": [
+          "Count it as market profit on receipt.",
+          "Link returns calculated across the intervals between cash flows.",
+          "Add it to the benchmark return.",
+          "Ignore it because ending wealth is positive."
+        ],
+        "answer": 1,
+        "explanation": "A time-weighted comparison separates the owner’s funding decisions from investment performance when valuations around flows are available.",
+        "hint": "Which change in wealth did the manager actually earn?"
+      }
+    ]
+  },
+  {
+    "id": "q12",
+    "track": "quant",
+    "stage": 4,
+    "title": "The lender’s currency test",
+    "brief": "Project Meridian · Joint request from Cairo Gate. FrostBridge owes dollars and reports in Egyptian pounds. Identify the correct currency pair before touching a chart.",
+    "lesson": "A foreign liability in local units is principal in foreign currency × local currency per foreign unit. A USD 2 million balance at 50 EGP per USD is EGP 100 million. At 60 it is EGP 120 million. The borrower incurs a higher translated liability despite unchanged principal.\n\nThe treasury drill gives FrostBridge USD 18 million of unhedged principal, EGP 190 million of other debt and EGP 200 million of available cash. The initial enterprise value is EGP 5,400 million. Hold operating value, cash and local debt fixed. A rise in EGP per USD increases net debt and reduces the value available to shareholders.\n\nThe euro reference series in Quant Lab measures USD per EUR. It cannot independently establish EGP per USD. Treat the two rates in this exercise as case assumptions. Assess collateral, interest and operational exposure separately.",
+    "assignment": "Bridge net debt and equity value under a move from 50 to 60 EGP per USD. Send the exposure, units and exclusions to the deal team.",
+    "tool": "model",
+    "skill": "Scenario analysis",
+    "source": "Meridian · Treasury confirmation T-04 · fictional scenario · EGP millions",
+    "questions": [
+      {
+        "prompt": "What is net debt at 60 EGP per USD?",
+        "options": [
+          "EGP 1,070m",
+          "EGP 1,080m",
+          "EGP 1,270m",
+          "EGP 890m"
+        ],
+        "answer": 0,
+        "explanation": "Dollar principal becomes 18 × 60 = 1,080. Add local debt of 190 and subtract available cash of 200.",
+        "hint": "Translate only the balance denominated in dollars."
+      },
+      {
+        "prompt": "What is the revised value of 100% of the equity under the opening enterprise value assumption?",
+        "options": [
+          "EGP 4,510m",
+          "EGP 4,690m",
+          "EGP 5,220m",
+          "EGP 4,330m"
+        ],
+        "answer": 3,
+        "explanation": "5,400 − 1,070 = 4,330. The EGP 180m shock is already included in the new debt balance.",
+        "hint": "Avoid deducting the currency movement twice."
+      },
+      {
+        "prompt": "In a separate sensitivity, a perfect hedge locks USD 6m at 50. Ignore premium and settlement risk. What incremental economic exposure remains for the same shock?",
+        "options": [
+          "EGP 60m",
+          "EGP 180m",
+          "EGP 120m",
+          "EGP 720m"
+        ],
+        "answer": 2,
+        "explanation": "The hedge offsets 6 × 10 = 60 of the 180 gross movement. Remaining exposure is USD 12m times the 10 EGP change. The debt itself still translates at spot.",
+        "hint": "Separate the translated liability from the hedge payoff."
+      }
+    ]
+  },
+  {
+    "id": "q13",
+    "track": "quant",
+    "stage": 5,
+    "title": "Audit the winning notebook",
+    "brief": "Delta Arc · Senior research review. An intern submitted the best of twenty experiments and discarded the others. Decide whether the evidence warrants a pilot.",
+    "lesson": "A 5% test can reject a true null about one time in twenty under its assumptions. Searching many variations changes the question. For k independent true nulls tested at level a, the probability of at least one false rejection is 1 − (1 − a)^k. For five tests at 5% it is about 22.6%.\n\nReview twenty trials with a best nominal p-value of 0.012. A conservative family-level screen divides the overall error budget by the count of tests. This Bonferroni bound remains valid under dependence when the individual p-values are valid. The independence formula does not generally describe correlated parameter searches.\n\nAsk for the full trial register, including abandoned parameters and data cleaning choices. A screen that passes still needs an independent replication with realistic costs. Record a failure as useful research evidence.",
+    "assignment": "Calculate the family-wide false-positive probability, recover the search history and specify the required replication.",
+    "tool": "notebook",
+    "skill": "Experimental design",
+    "source": "Delta Arc · Simulated trial register · independent null benchmark",
+    "questions": [
+      {
+        "prompt": "If all twenty nulls are true and tests independent, how likely is at least one nominal 5% rejection?",
+        "options": [
+          "About 64.2%",
+          "5%",
+          "About 35.8%",
+          "Exactly 100%"
+        ],
+        "answer": 0,
+        "explanation": "1 − 0.95²⁰ ≈ 0.6415. The complementary probability, about 35.8%, corresponds to no false rejection.",
+        "hint": "It is easier to count the chance that none reject."
+      },
+      {
+        "prompt": "Using a family error budget of 5%, how does the best result fare under the stated conservative screen?",
+        "options": [
+          "It passes because 0.012 is below 0.05.",
+          "It passes because 0.012 is below 0.025.",
+          "It fails because all twenty tests must reject.",
+          "It fails because 0.012 exceeds 0.0025."
+        ],
+        "answer": 3,
+        "explanation": "The cutoff is 0.05 ÷ 20 = 0.0025. Failure leaves insufficient evidence under this screen. It does not prove the signal impossible.",
+        "hint": "Allocate the budget across every tried specification."
+      },
+      {
+        "prompt": "What is the most useful instruction to the intern?",
+        "options": [
+          "Increase the number of trials until a stronger result appears.",
+          "Save every run, freeze a hypothesis and test it on unseen data.",
+          "Delete the unsuccessful trials to simplify replication.",
+          "Use the best parameter on the same sample and call it validation."
+        ],
+        "answer": 1,
+        "explanation": "The team needs the search path and an independent check. Preserving rejected runs also prevents colleagues from repeating the same work.",
+        "hint": "A reviewer must be able to reconstruct how the winner was selected."
+      }
+    ]
+  },
+  {
+    "id": "q14",
+    "track": "quant",
+    "stage": 5,
+    "title": "Challenge the option mark",
+    "brief": "Delta Arc · Independent pricing. A call appears cheap relative to the listed put. Check the contract terms and the amount that could survive trading costs.",
+    "lesson": "A European call gives its holder the positive part of S at expiry minus strike K. A European put pays the positive part of K minus S. A long call plus a zero-coupon payment of K at expiry produces the larger of S and K. A share plus a long put has the same payoff.\n\nFor identical expiry and strike, a non-dividend share and a common frictionless borrowing rate, C − P = S − PV(K). With S = 100, PV(K) = 98 and P = 4, a consistent call mark is 6. This comparison requires equivalent settlement and exercise terms.\n\nFor your review, S = 102, strike = 105, PV(K) = 100, call = 7 and put = 6. Both marks are midpoints. A trader estimates that completing both sides costs 1.20 per share. Early exercise, dividends, funding and borrow constraints can invalidate a naive trade.",
+    "assignment": "Build the two expiry payoffs. Reconcile the forward relationship, then test the discrepancy against execution costs.",
+    "tool": "model",
+    "skill": "Derivative pricing",
+    "source": "Delta Arc · Synthetic European option quotes · one share per contract",
+    "questions": [
+      {
+        "prompt": "Under the stated assumptions, what call value reconciles with the put?",
+        "options": [
+          "3",
+          "11",
+          "8",
+          "7"
+        ],
+        "answer": 2,
+        "explanation": "The spot minus discounted strike is 2. Add it to the put price of 6 to get 8. Using the undiscounted strike would understate value.",
+        "hint": "Match the share plus put to the call plus discounted cash."
+      },
+      {
+        "prompt": "At expiry the stock is 90. What do each of the matched portfolios pay?",
+        "options": [
+          "90",
+          "15",
+          "105",
+          "100"
+        ],
+        "answer": 2,
+        "explanation": "The call expires worthless and cash pays 105. The stock is worth 90 and the put pays 15. Both total 105.",
+        "hint": "Use the actual strike at expiry."
+      },
+      {
+        "prompt": "What remains after the stated execution cost if both sides otherwise trade at their marks?",
+        "options": [
+          "A loss of 0.20 per share",
+          "A profit of 1.00 per share",
+          "A profit of 0.20 per share",
+          "A loss of 1.20 per share"
+        ],
+        "answer": 0,
+        "explanation": "The model gap is 1.00 and the estimated friction is 1.20. The opportunity fails the cost test even before additional funding or execution uncertainty.",
+        "hint": "Subtract estimated friction from the gross discrepancy."
+      }
+    ]
+  },
+  {
+    "id": "q15",
+    "track": "quant",
+    "stage": 5,
+    "title": "Review the simulation tails",
+    "brief": "Aster Peak · Model review. A colleague wants a risk limit based on one smooth simulated path. Demonstrate what changes when the number of independent paths increases.",
+    "lesson": "For a simple geometric Brownian motion model, one log-price increment equals (μ − σ²/2) × Δt + σ × √Δt × Z. Here μ is annual expected simple growth in the continuous model, σ is annual volatility, Δt is a fraction of a year and Z is a standard normal draw. Independent increments have variance proportional to elapsed time.\n\nAt 20% annual volatility and a quarter-year horizon, the log-return standard deviation is 20% × √0.25 = 10%. If annual drift is 6%, the expected log increment is (0.06 − 0.02) × 0.25 = 0.01. This model assumes constant coefficients and continuous paths.\n\nEstimate a loss probability by counting paths that cross a threshold. For independent paths the estimated standard error is approximately √(p × (1 − p) ÷ n). Increasing n reduces sampling noise. A jump or liquidity shock absent from the model remains absent.",
+    "assignment": "Sketch a seeded simulation of log prices. Test time scaling and explain why extra paths cannot repair an inadequate model.",
+    "tool": "notebook",
+    "skill": "Risk measurement",
+    "source": "Aster Peak · Synthetic diffusion experiment · annual units",
+    "questions": [
+      {
+        "prompt": "At annual volatility of 24%, what is the standard deviation for one month under this model?",
+        "options": [
+          "2.00%",
+          "About 6.93%",
+          "12.00%",
+          "About 0.48%"
+        ],
+        "answer": 1,
+        "explanation": "0.24 × √(1 ÷ 12) ≈ 0.06928. Variance scales in proportion to elapsed time, while standard deviation scales with its square root.",
+        "hint": "Use a year fraction of 1 ÷ 12."
+      },
+      {
+        "prompt": "A threshold is crossed on 100 of 10,000 independent paths. Estimate the standard error in percentage points.",
+        "options": [
+          "About 1.00 percentage point",
+          "About 0.01 percentage points",
+          "About 10 percentage points",
+          "About 0.10 percentage points"
+        ],
+        "answer": 3,
+        "explanation": "√(0.01 × 0.99 ÷ 10,000) ≈ 0.000995 as a fraction, or 0.0995 percentage points. This describes simulation noise conditional on the model.",
+        "hint": "Convert the estimated probability to a fraction first."
+      },
+      {
+        "prompt": "What does increasing the independent path count fourfold accomplish?",
+        "options": [
+          "It makes the tail estimate four times as accurate in every sense.",
+          "It roughly halves sampling error while leaving model omissions intact.",
+          "It introduces missing jump risk automatically.",
+          "It doubles sampling error because more paths vary."
+        ],
+        "answer": 1,
+        "explanation": "Standard error scales as 1 ÷ √n. Stress scenarios and independent calibration are still necessary to examine structural risk.",
+        "hint": "Separate uncertainty about the model from randomness inside it."
+      }
+    ]
+  },
+  {
+    "id": "q16",
+    "track": "quant",
+    "stage": 6,
+    "title": "Allocate the desk’s risk budget",
+    "brief": "Aster Peak · Portfolio committee. Two teams each want half the capital. Test whether diversification survives a common funding shock before granting mandates.",
+    "lesson": "A sleeve is a separately managed part of a portfolio. For two sleeves let a = weight A × volatility A and b = weight B × volatility B. Then portfolio variance = a² + b² + 2ρab, where ρ measures return correlation. Take the square root to obtain volatility.\n\nA 50% allocation to a sleeve with 12% volatility and 50% to another at 16% gives a = 6% and b = 8%. At zero correlation total volatility is 10%. At perfect positive correlation the two contributions add directly.\n\nYour risk charter caps annual volatility at 11% even under a correlation stress of +1. You may scale both sleeves down proportionally, holding the balance in cash with zero modeled volatility. Treat the estimates as uncertain and assign someone to monitor changes in the joint exposure.",
+    "assignment": "Report risk in ordinary and stressed regimes, calculate a feasible cash buffer and assign an owner for correlation monitoring.",
+    "tool": "model",
+    "skill": "Risk sizing",
+    "source": "Aster Peak · Simulated two-sleeve allocation · annualized inputs",
+    "questions": [
+      {
+        "prompt": "What would annual volatility be if correlation were +0.50?",
+        "options": [
+          "10.00%",
+          "14.00%",
+          "About 12.17%",
+          "About 7.21%"
+        ],
+        "answer": 2,
+        "explanation": "Using percentage units, variance = 36 + 64 + 48 = 148. The square root is approximately 12.17%.",
+        "hint": "The covariance term appears twice."
+      },
+      {
+        "prompt": "To respect the 11% cap at correlation +1, what is the largest weight in each sleeve if both stay equal?",
+        "options": [
+          "About 39.29% each",
+          "About 45.83% each",
+          "50.00% each",
+          "About 34.38% each"
+        ],
+        "answer": 0,
+        "explanation": "With equal weights w, stressed volatility = w × (12% + 16%). Solve w = 11 ÷ 28. The balance of about 21.43% sits in cash.",
+        "hint": "Apply the cap to the sum of the weighted volatilities."
+      },
+      {
+        "prompt": "A junior proposes replacing the stress with last month’s low sample correlation. How should you respond?",
+        "options": [
+          "Grant full capital because the latest month is the freshest.",
+          "Average the stress and recent correlation to pass the limit.",
+          "Let each sleeve certify its own risk independently.",
+          "Keep the charter stress and ask for an exposure review with a named owner."
+        ],
+        "answer": 3,
+        "explanation": "The charter explicitly governs joint stress. A recent estimate can inform the ordinary case, while a shared exposure review addresses the source of simultaneous losses.",
+        "hint": "The committee authorized a specific stress test."
+      }
+    ]
+  },
+  {
+    "id": "q17",
+    "track": "quant",
+    "stage": 6,
+    "title": "Decide how much capital to accept",
+    "brief": "Delta Arc · Head of research. A promising simulation is drawing capital requests. Decide the size of a paper pilot and where a new allocation would destroy value.",
+    "lesson": "Suppose one rebalance earns a forecast 12 bp gross on allocated capital. Trading, fees and impact cost 2 + 0.5A bp, where A is capital in millions of dollars. The forecast net return is 10 − 0.5A bp. At A = 4 the estimate is 8 bp, or USD 3,200, since 1 bp on one million dollars is USD 100.\n\nNet dollars = 100 × A × (10 − 0.5A). Adding capital raises traded size and dilutes return on the whole book. The maximum of this concave curve occurs where its slope is zero. The point at which net dollars vanish is a different quantity.\n\nThe desk also caps a paper pilot at 8% of USD 100 million daily turnover, assuming a full one-way rebalance. Stop the pilot if measured one-way costs exceed the modeled costs by more than 2 bp for two consecutive sessions. The impact curve is an exercise assumption and needs forward validation.",
+    "assignment": "Derive the break-even size, maximize expected net dollars under the desk constraints and specify a pilot stop condition.",
+    "tool": "research",
+    "skill": "Execution costs",
+    "source": "Delta Arc · Simulated pilot mandate · USD millions",
+    "questions": [
+      {
+        "prompt": "Which pair gives the positive break-even size and the unconstrained dollar optimum, respectively?",
+        "options": [
+          "USD 10m and USD 20m",
+          "USD 24m and USD 12m",
+          "USD 20m and USD 10m",
+          "USD 8m and USD 10m"
+        ],
+        "answer": 2,
+        "explanation": "Net return reaches zero at 10 − 0.5A = 0. Dollar profit has slope 100 × (10 − A), which reaches zero at half the break-even size.",
+        "hint": "Solve separately for the zero of the return and the peak of dollar profit."
+      },
+      {
+        "prompt": "What pilot size maximizes forecast net dollars after applying the participation cap?",
+        "options": [
+          "USD 10m earning USD 5,000",
+          "USD 8m earning USD 4,800",
+          "USD 8m earning USD 6,400",
+          "USD 20m earning USD 0"
+        ],
+        "answer": 1,
+        "explanation": "The cap allows 8% × 100 = 8 million, below the unconstrained optimum. The net forecast is 6 bp on 8 million.",
+        "hint": "Check how many dollars the desk may trade first."
+      },
+      {
+        "prompt": "At USD 8m, realized costs are 8.1 and 8.4 bp on consecutive sessions. What action does the charter require?",
+        "options": [
+          "Continue because gross edge exceeds measured cost.",
+          "Increase allocation to the unconstrained optimum.",
+          "Discard the first session and reset the counter.",
+          "Stop the pilot and review the impact assumption."
+        ],
+        "answer": 3,
+        "explanation": "The model forecasts 6 bp. Both observations exceed 8 bp. Apply the precommitted rule and review the fills before deciding whether to launch a new pilot.",
+        "hint": "The trigger tests cost forecast error, even while reported returns are positive."
+      }
+    ]
+  },
+  {
+    "id": "q18",
+    "track": "quant",
+    "stage": 6,
+    "title": "Defend the launch decision",
+    "brief": "Aster Peak · Investment committee. A successful research lead owns the bad news too. Reconcile the live paper shortfall and decide what can be presented to clients.",
+    "lesson": "Start with like-for-like periods and a common capital base. The frozen replay earned 90 bp gross and estimated 15 bp of cost. The paper pilot earned 52 bp gross and incurred 27 bp. Net implementation shortfall here means replay net return less pilot net return. A positive number indicates a shortfall.\n\nThe execution team traced 20 bp of the gross gap to delayed decisions and 12 bp to rejected orders. Their categories are mutually exclusive and measured against the same replay. Reconcile the residual explicitly. Assigning it to an attractive story would overstate the evidence.\n\nThe mandate allows no launch with more than 5 bp unexplained or with any unresolved feed discrepancy. A junior reports a potentially incorrect release timestamp. Preserve the original logs and the independent review. A repaired replay is a new experiment and needs its own confirmation.",
+    "assignment": "Prepare a committee note with the shortfall bridge, unresolved uncertainty, action owner and the evidence needed for a fresh launch decision.",
+    "tool": "brief",
+    "skill": "Research governance",
+    "source": "Aster Peak · Simulated pilot closeout · matched USD capital base",
+    "questions": [
+      {
+        "prompt": "What is the total net shortfall and how much comes from incremental costs?",
+        "options": [
+          "50 bp total, 12 bp from costs",
+          "38 bp total, 12 bp from costs",
+          "50 bp total, 27 bp from costs",
+          "62 bp total, 15 bp from costs"
+        ],
+        "answer": 0,
+        "explanation": "Replay net was 75 bp and pilot net was 25 bp. Gross gap of 38 plus extra costs of 12 gives a 50 bp net shortfall.",
+        "hint": "Reconcile gross returns and cost differences on separate lines."
+      },
+      {
+        "prompt": "How much of the shortfall is still unexplained?",
+        "options": [
+          "18 bp",
+          "0 bp",
+          "12 bp",
+          "6 bp"
+        ],
+        "answer": 3,
+        "explanation": "Subtract the 20 bp timing effect, 12 bp rejected-order effect and 12 bp cost difference from 50. Six basis points remain unresolved.",
+        "hint": "Use each identified effect exactly once."
+      },
+      {
+        "prompt": "What should the research lead recommend now?",
+        "options": [
+          "Launch at half size because the pilot made money.",
+          "Rewrite the original replay with corrected timestamps and launch.",
+          "Hold launch, preserve logs and assign independent timestamp and residual reviews.",
+          "Classify the entire residual as market noise and close the review."
+        ],
+        "answer": 2,
+        "explanation": "The residual exceeds the mandate and the timestamp issue remains open. Either condition blocks launch. Record both, identify owners and define the evidence required to reconvene.",
+        "hint": "Check both launch requirements separately."
+      }
+    ]
+  },
+  {
+    "id": "d01",
+    "track": "deals",
+    "stage": 0,
+    "title": "Follow an invoice to the bank",
+    "brief": "Cairo Gate · Nadia, associate. Before you open the acquisition model, trace one cold-storage invoice through the accounts. I want to know where our cash went.",
+    "lesson": "FrostBridge finishes a storage job in June, invoices 120 and pays the crew 70. The customer pays in July. Assume the work has been accepted, there are no other costs, all tax effects are excluded and the crew has already been paid.\n\nIn June, earned revenue of 120 less the expense of 70 gives profit of 50. Accounts receivable, the amount owed by customers, rises by 120. Operating cash flow = profit − increase in receivables = −70. Cash falls by 70, receivables rise by 120 and equity rises by 50 through retained profit. The balance sheet reconciles.\n\nIn July, collecting the invoice converts the receivable into cash. The sale was already earned in June. Counting collection as fresh revenue would duplicate it. For each posting, check that the change in assets equals changes in liabilities plus equity.",
+    "assignment": "Build a two-period bridge for profit, receivables and cash. Show what changes on collection and what stays fixed.",
+    "tool": "model",
+    "skill": "Three statements",
+    "source": "Project Meridian · Training ledger A · fictional amounts in EGP thousands",
+    "questions": [
+      {
+        "prompt": "Try a new accepted job. Invoice 180, receive 30 now and pay 95 in direct costs. What are profit and operating cash flow this month?",
+        "options": [
+          "Profit 85, cash flow −65",
+          "Profit 85, cash flow 85",
+          "Loss 65, cash flow −65",
+          "Profit 55, cash flow −95"
+        ],
+        "answer": 0,
+        "explanation": "Profit is 180 − 95 = 85. The bank receives only 30 against 95 paid. The remaining 150 is a receivable.",
+        "hint": "Separate work completed from money collected."
+      },
+      {
+        "prompt": "What is the change in total assets immediately after the new job?",
+        "options": [
+          "+150",
+          "+85",
+          "−65",
+          "+180"
+        ],
+        "answer": 1,
+        "explanation": "Receivables rise by 150 and cash falls by 65. The net increase of 85 matches retained profit.",
+        "hint": "Combine the two asset movements with their signs."
+      },
+      {
+        "prompt": "The customer settles the remaining balance next month. Which posting is correct?",
+        "options": [
+          "Cash +150 and revenue +150",
+          "Cash +180 and receivables −180",
+          "Receivables +150 and revenue +150",
+          "Cash +150 and receivables −150"
+        ],
+        "answer": 3,
+        "explanation": "The outstanding amount is 150. Collection exchanges one asset for another and leaves cumulative revenue unchanged.",
+        "hint": "Which amount remains outstanding after the deposit?"
+      }
+    ]
+  },
+  {
+    "id": "d02",
+    "track": "deals",
+    "stage": 0,
+    "title": "Forecast the fleet’s cash needs",
+    "brief": "Cairo Gate · Monday training. The regional manager says growth will fund a fleet expansion. Show how a profitable year can still absorb cash.",
+    "lesson": "Net operating working capital here is trade receivables plus inventory less trade payables. Rising receivables and inventory absorb cash. Extra supplier credit releases cash. An increase from 50 to 64 consumes 14, even if profit rose.\n\nFor this depot, revenue is 400 and grows by 10%. Operating profit before interest and tax is 12% of next year’s revenue. Assume cash tax of 25% on operating profit. Depreciation is 16 and equipment purchases cost 44. Operating working capital rises from 70 to 88.\n\nFree cash flow to the firm = operating profit × (1 − tax rate) + depreciation − capital expenditure − increase in operating working capital. Depreciation reduced earnings but consumed no current cash. Equipment purchases took cash. Keep borrowing and interest outside this unlevered measure.",
+    "assignment": "Forecast earnings, net working capital and cash. Recommend one operational change that releases cash without changing the revenue forecast.",
+    "tool": "model",
+    "skill": "Three statements",
+    "source": "Training ledger B · standalone depot sensitivity · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What is next year’s operating profit after the assumed tax?",
+        "options": [
+          "52.8",
+          "39.6",
+          "36.0",
+          "44.0"
+        ],
+        "answer": 1,
+        "explanation": "Revenue rises to 440. The 12% operating margin yields 52.8 before tax. Keeping 75% gives 39.6.",
+        "hint": "Forecast next year’s sales before applying the margin."
+      },
+      {
+        "prompt": "What is free cash flow to the firm for the year?",
+        "options": [
+          "−6.4",
+          "11.6",
+          "+29.6",
+          "−22.4"
+        ],
+        "answer": 0,
+        "explanation": "39.6 + 16 − 44 − 18 = −6.4. The final deduction is the change in working capital.",
+        "hint": "Deduct the increase from 70 to 88."
+      },
+      {
+        "prompt": "Faster collection reduces projected closing working capital by 10 without affecting sales or expenses. What is the revised cash flow?",
+        "options": [
+          "−16.4",
+          "+10.0",
+          "+3.6",
+          "−6.4"
+        ],
+        "answer": 2,
+        "explanation": "The increase in working capital falls to 8. Ten more units of cash are available, raising the result from −6.4 to +3.6.",
+        "hint": "Cash that arrives sooner reduces the amount tied up in receivables."
+      }
+    ]
+  },
+  {
+    "id": "d03",
+    "track": "deals",
+    "stage": 1,
+    "title": "Interview · The control bid",
+    "brief": "Cairo Gate · Modeling test. NileHarvest wants control of FrostBridge. The CEO heard EGP 5.4 billion and wants to know the cheque for 80%.",
+    "lesson": "Enterprise value measures the operating business available to capital providers. For a simplified company with debt of 70, available cash of 20 and no other claims, an enterprise value of 200 leaves 150 for all shareholders. A 60% interest at a proportional price costs 90.\n\nFrostBridge reports revenue of 3,600, EBITDA of 540 and net debt of 890. EBITDA is earnings before interest, tax, depreciation and amortization. The preliminary enterprise value is 5,400. Leave insurance, incremental rent and catch-up maintenance at zero for this opening calculation.\n\nBridge operating value to the value of all shares before applying the proposed 80% purchase. Assume equal economic rights and no control premium or other adjustments. A binding offer would also need definitions of debt, available cash, working capital and contingent consideration.",
+    "assignment": "Enter the opening figures in the model, change the stake from 100% to 80% and give the CEO the assumptions behind the cheque.",
+    "tool": "model",
+    "skill": "Valuation bridge",
+    "source": "Meridian · Opening memorandum M-01 · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What multiple of reported EBITDA is implied by the opening enterprise value?",
+        "options": [
+          "10.0×",
+          "8.35×",
+          "1.5×",
+          "15.0×"
+        ],
+        "answer": 0,
+        "explanation": "5,400 ÷ 540 = 10.0. Dividing the equity value by EBITDA would mix a shareholder claim with earnings before financing.",
+        "hint": "Compare operating value to operating earnings."
+      },
+      {
+        "prompt": "What is the opening consideration for 80% of the equity?",
+        "options": [
+          "EGP 4,320m",
+          "EGP 3,430m",
+          "EGP 4,510m",
+          "EGP 3,608m"
+        ],
+        "answer": 3,
+        "explanation": "The equity bridge gives 5,400 − 890 = 4,510. Buying 80% at the stated proportional price costs 3,608.",
+        "hint": "Remove the whole company’s net debt before applying the stake."
+      },
+      {
+        "prompt": "Counsel finds that 50 of the deducted cash is restricted and must be excluded. What happens to the 80% price, all else equal?",
+        "options": [
+          "It falls by 50.",
+          "It rises by 40.",
+          "It falls by 40.",
+          "It stays unchanged."
+        ],
+        "answer": 2,
+        "explanation": "Less available cash increases net debt by 50 and reduces the value of all shares by 50. The buyer’s proportional share falls by 40.",
+        "hint": "Determine the impact on all shareholders first."
+      }
+    ]
+  },
+  {
+    "id": "d04",
+    "track": "deals",
+    "stage": 1,
+    "title": "Interview · The optimistic slide",
+    "brief": "Vale Partners · Partner interview. You have five minutes before a sponsor meeting. A senior colleague wants a cleaner slide than the evidence supports.",
+    "lesson": "The team is reviewing savings from combining NileHarvest’s distribution network with FrostBridge’s refrigerated fleet. A forecast should identify the existing cost, owner, action, timing and implementation expense for each saving. Two initiatives can release the same cost.\n\nA draft slide adds 42 of route savings to 38 of depot savings. A payroll note suggests that 14 of driver overtime is claimed by both teams. If confirmed, annual savings before other costs become 42 + 38 − 14 = 66. Until the payroll owner verifies the rosters, show the supported and disputed amounts separately.\n\nFor the interview, use a new draft with route savings of 65 and depot savings of 50. The roster lists a possible overlap of 25. A manager asks you to delete the note. Keep the evidence and give a concise alternative that the meeting chair can act on.",
+    "assignment": "Give a short spoken correction, quantify the potential error and identify the person who should verify the overlap.",
+    "tool": "brief",
+    "skill": "Professional judgment",
+    "source": "Meridian · Draft sponsor slide and payroll note · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What is the combined annual saving if the entire overlap is confirmed?",
+        "options": [
+          "115",
+          "90",
+          "65",
+          "140"
+        ],
+        "answer": 1,
+        "explanation": "Add 65 and 50, then subtract the shared 25 once. Removing it from both initiatives without adding a retained copy would understate savings.",
+        "hint": "One shared cost can disappear only once."
+      },
+      {
+        "prompt": "Which statement best prepares the chair for questions?",
+        "options": [
+          "The figure is 115 because both managers signed.",
+          "I cut the claim to 90 and removed the working files.",
+          "The teams submitted 115. A payroll match could reduce it to 90. The payroll lead will reconcile the roster before we commit.",
+          "I selected 102.5 because the midpoint is neutral."
+        ],
+        "answer": 2,
+        "explanation": "The first response communicates the range, cause of the uncertainty and responsible owner. No probability was provided to justify a midpoint.",
+        "hint": "Identify the open item and who can resolve it."
+      },
+      {
+        "prompt": "The roster confirms the overlap immediately after the meeting. Which action preserves a defensible review?",
+        "options": [
+          "Overwrite all copies without notifying the recipients.",
+          "Wait until closing to revise the assumption.",
+          "Move the 25 into a different savings category.",
+          "Issue a dated correction and retain the earlier slide and evidence."
+        ],
+        "answer": 3,
+        "explanation": "The earlier recipients need the corrected figure and its basis. Preserving the prior version lets reviewers trace which decision used which information.",
+        "hint": "Consider who may still rely on the earlier slide."
+      }
+    ]
+  },
+  {
+    "id": "d05",
+    "track": "deals",
+    "stage": 2,
+    "title": "The peer set with a hidden mismatch",
+    "brief": "Cairo Gate · Nadia. I found a 6× entry in the trading comparables. Rebuild the peer from the filing excerpt and tell me if it belongs in our cold-chain range.",
+    "lesson": "Start with the business, period and accounting convention. A refrigerated fleet operator paying market rent is more informative here than a warehouse landlord with different property exposure. Match enterprise value to earnings covering the same operating perimeter. This exercise treats rent as operating expense and excludes lease debt on both sides.\n\nPolar Road’s equity is worth 1,200. Financial debt is 500, unrestricted cash is 100 and last-twelve-month EBITDA is 200. The draft worksheet uses 1,200 ÷ 200 = 6. A second fleet peer, BlueCrate, has enterprise value of 2,250 and EBITDA of 250. Both are fictional. Assume no minority interests or nonoperating investments.\n\nWith only two observations, a midpoint is a useful arithmetic check. Explain why customer concentration, vehicle age and contract duration might justify a different range. Keep acquisition premiums separate from minority trading prices.",
+    "assignment": "Recalculate all operating multiples on a common basis. Compare the implied FrostBridge range with the preliminary 10× indication.",
+    "tool": "model",
+    "skill": "Comparable valuation",
+    "source": "Meridian · Simulated peer extracts C-02 and C-03 · EGP millions",
+    "questions": [
+      {
+        "prompt": "What is Polar Road’s corrected multiple?",
+        "options": [
+          "6.0×",
+          "8.0×",
+          "9.0×",
+          "8.5×"
+        ],
+        "answer": 1,
+        "explanation": "Enterprise value = 1,200 + 500 − 100 = 1,600. Divide by 200. The draft used equity value before adjusting for leverage.",
+        "hint": "Who has a claim on the earnings before interest?"
+      },
+      {
+        "prompt": "Applying the two peer multiples to FrostBridge’s reported EBITDA of 540, what enterprise range results?",
+        "options": [
+          "4,320–4,860",
+          "3,430–3,970",
+          "3,240–4,860",
+          "4,860–5,400"
+        ],
+        "answer": 0,
+        "explanation": "BlueCrate trades at 2,250 ÷ 250 = 9×. Multiplying 540 by 8 and 9 gives the enterprise range before a debt deduction.",
+        "hint": "Keep the answer at enterprise level."
+      },
+      {
+        "prompt": "A landlord peer capitalizes leases and owns most of its sites. Which review note is strongest?",
+        "options": [
+          "Include it unchanged because the company also stores food.",
+          "Separate it until property ownership and lease treatment can be reconciled.",
+          "Use only its highest multiple to capture strategic value.",
+          "Apply the landlord’s equity multiple directly to fleet EBITDA."
+        ],
+        "answer": 1,
+        "explanation": "A property-heavy business can carry different operating risk, asset needs and lease presentation. Reconcile those differences before treating it as evidence.",
+        "hint": "A shared customer industry does not guarantee comparable economics."
+      }
+    ]
+  },
+  {
+    "id": "d06",
+    "track": "deals",
+    "stage": 2,
+    "title": "Find the missing warehouse spend",
+    "brief": "Cairo Gate · Engineering review. The target forecasts a normal maintenance year. Match the engineers’ work orders to the budget before the diligence call.",
+    "lesson": "FrostBridge has 23 distribution centers and 670 refrigerated vehicles. A sudden fall in maintenance outlays deserves a site-level explanation. Distinguish routine upkeep, deferred repairs and investment in new capacity. Replacing a compressor today can restore an existing service level without creating new sales.\n\nWork orders W-14 and W-18 call for 35 and 25 of overdue equipment replacement. Both are approved, unpaid and absent from the recurring forecast. W-19 is a proposed 40 expansion for a customer that has yet to sign. No supplier balance for these orders is in net debt. Assume the initial bid excludes the catch-up spend.\n\nCharge the one-time restoration cost once, either as an explicit cash flow at its actual date or as a consistent adjustment to today’s price. For this exercise it is required immediately at closing. A recurring earnings multiple would give a one-off cost a misleading permanent effect.",
+    "assignment": "Identify the catch-up investment, quantify its price effect and request the evidence needed to prevent a duplicate charge.",
+    "tool": "brief",
+    "skill": "Evidence review",
+    "source": "Meridian · Work orders W-14, W-18 and W-19 · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "How much catch-up investment is needed under the existing operating plan?",
+        "options": [
+          "100",
+          "40",
+          "60",
+          "35"
+        ],
+        "answer": 2,
+        "explanation": "35 + 25 = 60. The proposed expansion supports an uncontracted opportunity and should be assessed with its own cash flows.",
+        "hint": "Ask which orders restore the current service level."
+      },
+      {
+        "prompt": "At opening enterprise value 5,400 and net debt 890, what is the adjusted price for all shares after this single deduction?",
+        "options": [
+          "4,510",
+          "3,910",
+          "4,410",
+          "4,450"
+        ],
+        "answer": 3,
+        "explanation": "5,400 − 890 − 60 = 4,450. The 60 is neither a recurring annual expense nor part of the opening debt.",
+        "hint": "Deduct the immediate spend once from the whole company equity bridge."
+      },
+      {
+        "prompt": "A revised cash-flow valuation now subtracts both overdue orders at closing. What is the correct follow-up?",
+        "options": [
+          "Remove the separate 60 deduction from that valuation and link the work orders.",
+          "Keep both deductions as a conservative reserve.",
+          "Deduct 60 from recurring EBITDA as well.",
+          "Count expansion as a second deferred repair."
+        ],
+        "answer": 0,
+        "explanation": "The revised valuation already includes the restoration cash outflow. Preserve the work-order link so the reviewer can see where it went.",
+        "hint": "Trace each cash obligation through the final price once."
+      }
+    ]
+  },
+  {
+    "id": "d07",
+    "track": "deals",
+    "stage": 3,
+    "title": "Strip out the insurance gain",
+    "brief": "Cairo Gate · Tuesday morning. The family has supplied the claims register and a related-party lease. Update the earnings bridge before lunch.",
+    "lesson": "Recurring EBITDA is a judgment about ongoing earning power. A gain embedded in the reported amount can overstate it. An expense held artificially low can do the same. A hypothetical company reporting 100 with an isolated gain of 8 and a permanent annual rent increase of 4 has recurring EBITDA of 88.\n\nThe claims register shows a 24 insurance gain included in FrostBridge’s 540 reported EBITDA. The related-party lease costs 18 a year and will reset to 30 on transfer. Treat rent as an operating expense on the same basis as the peer set. Revenue is 3,600. The independent engineer has also identified 60 of immediate, nonrecurring capital work.\n\nUse the 10× multiple only to isolate adjustment effects. Test alternative multiples separately. Keep net debt at 890 and assume the reported cash balance already reflects settlement of the insurance item.",
+    "assignment": "Enter the two earnings adjustments and the separate 60 maintenance deduction. Reconcile the full equity price to the opening indication at 50 EGP per USD.",
+    "tool": "model",
+    "skill": "Earnings quality",
+    "source": "Meridian · Claims register I-07 and lease amendment L-02 · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What are recurring EBITDA and its margin?",
+        "options": [
+          "516 and about 14.3%",
+          "504 and 14.0%",
+          "486 and 13.5%",
+          "444 and about 12.3%"
+        ],
+        "answer": 1,
+        "explanation": "540 − 24 − (30 − 18) = 504. Divide by 3,600 for a 14% margin. Deduct only incremental rent because existing rent is already expensed.",
+        "hint": "Look for expenses included in the reported figure before adjusting."
+      },
+      {
+        "prompt": "What is the revised value for 100% of the shares at 10×?",
+        "options": [
+          "4,090",
+          "4,150",
+          "4,510",
+          "3,550"
+        ],
+        "answer": 0,
+        "explanation": "Enterprise value is 504 × 10 = 5,040. Subtract 890 of net debt and 60 once for catch-up investment.",
+        "hint": "Keep recurring adjustments above the multiple and the specific cash item below it."
+      },
+      {
+        "prompt": "What explains the change from the original 4,510 equity indication?",
+        "options": [
+          "36 of recurring corrections plus 60 of cash spend",
+          "420 of additional debt",
+          "600 of capitalized maintenance less 180 of currency gains",
+          "360 from capitalizing recurring corrections plus 60 of immediate cash spend"
+        ],
+        "answer": 3,
+        "explanation": "The two corrections reduce annual earnings by 36, worth 360 at 10×. The separate 60 brings the price reduction to 420.",
+        "hint": "Reconcile each driver using its own unit and timing."
+      }
+    ]
+  },
+  {
+    "id": "d08",
+    "track": "deals",
+    "stage": 3,
+    "title": "Turn a margin into cash",
+    "brief": "Cairo Gate · Model review. The bid team used EBITDA as annual free cash flow. Rebuild one forecast year and identify where the money goes.",
+    "lesson": "Forecast operating cash before financing. At a 14% EBITDA margin and depreciation and amortization of 4% of revenue, operating profit is 10% of revenue. The case assumes cash tax of 25% of operating profit. This is a simplified exercise rate.\n\nLet next year’s revenue equal 3,600 × 1.05. Capital expenditure is 5% of next year’s revenue. Net operating working capital is 12% of sales, so its cash cost is 12% of the change in sales. For example, a sales increase of 100 ties up 12 more in operations. Catch-up work at closing is separate from this annual forecast.\n\nCompute after-tax operating profit, add back depreciation, then subtract capital expenditure and incremental working capital. Exclude interest. The discount rate for this cash flow already reflects the cost of funding.",
+    "assignment": "Set normalized earnings of 504 on 3,600 of sales, annual sales growth of 5%, capex at 5% of sales and cash tax at 25%. Reconcile year one.",
+    "tool": "model",
+    "skill": "Cash-flow valuation",
+    "source": "Meridian · Standalone forecast F-05 · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What is forecast EBITDA and after-tax operating profit?",
+        "options": [
+          "529.2 and 396.9",
+          "504.0 and 270.0",
+          "529.2 and 283.5",
+          "567.0 and 311.85"
+        ],
+        "answer": 2,
+        "explanation": "Sales are 3,780. EBITDA is 14% × 3,780. Operating profit is 10% × 3,780, of which 75% remains after tax.",
+        "hint": "Subtract depreciation before calculating the operating tax base."
+      },
+      {
+        "prompt": "What amount of cash does working capital absorb during year one?",
+        "options": [
+          "21.6",
+          "453.6",
+          "432.0",
+          "180.0"
+        ],
+        "answer": 0,
+        "explanation": "12% × (3,780 − 3,600) = 21.6. The balance of 453.6 includes the opening investment of 432.",
+        "hint": "A cash-flow statement measures movement during the year."
+      },
+      {
+        "prompt": "How much annual free cash flow is available to all capital providers?",
+        "options": [
+          "245.7",
+          "72.9",
+          "283.5",
+          "224.1"
+        ],
+        "answer": 3,
+        "explanation": "283.5 + 151.2 − 189 − 21.6 = 224.1. The 151.2 of depreciation reduced profit without consuming current cash.",
+        "hint": "Reconcile both the noncash charge and the cash investment."
+      }
+    ]
+  },
+  {
+    "id": "d09",
+    "track": "deals",
+    "stage": 3,
+    "title": "Explain the gap between two valuations",
+    "brief": "Cairo Gate · Thursday committee rehearsal. Our opening multiple and the discounted cash flows are far apart. Explain the disagreement before recommending a range.",
+    "lesson": "The discounted cash flow approach values future operating cash in today’s money. For an end-of-year cash flow F at year t, present value = F ÷ (1 + w)^t, where w is the weighted average cost of capital. Use nominal EGP cash flows and a compatible nominal EGP rate.\n\nOur 5% sales growth forecast, 14% EBITDA margin, 4% depreciation ratio, 5% capex ratio, 25% operating tax and 12% working-capital ratio give year-five sales of 4,594.614. The first five annual cash flows have a combined present value of 799.315. In year six, sales growth falls to 3%. Recompute the working-capital investment at that slower pace.\n\nFor stable growth g below w, terminal value at the end of year five is year-six free cash flow ÷ (w − g). Discount that entire amount for five years. Test how much value depends on assumptions extending beyond the detailed forecast.\n\nA second fictional business receives a USD 13 cash bid. Trading comparables imply USD 7–15 per share while an earnings model implies USD 12–17. The market last closed at USD 10. The transaction price sits inside both ranges. Its position within each tells a different story.\n\nMeasure that position as (offer − low) ÷ (high − low). This is a distance along a valuation interval. Treating it as a probability would require a distribution the proxy does not provide. As a reviewer, ask whether the forecast margin and reinvestment can coexist at the terminal growth rate. Compare this with the terminal reinvestment you just modeled for FrostBridge.",
+    "assignment": "Discount the standalone forecast using 16% nominal EGP cost of capital and 3% terminal growth. Explain the assumptions needed to justify a higher value.",
+    "tool": "model",
+    "skill": "Cash-flow valuation",
+    "source": "Meridian · Five-year forecast and terminal schedule F-06 · fictional EGP millions · fictional secondary case in USD per share",
+    "questions": [
+      {
+        "prompt": "At 3% stable growth, what working-capital cash investment is required for year six?",
+        "options": [
+          "About 27.57",
+          "About 16.54",
+          "About 567.89",
+          "About 137.84"
+        ],
+        "answer": 1,
+        "explanation": "4,594.614 × 3% × 12% = 16.54. An unchanged 5% sales growth assumption would overstate the ongoing investment.",
+        "hint": "Use only the incremental sales in the stable year."
+      },
+      {
+        "prompt": "Year-six free cash flow is about 291.069. Which figure is closest to standalone enterprise value today?",
+        "options": [
+          "2,238.99",
+          "3,038.31",
+          "1,865.33",
+          "1,066.01"
+        ],
+        "answer": 2,
+        "explanation": "Terminal value at year five is about 2,238.99. Discounting it by 1.16⁵ gives about 1,066.01 today. Adding the first five years gives 1,865.33 before the separate closing adjustment.",
+        "hint": "Check both the date of the terminal value and the present value of the explicit years."
+      },
+      {
+        "prompt": "The multiple method gives 5,040 before the closing adjustment. What should the team send to committee?",
+        "options": [
+          "Only the midpoint, because both models are equally credible by construction.",
+          "A terminal growth rate above the discount rate to force agreement.",
+          "A reconciliation of conversion to cash, growth, reinvestment, rate and peer comparability, with sensitivity ranges.",
+          "The higher value because the seller expects a premium."
+        ],
+        "answer": 2,
+        "explanation": "Different assumptions can imply radically different values. Show which inputs would have to change to bridge the gap, defend them with evidence and flag remaining uncertainty.",
+        "hint": "Ask what the higher value assumes about future cash conversion."
+      },
+      {
+        "prompt": "Where is the second company’s bid relative to each range?",
+        "options": [
+          "75.0% of the peer range and 20.0% of the DCF range",
+          "20.0% of the peer range and 75.0% of the DCF range",
+          "It exceeded both upper bounds",
+          "50% of both ranges"
+        ],
+        "answer": 0,
+        "hint": "Subtract each floor before dividing by its corresponding interval width.",
+        "explanation": "Peers give (13 − 7) ÷ (15 − 7) = 75.0%. DCF gives (13 − 12) ÷ (17 − 12) = 20.0%. A high price on trading benchmarks can sit near the bottom of the cash-flow range."
+      },
+      {
+        "prompt": "Your associate presents the premium as conclusive evidence of fair value. Which edit would you make?",
+        "options": [
+          "Keep the conclusion because the offer is above the reference price",
+          "Show the 30% premium to the reference close separately from the forecast and sensitivity analysis",
+          "Replace the premium with the midpoint of the DCF range"
+        ],
+        "answer": 1,
+        "hint": "A premium measures the difference from a specified market price. What would it take to test the business forecast?",
+        "explanation": "13 ÷ 10 − 1 is 30%. Name the date. The comparison alone does not validate terminal cash flows or the allocation of strategic value."
+      }
+    ]
+  },
+  {
+    "id": "d10",
+    "track": "deals",
+    "stage": 4,
+    "title": "Read the renewal letter",
+    "brief": "Cairo Gate · Client diligence. A FrostBridge customer representing 28% of turnover wants new terms. The CFO models a 28% cut to EBITDA. Test that assumption.",
+    "lesson": "A customer’s impact depends on which costs disappear with it. Contribution margin is the share of revenue left after costs that vary with that revenue. Losing a 100 contract with 70 of avoidable fuel and handling expense removes 30 of contribution. Stranded fixed expenses remain.\n\nFrostBridge generates 3,600 of annual revenue and 504 of normalized EBITDA. The customer accounts for 28% of sales. Route records show 75% of its revenue pays for costs avoidable immediately on termination. Assume no replacement work in the first year and no additional cost actions.\n\nFor one sensitivity, assign a 30% chance of complete loss and 70% chance of full renewal. This is a scenario weight. The letter requests a discussion and gives no such probability. Keep the severe case alongside the weighted case so lenders can inspect both.",
+    "assignment": "Quantify a complete customer loss, a probability-weighted sensitivity and one condition for proceeding before the renewal is signed.",
+    "tool": "brief",
+    "skill": "Evidence review",
+    "source": "Meridian · Customer letter R-28 and route contribution schedule · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What EBITDA remains in the full-loss case?",
+        "options": [
+          "252",
+          "362.88",
+          "−504",
+          "378"
+        ],
+        "answer": 0,
+        "explanation": "Revenue at risk is 1,008. At a 25% contribution margin the lost contribution is 252, leaving 504 − 252 = 252.",
+        "hint": "Identify the variable costs that disappear with the customer."
+      },
+      {
+        "prompt": "What first-year EBITDA does the two-outcome sensitivity imply on average?",
+        "options": [
+          "352.8",
+          "428.4",
+          "378.0",
+          "453.6"
+        ],
+        "answer": 1,
+        "explanation": "0.70 × 504 + 0.30 × 252 = 428.4. This average hides the depth of the downside branch.",
+        "hint": "Weight the two complete EBITDA outcomes."
+      },
+      {
+        "prompt": "What is the most defensible diligence recommendation?",
+        "options": [
+          "Assume renewal because no termination letter arrived.",
+          "Deduct the entire revenue at risk from equity while also using loss-case forecasts.",
+          "Represent the 30% weight as the customer’s own estimate.",
+          "Request the signed renewal or condition price on retained contribution and show the loss case."
+        ],
+        "answer": 3,
+        "explanation": "A signed agreement or a verified performance condition addresses the exposure. Deducting the loss again after repricing the cash flows would double count it.",
+        "hint": "Distinguish evidence in the letter from your scenario assumptions."
+      }
+    ]
+  },
+  {
+    "id": "d11",
+    "track": "deals",
+    "stage": 4,
+    "title": "Negotiate covenant headroom",
+    "brief": "Cairo Gate · Credit committee. The bank tests annual debt service under currency stress. Translate the payment schedule and show the headroom before asking for a waiver.",
+    "lesson": "Debt service coverage in this term sheet is cash available for debt service divided by scheduled interest and principal. The lender requires at least 1.30×. With 130 available and 100 payable, coverage is exactly 1.30×. There is no room for a decline under this covenant.\n\nIn the proposed refinancing, annual cash available is 270. Contracted local service is 100 and dollar service is USD 2 million. The opening translation is 50 EGP per USD and the stress is 60. Keep operating cash constant for this isolated test. The USD 18 million outstanding principal measures balance-sheet exposure. Only the scheduled USD 2 million enters this annual service test.\n\nCash headroom = available cash − required ratio × service. Negative headroom demands a change in cash, timing, terms or risk protection. An accounting gain without a cash receipt leaves this definition unchanged.",
+    "assignment": "Reconcile base and stress coverage, quantify the shortfall and propose a remedy that operates before the payment falls due.",
+    "tool": "model",
+    "skill": "Debt capacity",
+    "source": "Meridian · Indicative facility sheet B-12 · fictional EGP millions unless specified",
+    "questions": [
+      {
+        "prompt": "What are opening and stressed coverage, to two decimals?",
+        "options": [
+          "1.35× and 1.13×",
+          "1.35× and 1.23×",
+          "1.30× and 1.30×",
+          "2.70× and 2.25×"
+        ],
+        "answer": 1,
+        "explanation": "Opening service is 100 + 2 × 50 = 200. Stress service is 220. Divide 270 by each payment.",
+        "hint": "Translate the scheduled flow separately from outstanding principal."
+      },
+      {
+        "prompt": "How much additional qualifying cash is required in the stress case?",
+        "options": [
+          "10",
+          "20",
+          "16",
+          "50"
+        ],
+        "answer": 2,
+        "explanation": "Required cash is 1.30 × 220 = 286. The difference from 270 is 16. The positive cash surplus after payment alone does not satisfy the covenant.",
+        "hint": "Apply the lender’s buffer to the stressed service amount."
+      },
+      {
+        "prompt": "What is the highest EGP per USD rate consistent with the minimum ratio, holding everything else fixed?",
+        "options": [
+          "About 53.85",
+          "About 55.00",
+          "About 65.00",
+          "About 85.00"
+        ],
+        "answer": 0,
+        "explanation": "Maximum service is 270 ÷ 1.30. Subtract 100 local service and divide by USD 2m to get about 53.846 EGP per USD.",
+        "hint": "Solve the inequality for the rate in 270 ÷ (100 + 2 × rate) ≥ 1.30."
+      }
+    ]
+  },
+  {
+    "id": "d12",
+    "track": "deals",
+    "stage": 4,
+    "title": "How much of the savings can we pay away?",
+    "brief": "Cairo Gate · Strategy call. NileHarvest believes its route network creates value unavailable to a financial sponsor. Set a maximum premium and defend it.",
+    "lesson": "NileHarvest has 11 factories and sells into 14 countries. FrostBridge has 23 distribution centers. Combining routes could avoid repeated trips, yet keeping food at the correct temperature still requires trained staff and monitoring. Deduct those recurring costs before valuing savings.\n\nFor this drill assume the buyer takes 100% and captures all benefits. Annual after-tax savings equal (gross savings − recurring leakage) × (1 − tax rate). A constant annual benefit of 16 beginning one year after closing is worth 100 today at 16%. Subtract the net integration outlay once at closing.\n\nThis level perpetuity is a deliberately simple upper case. A finite life, implementation delay or customer loss reduces value. Compare the premium requested with incremental value after all costs, and keep buyer-specific gains separate from FrostBridge’s standalone valuation.",
+    "assignment": "Use 90 gross annual savings, 30 recurring leakage, 25% tax, an 80 upfront outlay and a 16% discount rate. Compare immediate and delayed realization.",
+    "tool": "model",
+    "skill": "Synergy valuation",
+    "source": "Meridian · Integration register S-90 · hypothetical EGP millions",
+    "questions": [
+      {
+        "prompt": "What is the annual after-tax benefit and present value after integration expense?",
+        "options": [
+          "60 and 295",
+          "67.5 and 341.875",
+          "45 and 281.25",
+          "45 and 201.25"
+        ],
+        "answer": 3,
+        "explanation": "Annual benefit is (90 − 30) × 0.75 = 45. Capitalizing at 16% gives 281.25. Subtract the upfront 80 to leave 201.25.",
+        "hint": "A recurring annual expense and a one-time expense belong in different places."
+      },
+      {
+        "prompt": "The sellers request 150 above a defensible standalone value. How much modeled value remains with NileHarvest?",
+        "options": [
+          "201.25",
+          "131.25",
+          "51.25",
+          "−28.75"
+        ],
+        "answer": 2,
+        "explanation": "The premium transfers 150 of buyer-created value to the sellers. The remaining modeled gain is 201.25 − 150 before further risk adjustments.",
+        "hint": "Compare the incremental benefit with the incremental price."
+      },
+      {
+        "prompt": "If the first cash benefit moves from the end of year one to the end of year two and the 80 still leaves at close, what is the revised value?",
+        "options": [
+          "About 173.49",
+          "About 162.46",
+          "About 241.25",
+          "About 201.25"
+        ],
+        "answer": 1,
+        "explanation": "Delay the operating stream by discounting 281.25 for one additional year, then subtract 80 today. Discounting the entire original net value would delay the cost too.",
+        "hint": "Which payment date stayed fixed?"
+      }
+    ]
+  },
+  {
+    "id": "d13",
+    "track": "deals",
+    "stage": 5,
+    "title": "Review the sponsor’s exit case",
+    "brief": "Vale Partners · Associate review. The junior’s return memo treats debt repayment as operating growth. Separate the drivers before the partners examine the bid.",
+    "lesson": "Consider a separate sponsor branch with a 100% acquisition on a cash-free, debt-free basis. Operating enterprise value is 5,040. At closing the sellers receive 4,150 for equity and the buyer settles 890 of net debt. Fees are 60. For this exercise the seller completes all catch-up work before closing.\n\nNew acquisition borrowing is 2,100. The sponsor funds the remainder. Five years later, earnings before interest, tax, depreciation and amortization are 600 and net debt is 1,200. Assume a 9× sale multiple, no exit fees and no interim distributions or extra contributions.\n\nCash multiple = exit equity ÷ initial sponsor cash. Annualized return in this single-entry, single-exit case equals cash multiple raised to the power 1 ÷ years, less one. With intermediate flows, use the actual dated cash flows instead. Distinguish earnings growth from the benefit of paying down debt.",
+    "assignment": "Complete the sources and uses, reconcile entry-to-exit equity and explain the sensitivity to one turn of exit multiple.",
+    "tool": "model",
+    "skill": "Sponsor returns",
+    "source": "Meridian · Alternative sponsor purchase · illustrative EGP millions",
+    "questions": [
+      {
+        "prompt": "How much sponsor cash is required at entry?",
+        "options": [
+          "2,110",
+          "2,940",
+          "3,890",
+          "3,000"
+        ],
+        "answer": 3,
+        "explanation": "Uses are 4,150 + 890 + 60 = 5,100. New borrowing of 2,100 leaves 3,000. Adding legacy debt to enterprise value again would overstate the uses.",
+        "hint": "Check that sources equal uses."
+      },
+      {
+        "prompt": "At the 9× exit multiple, what is the sponsor’s return?",
+        "options": [
+          "1.40× and about 6.96% a year",
+          "1.80× and about 12.47% a year",
+          "1.40× and 8.00% a year",
+          "1.10× and about 1.92% a year"
+        ],
+        "answer": 0,
+        "explanation": "Exit equity is 9 × 600 − 1,200 = 4,200. That equals 1.4 times sponsor cash. The fifth root of 1.4 minus one is about 6.96%.",
+        "hint": "Deduct the remaining lender claim before calculating sponsor proceeds."
+      },
+      {
+        "prompt": "What happens if the sale multiple falls from 9× to 8× with debt unchanged?",
+        "options": [
+          "Exit equity falls by 600 and the sponsor receives 1.00×.",
+          "Debt repayment rises by 600 and the return is unchanged.",
+          "Equity falls by 504 and the sponsor receives 1.232×.",
+          "Exit equity falls by 600 and the sponsor receives 1.20×."
+        ],
+        "answer": 3,
+        "explanation": "The sensitivity uses exit EBITDA of 600. Equity falls to 8 × 600 − 1,200 = 3,600, which is 1.20 times invested cash.",
+        "hint": "One turn of multiple affects the earnings measure at sale."
+      }
+    ]
+  },
+  {
+    "id": "d14",
+    "track": "deals",
+    "stage": 5,
+    "title": "Catch the duplicate closing adjustment",
+    "brief": "Cairo Gate · Closing accounts. The buyer and the sellers both agree on the headline price. Their payment schedules differ by 15. Resolve the duplicate before signing.",
+    "lesson": "A working-capital peg sets the operating balance expected at closing. In this fictional agreement, the price changes by actual qualifying working capital less the peg. A balance of 98 against a peg of 100 reduces price by 2. The agreement separately deducts debt-like obligations.\n\nThe agreed enterprise value is 5,040. Debt less available cash is 890 before the disputed obligation. The seller has completed the overdue equipment work. The working-capital peg is 440. Closing receivables are 570, inventory 110 and reported payables 270. Of those payables, 15 relates to an unpaid prior-period acquisition. The contract classifies it as debt-like and excludes it from operating payables.\n\nPrepare a classification bridge. Keep the transaction reference beside both schedules so a subsequent reviewer can prove the item was counted once. The legal definition in this exercise controls the arithmetic.",
+    "assignment": "Reconcile the cash-free price to seller proceeds and assign a disputed supplier item to exactly one category under the contract.",
+    "tool": "model",
+    "skill": "Valuation bridge",
+    "source": "Meridian · Purchase agreement schedule P-09 · fictional EGP millions",
+    "questions": [
+      {
+        "prompt": "What is qualifying working capital?",
+        "options": [
+          "410",
+          "395",
+          "425",
+          "455"
+        ],
+        "answer": 2,
+        "explanation": "Qualifying payables are 270 − 15 = 255. Receivables and inventory total 680, so the qualifying balance is 425.",
+        "hint": "Remove the nonoperating payable before subtracting operating liabilities."
+      },
+      {
+        "prompt": "What is the correct price for all shares?",
+        "options": [
+          "4,120",
+          "4,105",
+          "4,135",
+          "4,150"
+        ],
+        "answer": 0,
+        "explanation": "Start from 5,040, subtract adjusted net debt of 905 and add 425 − 440 = −15. The result is 4,120.",
+        "hint": "Separate the debt-like obligation from the working-capital shortfall."
+      },
+      {
+        "prompt": "The draft deducts 905 of adjusted debt and uses all 270 payables in working capital. How should it be corrected?",
+        "options": [
+          "Decrease price by 15 and leave the schedules unchanged.",
+          "Increase price by 15 and retain the debt-like classification.",
+          "Delete the invoice from both schedules.",
+          "Raise the peg by 15 and deduct the invoice again."
+        ],
+        "answer": 1,
+        "explanation": "The draft counts the same obligation as debt and as an operating payable. Restoring 15 to working capital raises the price from 4,105 to 4,120.",
+        "hint": "Trace the disputed invoice through both schedules."
+      }
+    ]
+  },
+  {
+    "id": "d15",
+    "track": "deals",
+    "stage": 5,
+    "title": "Challenge the accretion headline",
+    "brief": "Cairo Gate · Merger review. The junior says an increase in earnings per share proves this acquisition creates value. Check the financing and prepare the challenge.",
+    "lesson": "Assume a separate 100% share-funded branch. NileHarvest earns 900 on 300 million shares. FrostBridge brings 160 of annual net earnings after its existing financing. The deal issues 60 million new shares at the start of the year. Assume no other share changes and a full year of ownership.\n\nThe integration team verifies 45 of after-tax annual benefits. A purchase accounting exercise identifies 25 of annual after-tax incremental amortization. A one-time charge of 80 after tax is recognized in the first year. No other adjustments apply. Include each amount on the same tax basis.\n\nEarnings per share = earnings attributable to ordinary shareholders ÷ weighted average shares. Compare combined recurring and first-year results with standalone earnings per share. A favorable accounting result can still accompany a price above the economic value of acquired cash flows.",
+    "assignment": "Rebuild recurring earnings per share, distinguish the first reporting year and explain why a transaction can clear one test and fail another.",
+    "tool": "model",
+    "skill": "Merger analysis",
+    "source": "Meridian · Illustrative all-share branch A-15 · EGP millions and millions of shares",
+    "questions": [
+      {
+        "prompt": "What is recurring combined earnings per share?",
+        "options": [
+          "3.60",
+          "3.07",
+          "2.94",
+          "3.00"
+        ],
+        "answer": 3,
+        "explanation": "Recurring net earnings are 900 + 160 + 45 − 25 = 1,080. Divide by 360 million shares. The result equals NileHarvest’s standalone 900 ÷ 300.",
+        "hint": "Count the new shares and the recurring purchase-accounting charge."
+      },
+      {
+        "prompt": "Including the first-year charge, what is the approximate change versus standalone earnings per share?",
+        "options": [
+          "7.41% accretion",
+          "7.41% dilution",
+          "8.89% dilution",
+          "No change"
+        ],
+        "answer": 1,
+        "explanation": "First-year earnings are 1,000. Earnings per share fall from 3.00 to 1,000 ÷ 360 = 2.7778. The proportional decrease is about 7.41%.",
+        "hint": "Only the first-year numerator changes."
+      },
+      {
+        "prompt": "How should the associate rewrite the junior’s conclusion?",
+        "options": [
+          "Recurring earnings per share are flat. First-year dilution and the cash return on the purchase price require separate review.",
+          "The transaction creates value because absolute earnings rise.",
+          "The one-time charge can be removed from every reported measure.",
+          "The new shares can be ignored because the issue raises no cash."
+        ],
+        "answer": 0,
+        "explanation": "A larger share count offsets the extra recurring earnings here. Assess the price, cash flows and risk independently and retain the first-year cost in reported performance.",
+        "hint": "Who shares in the combined profit after the transaction?"
+      }
+    ]
+  },
+  {
+    "id": "d16",
+    "track": "deals",
+    "stage": 6,
+    "title": "Set a ceiling under pressure",
+    "brief": "Cairo Gate · Vice president. The sellers have a competing offer. Your client wants to improve the bid without surrendering every pound of the expected benefit.",
+    "lesson": "Use a conditional standalone equity value of 4,090 for 100% of FrostBridge after maintenance. This is an auction sensitivity pending resolution of the discounted cash flow gap. The buyer models 201.25 of net synergy value and must retain at least 100 of it. Ignore other fees for this branch.\n\nThe sellers request 4,150 now plus 80 in one year if a retention condition is met. Assume a 60% payment probability and a 20% annual discount rate for this exercise. Expected present cost = upfront cash + probability × conditional payment ÷ (1 + rate). For example, 30 with a 50% probability and a 25% discount rate costs 12 in present expectation.\n\nA disputed pre-closing tax claim of 40 remains unresolved and is excluded from these numbers. Require counsel to verify an enforceable seller protection or reprice the risk. Document the maximum cash commitment separately from the expected cost.",
+    "assignment": "Write a mandate for the negotiator. Set the maximum expected present value, flag the maximum cash payment and require a specific protection for the open tax claim.",
+    "tool": "brief",
+    "skill": "Negotiation",
+    "source": "Meridian · Simulated auction branch N-16 · EGP millions",
+    "questions": [
+      {
+        "prompt": "What is the maximum authorized present cost before any unprotected tax exposure?",
+        "options": [
+          "4,291.25",
+          "4,190.00",
+          "4,191.25",
+          "4,090.00"
+        ],
+        "answer": 2,
+        "explanation": "4,090 + 201.25 − 100 = 4,191.25. The buyer must retain the stipulated share of value.",
+        "hint": "How much of the synergy value can the seller capture?"
+      },
+      {
+        "prompt": "What are the sellers’ expected present price and maximum undiscounted cash payment?",
+        "options": [
+          "4,190 and 4,230",
+          "4,198 and 4,230",
+          "4,216.67 and 4,230",
+          "4,190 and 4,198"
+        ],
+        "answer": 0,
+        "explanation": "The expected earn-out is 48 in one year, worth 40 today. The maximum contractual payment adds the full 80 to 4,150.",
+        "hint": "Use the probability only in the expected case."
+      },
+      {
+        "prompt": "The rival bid expires tonight. What instruction stays within the mandate?",
+        "options": [
+          "Bid the full synergy value to beat the rival.",
+          "Treat the 1.25 of expected price headroom as sufficient for every tax outcome.",
+          "Ignore the earn-out because payment is uncertain.",
+          "Keep the ceiling, condition any offer on tax protection and unresolved valuation evidence, and verify funding for the full payout."
+        ],
+        "answer": 3,
+        "explanation": "Only 1.25 of expected headroom remains. Time pressure changes neither the owner’s minimum retained value nor the unresolved evidence.",
+        "hint": "The maximum cash outflow, expected cost and unpriced liability are different risks."
+      }
+    ]
+  },
+  {
+    "id": "d17",
+    "track": "deals",
+    "stage": 6,
+    "title": "Chair the investment committee",
+    "brief": "NileHarvest · Director review. The committee wants one recommendation. Your team presents an attractive multiple, a weak cash valuation and a strained credit case.",
+    "lesson": "The board requires all three conditions before a binding bid. The spread between the two enterprise estimates must be explained. Stressed debt coverage must reach 1.30×. The customer representing 28% of sales must renew or the deal must include a verified economic protection.\n\nYour team reports recurring EBITDA of 504 at 10×, a discounted enterprise valuation of 1,865.33 and a stress case with 270 of available cash against 220 of scheduled service. The customer has requested revised terms. No signed renewal or price protection exists. The CEO argues that strategic access is worth the opening price.\n\nSeparate gross strategic value from incremental cash benefits already in the model. A clean committee record gives each unresolved issue an owner, evidence requirement and consequence. The board may walk away or retain a nonbinding option while facts are checked.",
+    "assignment": "Decide whether to authorize a binding bid. Delegate the unresolved issues to named roles and state exactly what would cause you to reconvene.",
+    "tool": "brief",
+    "skill": "Professional judgment",
+    "source": "Meridian · Simulated committee mandate IC-17 · EGP millions",
+    "questions": [
+      {
+        "prompt": "How wide is the unexplained enterprise value gap before separate closing adjustments?",
+        "options": [
+          "2,284.67",
+          "3,534.67",
+          "3,174.67",
+          "3,114.67"
+        ],
+        "answer": 2,
+        "explanation": "The comparable basis is 504 × 10 less 1,865.33. Neither enterprise estimate has been bridged to equity, so net debt is irrelevant to this comparison.",
+        "hint": "Compare the same claim on both sides."
+      },
+      {
+        "prompt": "Treasury reduces stressed annual service to 205 with cash unchanged. What follows?",
+        "options": [
+          "The bid is authorized because financing is now sufficient.",
+          "Coverage rises to about 1.32×. Two independent conditions remain.",
+          "Coverage falls below 1.20×.",
+          "The valuation gap automatically narrows by 15."
+        ],
+        "answer": 1,
+        "explanation": "270 ÷ 205 ≈ 1.317. Resolving the credit test leaves the valuation disagreement and customer condition open.",
+        "hint": "Check each mandate condition separately."
+      },
+      {
+        "prompt": "Which instruction gives the team a defensible path forward?",
+        "options": [
+          "Let the sponsor override the mandate in a verbal call.",
+          "Use the midpoint and declare the valuation gap resolved.",
+          "Withhold binding authority. Ask valuation to reconcile cash assumptions and counsel to secure renewal protection before a fresh vote.",
+          "Sign today and seek customer consent after closing."
+        ],
+        "answer": 2,
+        "explanation": "The board requires evidence before commitment. A documented pause protects the client while preserving the option to renegotiate or walk away.",
+        "hint": "Identify what the team has authority to commit today."
+      }
+    ]
+  },
+  {
+    "id": "d18",
+    "track": "deals",
+    "stage": 6,
+    "title": "Own the outcome a year later",
+    "brief": "NileHarvest · Managing director. In a separate branch the deal closed after protections were secured. Review the first year, allocate accountability and tell the board whether to expand.",
+    "lesson": "At signing, the board approved 90 of annual gross savings and 30 of ongoing leakage. Tax is 25% of the net operating benefit. The budget includes a one-time integration cash cost of 80 at close. Actual gross savings are 72, recurring leakage is 36 and the one-time expense reached 100. Assume no other changes.\n\nCompare like periods and tax bases. A cash variance at closing has a different timing from a recurring reduction in yearly benefit. To estimate the effect on value at the original decision date, assume that the operating shortfall persists forever beginning at the end of year one. Discount at 16%. Also report a temporary case where the shortfall ends after year one.\n\nThe integration lead attributes the entire difference to management. A route-level review finds that some volume moved with market demand. Require supporting evidence before allocating blame. Make a fresh expansion decision based on incremental cash returns and operating capacity.",
+    "assignment": "Bridge planned savings to realized cash, separate an operating variance from a one-time overrun and set a decision rule for the next integration wave.",
+    "tool": "brief",
+    "skill": "Leadership",
+    "source": "Meridian · Simulated post-close review PM-18 · EGP millions",
+    "questions": [
+      {
+        "prompt": "What is the recurring after-tax benefit shortfall?",
+        "options": [
+          "24",
+          "20",
+          "38",
+          "18"
+        ],
+        "answer": 3,
+        "explanation": "Planned benefit is (90 − 30) × 0.75 = 45. Actual benefit is (72 − 36) × 0.75 = 27. The difference is 18 per year.",
+        "hint": "Keep the upfront overrun outside recurring performance."
+      },
+      {
+        "prompt": "What present value is lost if the recurring shortfall persists, including the upfront overrun?",
+        "options": [
+          "112.50",
+          "132.50",
+          "237.50",
+          "35.52"
+        ],
+        "answer": 1,
+        "explanation": "A recurring shortfall of 18 capitalizes to 112.50 at 16%. Add the 20 upfront overrun. A one-year shortfall would cost only 20 + 18 ÷ 1.16 ≈ 35.52.",
+        "hint": "The operating shortfall repeats. The integration overrun occurs once."
+      },
+      {
+        "prompt": "Which instruction best serves the board before wave two?",
+        "options": [
+          "Assign operations a route-level bridge, finance an independent check and expand only where revised incremental economics clear the mandate.",
+          "Expand automatically to recover the prior 100 outlay.",
+          "Replace the original forecast with actual results and report no variance.",
+          "Attribute every miss to the integration lead before reviewing customer volumes."
+        ],
+        "answer": 0,
+        "explanation": "A leader protects the original record, tests competing explanations and evaluates future cash independently of sunk expenses. A smaller second wave or cancellation can be justified.",
+        "hint": "Separate accountability for past work from the next capital allocation."
+      }
+    ]
+  }
+]

@@ -1,0 +1,24 @@
+# Optional overlay. No published ports, host mounts, database or Internet access.
+services:
+  app:
+    environment:
+      LIFEOS_CINEMA_WORKER: http://encoder:8090
+      CINEMA_WORKER_KEY: ${CINEMA_WORKER_KEY:?set a separate random worker key}
+    networks: [encoding]
+  encoder:
+    build: ./workers/cinema
+    environment:
+      CINEMA_WORKER_KEY: ${CINEMA_WORKER_KEY:?set a separate random worker key}
+    networks: [encoding]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2
+    mem_limit: 4g
+    pids_limit: 96
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=3072m,mode=1777
+networks:
+  encoding:
+    internal: true

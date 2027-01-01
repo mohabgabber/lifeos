@@ -1,0 +1,16 @@
+# Connect to an independently provisioned local Shield gateway.
+services:
+  app:
+    environment:
+      LIFEOS_SHIELD_ENDPOINT: ${LIFEOS_SHIELD_ENDPOINT:?}
+      LIFEOS_SHIELD_PUBLIC_KEY: ${LIFEOS_SHIELD_PUBLIC_KEY:?}
+    volumes:
+      - type: bind
+        source: /run/lifeos-shield/control
+        target: /run/shield/control
+        bind: {create_host_path: false}
+      - type: bind
+        source: /run/lifeos-shield/report
+        target: /run/shield/report
+        read_only: true
+        bind: {create_host_path: false}

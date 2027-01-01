@@ -1,0 +1,118 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^sources/[a-zA-Z0-9_-]{1,100}\\.(pdf|txt)$"
+    },
+    "authors": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+      }
+    },
+    "doi": {
+      "type": "string"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "publication": {
+      "type": "string"
+    },
+    "volume": {
+      "type": "string"
+    },
+    "issue": {
+      "type": "string"
+    },
+    "pages": {
+      "type": "string"
+    },
+    "edition": {
+      "type": "string"
+    },
+    "language": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string"
+    },
+    "topics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "labels": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "properties": {
+        "overview": {
+          "type": "string"
+        },
+        "technical": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "sample": {
+          "type": "string"
+        },
+        "dates": {
+          "type": "string"
+        },
+        "intervention": {
+          "type": "string"
+        },
+        "measures": {
+          "type": "string"
+        },
+        "assumptions": {
+          "type": "string"
+        },
+        "results": {
+          "type": "string"
+        },
+        "limitations": {
+          "type": "string"
+        },
+        "critique": {
+          "type": "string"
+        },
+        "replication": {
+          "type": "string"
+        },
+        "questions": {
+          "type": "string"
+        },
+        "language": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "required": []
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "path"
+  ]
+}

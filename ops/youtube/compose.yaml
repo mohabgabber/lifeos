@@ -1,0 +1,38 @@
+name: lifeos-imports
+services:
+  youtube:
+    image: lifeos-youtube:2
+    pull_policy: never
+    restart: unless-stopped
+    mem_limit: 1024m
+    cpus: 2
+    init: true
+    pids_limit: 128
+    cap_drop: [ALL]
+    cap_add: [NET_ADMIN, SETUID, SETGID, SETPCAP]
+    security_opt: [no-new-privileges:true]
+    read_only: true
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m"]
+    volumes:
+      - {type: bind, source: /var/lib/lifeos-youtube, target: /scratch, bind: {create_host_path: false}}
+      - {type: bind, source: /etc/lifeos/youtube-private, target: /run/private, read_only: true, bind: {create_host_path: false}}
+    networks:
+      control:
+        ipv4_address: 172.29.242.10
+        aliases: [youtube-import]
+      outbound:
+        gw_priority: 1
+    labels:
+      traefik.enable: "false"
+    logging:
+      options:
+        max-size: "3m"
+        max-file: "2"
+networks:
+  control:
+    external: true
+    name: lifeos-cinema-control
+  outbound:
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.enable_icc: "false"

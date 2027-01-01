@@ -1,0 +1,65 @@
+name: lifeos
+description: LifeOS household companion for Android and Windows
+publish_to: none
+version: 2.8.0+1
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  sherpa_onnx: 2.0.4
+  archive: ^4.0.9
+  xml: ^7.0.1
+  image: ^4.13.1
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  timezone: ^0.10.1
+  crypto: ^3.0.8
+  ffi: ^2.2.0
+  cryptography: ^2.9.0
+  path_provider: ^2.1.6
+  http: ^1.7.0
+  intl: ^0.20.3
+  flutter_secure_storage: ^11.2.0
+  video_player: ^2.14.1
+  qr_flutter: ^4.1.0
+  just_audio: ^0.10.6
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
+  connectivity_plus: ^7.3.2
+  file_picker: ^13.6.3
+  windows_file_picker: 2.2.0
+  pdfrx: ^3.0.0
+  flutter_svg: 2.6.0
+  flutter_math_fork: ^0.7.4
+  webview_flutter: ^4.14.1
+  video_player_media_kit: ^2.0.0
+  just_audio_media_kit: ^2.1.0
+  media_kit_libs_windows_video: ^1.0.11
+  pinenacl: ^0.7.0
+  local_auth: ^3.0.4
+  webview_flutter_windows: 1.3.2
+  google_sign_in: ^7.2.0
+  googleapis_auth: ^2.4.0
+  url_launcher: ^6.3.3
+  flutter_markdown_plus: ^1.1.0
+  record: ^7.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/legal/
+    - assets/brand/
+    - assets/icons/
+    - assets/daily/
+    - assets/mind/
+    - assets/hobbies/
+    - assets/updates/
+    - assets/music/

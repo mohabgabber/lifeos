@@ -1,0 +1,12 @@
+---
+all:
+  children:
+    production:
+      hosts:
+        lifeos:
+          ansible_host: host.example.org
+          ansible_user: deploy
+          release_image: ghcr.io/example/lifeos@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          release_revision: '0000000000000000000000000000000000000000'
+          release_tag: v2.8.0
+          release_assets: /tmp/lifeos-verified/dist

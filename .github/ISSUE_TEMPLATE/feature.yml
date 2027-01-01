@@ -1,0 +1,18 @@
+name: Suggest an improvement
+description: Explain a workflow that could be easier
+title: "[Idea] "
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you trying to do?
+      description: Use a fictional example. Leave out personal or confidential details.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a good result look like?
+      description: Include the relevant platform and accessibility needs.
+    validations:
+      required: true

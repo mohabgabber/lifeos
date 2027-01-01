@@ -1,0 +1,1669 @@
+[
+  {
+    "version": "2.7.1",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "A private Journal",
+        "text": "Write, add photos or record a voice note. Keep each day together and add snapshots from Music, Cinema, Health and Daily."
+      },
+      {
+        "icon": "screens",
+        "title": "Read or listen",
+        "text": "Listen to written entries or read transcripts of recordings made on your own LifeOS server."
+      },
+      {
+        "icon": "screens",
+        "title": "Scan a product offline",
+        "text": "The Android barcode reader works without a Google Play download. New product lookups may need an internet connection."
+      },
+      {
+        "icon": "screens",
+        "title": "Plan your workout",
+        "text": "Adjust sets, reps and rest, reorder exercises and review progress in its own view."
+      },
+      {
+        "icon": "screens",
+        "title": "A simpler pause",
+        "text": "Try a short mental sum or review a due Academy card right on the pause screen. With no card available, the usual pause applies."
+      }
+    ]
+  },
+  {
+    "version": "2.7.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Smoother playback and tabs",
+        "text": "Windows now reads smaller records in the background. Android keeps the screen on while you watch a movie in either library."
+      },
+      {
+        "icon": "screens",
+        "title": "Take a guided break",
+        "text": "Set a daily group allowance and choose active-minute reminders. Open a notification for a guided break with your cat."
+      },
+      {
+        "icon": "screens",
+        "title": "Meet your gym companion",
+        "text": "Browse movements by muscle or equipment, build a routine and log sets as you go."
+      },
+      {
+        "icon": "screens",
+        "title": "From barcode to plate",
+        "text": "Scan packaged foods on Android, save recipes and keep track of portions across your devices."
+      },
+      {
+        "icon": "screens",
+        "title": "Run a personal experiment",
+        "text": "Choose a question in Health or Daily, compare matching days and keep a routine that works for you."
+      }
+    ]
+  },
+  {
+    "version": "2.6.1",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Keep your place",
+        "text": "Use separate tabs for browsing, search your saved catalog on this device and resume private Finance drafts."
+      },
+      {
+        "icon": "screens",
+        "title": "Plan around your day",
+        "text": "Hear a briefing based on your schedule, check product ingredients and open exercise demonstrations during a workout."
+      },
+      {
+        "icon": "screens",
+        "title": "Pick up on another device",
+        "text": "Resume Academy sessions, explore Work Lab scenarios and keep Cinema playing in a separate Windows picture-in-picture window."
+      },
+      {
+        "icon": "screens",
+        "title": "Smoother updates",
+        "text": "Windows checks that the new app can start before completing an update. Android can resume eligible downloads in the background."
+      },
+      {
+        "icon": "screens",
+        "title": "Your browser, in sync",
+        "text": "Use your LifeOS account name and sync site categories across browsers. Reload the extension and reconnect once to enable this. Page titles stay on this device."
+      }
+    ]
+  },
+  {
+    "version": "2.6.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Make the day yours",
+        "text": "Use a timer, countdown or focus session. Set a shared time limit for a group of distracting apps."
+      },
+      {
+        "icon": "screens",
+        "title": "Train with Health",
+        "text": "Build a workout for your equipment, record sets and review your previous lifts. Look up packaged foods by serving size."
+      },
+      {
+        "icon": "screens",
+        "title": "Keep listening",
+        "text": "Control playback on your other device from Music. Host a listening or viewing room from the current player."
+      },
+      {
+        "icon": "screens",
+        "title": "Find and act",
+        "text": "Use Spotlight to find your work or start an action. The browser companion has quick actions too."
+      },
+      {
+        "icon": "screens",
+        "title": "Practice with purpose",
+        "text": "Return to your course in Academy, investigate mistakes in Work Lab and progress through Games campaigns."
+      }
+    ]
+  },
+  {
+    "version": "2.5.4",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Listen while you work",
+        "text": "Narration keeps playing when you scroll or switch screens. Use the player to pause or stop."
+      },
+      {
+        "icon": "screens",
+        "title": "Faster podcast browsing",
+        "text": "Music reuses show covers and recently opened episode lists. Large libraries load visible rows as you scroll."
+      },
+      {
+        "icon": "screens",
+        "title": "Private previews in Cinema",
+        "text": "Hidden videos get encrypted thumbnails generated on your server. Delete permanently removes a video after confirmation."
+      },
+      {
+        "icon": "screens",
+        "title": "One place for settings",
+        "text": "Adjust notifications with one switch per app. Find updates in Preferences and downloads in the account menu."
+      },
+      {
+        "icon": "screens",
+        "title": "Smoother navigation",
+        "text": "Switch between VPN, Mesh and Chat inside Shield. Home keeps your place as cards change. Health opens with a new illustrated overview."
+      }
+    ]
+  },
+  {
+    "version": "2.5.3",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "A simpler LifeOS",
+        "text": "Browse Settings by topic. Use + in Projects and delete tasks from their menus. Shield keeps its sidebar. Books, Audiobooks, Newsroom and Notes have retired."
+      },
+      {
+        "icon": "screens",
+        "title": "LifeOS downloads",
+        "text": "The web app has retired. Sign in on the website to download LifeOS for Windows or Android and the Chrome extension."
+      },
+      {
+        "icon": "screens",
+        "title": "Simpler narration",
+        "text": "Choose Listen to change the voice or speed and stop playback right on the page. Device-only narration gives your installed voice time to start."
+      },
+      {
+        "icon": "screens",
+        "title": "Faster Windows tabs",
+        "text": "Return to your open apps and Home searches without starting over. Protected screens still check access."
+      },
+      {
+        "icon": "screens",
+        "title": "Steadier Chess boards",
+        "text": "The board stays in place as you move a piece. Previous moves no longer replay their animations."
+      }
+    ]
+  },
+  {
+    "version": "2.5.2",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Work Lab",
+        "text": "See your skill chart and next assignment together. Listen to each assignment and open tools directly from your lab."
+      },
+      {
+        "icon": "screens",
+        "title": "Notes in LifeOS",
+        "text": "Organize private notes with notebooks, formatting, tags and links. New notes sync with your LifeOS account. Earlier files remain in Google Drive."
+      },
+      {
+        "icon": "screens",
+        "title": "Windows tabs",
+        "text": "Open Home with Ctrl+T, move between tabs with Ctrl+Tab and close the current tab with Ctrl+W."
+      },
+      {
+        "icon": "screens",
+        "title": "Your Home",
+        "text": "Choose a city for the local clock and weather. See a personal greeting and a quote for the day."
+      },
+      {
+        "icon": "screens",
+        "title": "Listen locally",
+        "text": "Automatic narration prefers installed voices. You can still choose device-only or cloud playback."
+      }
+    ]
+  },
+  {
+    "version": "2.5.1",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Explore market archives",
+        "text": "Replay selected Bitcoin minute candles and inspect currency and US Treasury observations with their sources."
+      },
+      {
+        "icon": "screens",
+        "title": "Audit a workbook",
+        "text": "Import Excel sheets, review formula compatibility and follow inputs through dependent cells."
+      },
+      {
+        "icon": "screens",
+        "title": "Reconstruct a strategy",
+        "text": "Compare your contract data with the published momentum benchmark and investigate coverage gaps."
+      },
+      {
+        "icon": "screens",
+        "title": "Develop your career",
+        "text": "Negotiate role changes, scrutinize financial terms and respond to committee questions."
+      },
+      {
+        "icon": "screens",
+        "title": "Open the math studio",
+        "text": "Go directly from a quantitative Academy lesson to a hands-on exercise and back."
+      }
+    ]
+  },
+  {
+    "version": "2.5.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Start a career",
+        "text": "Choose Quant Lab or Corporate Development. Practice for interviews, earn a simulated offer and keep your best work in a personal portfolio."
+      },
+      {
+        "icon": "screens",
+        "title": "Test a trading idea",
+        "text": "Replay historical currency rates, inspect costs and compare strategies. Run Python and plot results in a research notebook."
+      },
+      {
+        "icon": "screens",
+        "title": "Work on an acquisition",
+        "text": "Investigate a deal, negotiate with a household member, export an Excel model and present your recommendation in PowerPoint or PDF."
+      },
+      {
+        "icon": "screens",
+        "title": "Read the lesson first",
+        "text": "Open supporting PDFs separately. On Windows, save an entire course and keep it offline until you remove it."
+      },
+      {
+        "icon": "screens",
+        "title": "Listen with Piper",
+        "text": "Preview voices, save spoken passages for offline use and resume a lesson, article or book. Device-only generation stays on your device."
+      }
+    ]
+  },
+  {
+    "version": "2.4.3",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Study in Academy",
+        "text": "Browse subjects and modules, read formatted lessons, and try interactive labs. Set a recall target and review cards as you study each lesson."
+      },
+      {
+        "icon": "screens",
+        "title": "Train a specific opening",
+        "text": "Search named variations, train the line you choose, and promote with piece icons. Completed puzzles clear their guide arrows."
+      },
+      {
+        "icon": "screens",
+        "title": "Listen sooner",
+        "text": "Home and Newsroom can prepare narration before you press Play. Large podcast libraries load artwork as you browse."
+      },
+      {
+        "icon": "updates",
+        "title": "Smoother Windows updates",
+        "text": "LifeOS remembers reusable installer blocks for the next update. Closing Settings also releases the controls behind it."
+      },
+      {
+        "icon": "screens",
+        "title": "Easier to reach on your phone",
+        "text": "Return Home from the app switcher and find meal totals and quick actions in a spaced grid in Health."
+      }
+    ]
+  },
+  {
+    "version": "2.4.2",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Pick up your podcasts",
+        "text": "A checkmark shows finished episodes. While listening, see your progress and how much time is left in the episode list and queue."
+      }
+    ]
+  },
+  {
+    "version": "2.4.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Android downloads are moving again",
+        "text": "A smaller download fixes updates stuck in the queue. See preparation, retries and any problems in Transfers."
+      },
+      {
+        "icon": "screens",
+        "title": "Play faster in Chess",
+        "text": "Openings and puzzles play replies automatically. See whose turn it is beside a larger desktop board, and start your latest mistake in one tap."
+      },
+      {
+        "icon": "screens",
+        "title": "Choose how LifeOS reads to you",
+        "text": "Keep Standard and High together, choose a default, and switch between Automatic, Device only and Cloud only in Storage & offline."
+      },
+      {
+        "icon": "screens",
+        "title": "Smoother navigation",
+        "text": "Menus and prompts stay in LifeOS. Windows supports Ctrl+V in text fields. Settings and Newsroom keep panels and scroll positions separate."
+      },
+      {
+        "icon": "screens",
+        "title": "Easier imports and playback",
+        "text": "Paste up to 100 links into Cinema or Music and download three files at once. Newsroom keeps your place, and Windows can recover interrupted podcasts."
+      }
+    ]
+  },
+  {
+    "version": "2.4.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Your day, in a minute",
+        "text": "Read or listen to your next steps on Home. Daily and Health now have separate dashboards, and Places follows your movement on one timeline."
+      },
+      {
+        "icon": "offline",
+        "title": "Listen while you read",
+        "text": "Hear English articles, lessons and EPUBs with Heart or George. Download a voice in Settings for offline listening."
+      },
+      {
+        "icon": "screens",
+        "title": "A new home for Chess",
+        "text": "Learn openings, drill endgames and review mistakes in Chess. In Games, try longer trails, bigger mazes and new table rules."
+      },
+      {
+        "icon": "updates",
+        "title": "Podcasts at your pace",
+        "text": "Add shows without following them. Open a show to load episodes, then pick up where you paused."
+      },
+      {
+        "icon": "screens",
+        "title": "More room to work",
+        "text": "On Windows, use Ctrl+Shift+D to pop out a workspace or bring it back. Try Focus view when you need fewer controls."
+      }
+    ]
+  },
+  {
+    "version": "2.3.2",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Smaller Windows updates",
+        "text": "LifeOS can reuse matching parts of a saved installer for future updates. Restart when it suits you."
+      },
+      {
+        "icon": "updates",
+        "title": "Save data on Android",
+        "text": "Future updates can reuse parts of the installed app. Android will still confirm installation."
+      },
+      {
+        "icon": "screens",
+        "title": "Choose your network",
+        "text": "Turn on Wi-Fi only in App updates to keep background downloads off mobile data."
+      },
+      {
+        "icon": "updates",
+        "title": "Watch the download",
+        "text": "Transfers shows when an update is incremental and how much data it needs."
+      },
+      {
+        "icon": "screens",
+        "title": "Refresh learning content",
+        "text": "Updated chess lessons can arrive without a new installer. Bundled lessons are still available offline."
+      }
+    ]
+  },
+  {
+    "version": "2.3.1",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Open Moments in Daily",
+        "text": "Choose a date, replay a route or add a private photo. See your month and year in Wrapped."
+      },
+      {
+        "icon": "screens",
+        "title": "Move around Academy",
+        "text": "Switch between courses, books and research from the bottom bar on phones or the left sidebar on desktop. Find flashcards under More on phones."
+      },
+      {
+        "icon": "updates",
+        "title": "Retry a meal photo",
+        "text": "Health sends smaller photos and lets you retry without taking another picture. Read a drink label and check the serving size before saving."
+      },
+      {
+        "icon": "updates",
+        "title": "Manage offline content",
+        "text": "Choose a library to check downloads, see when access expires or move an urgent transfer to the front."
+      },
+      {
+        "icon": "screens",
+        "title": "Read and listen to longer titles",
+        "text": "Academy supports larger EPUBs and indexes long books in the background. Music can draw waveforms for longer recordings."
+      }
+    ]
+  },
+  {
+    "version": "2.3.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "See your day come together",
+        "text": "Customize Home and revisit focus, study, travel and other activities in Daily’s private Moments timeline."
+      },
+      {
+        "icon": "updates",
+        "title": "Build a routine at your pace",
+        "text": "Try a personal challenge in Daily or Health, see what earned XP and follow a walking expedition."
+      },
+      {
+        "icon": "screens",
+        "title": "Read and review in Academy",
+        "text": "Scroll through EPUB chapters, jump to passages and practice difficult cards with adaptive review intervals."
+      },
+      {
+        "icon": "screens",
+        "title": "Keep your place",
+        "text": "Find playback controls and focus sessions alongside transfers. Open a mini window on Windows or add a widget on Android."
+      },
+      {
+        "icon": "updates",
+        "title": "Choose your Shield route",
+        "text": "Select Tor routing before you connect on Windows or Android. Leave it unchecked for a regular VPN connection."
+      }
+    ]
+  },
+  {
+    "version": "2.2.4",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Build a study streak",
+        "text": "Earn badges and XP, practice recalling flashcards in short rounds and see when you’ll review them again."
+      },
+      {
+        "icon": "updates",
+        "title": "Start listening sooner",
+        "text": "Find audiobooks under Books with a dedicated player. Music opens while it syncs, and your device keeps artwork between visits."
+      },
+      {
+        "icon": "screens",
+        "title": "Set up your desktop",
+        "text": "Resize sidebars, focus the current app with Ctrl+Shift+B, and browse instruments beside their charts. Daily and Health have wider dashboards."
+      },
+      {
+        "icon": "screens",
+        "title": "A more personal Newsroom",
+        "text": "Paste several feeds at once, explore For you, and read articles with richer formatting and images when available."
+      },
+      {
+        "icon": "updates",
+        "title": "Room for your film library",
+        "text": "Cinema no longer imposes an overall library cap. Check temporary space and peer counts right on your torrents."
+      }
+    ]
+  },
+  {
+    "version": "2.2.3",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Read at your own pace",
+        "text": "Browse a course by section, find a lesson or note, and tuck the tools away for more reading space."
+      },
+      {
+        "icon": "updates",
+        "title": "One flashcard at a time",
+        "text": "See the question front and center, reveal the answer, then rate how well you remembered it."
+      },
+      {
+        "icon": "screens",
+        "title": "Pick up missed questions",
+        "text": "See which questions you’ve answered and jump back to any gaps before submitting a quiz."
+      }
+    ]
+  },
+  {
+    "version": "2.2.2",
+    "highlights": [
+      {
+        "icon": "offline",
+        "title": "Downloaded music",
+        "text": "Android handles audio across file blocks and can restart lost output. Remove a download from the song menu without deleting the song."
+      },
+      {
+        "icon": "screens",
+        "title": "One thing to try today",
+        "text": "Daily and Health use your goals and recent activity to suggest a specific next step, even when cloud analysis is unavailable."
+      },
+      {
+        "icon": "updates",
+        "title": "Simpler navigation",
+        "text": "Find Recovery in Apps & data on your phone. On Windows, the sidebar keeps app switching handy without repeating the header."
+      }
+    ]
+  },
+  {
+    "version": "2.2.1",
+    "highlights": [
+      {
+        "icon": "offline",
+        "title": "A new Music player",
+        "text": "Playback can recover from stream errors. Songs, podcast episodes and stations each have their own favorites."
+      },
+      {
+        "icon": "screens",
+        "title": "Import audio and video by link",
+        "text": "Paste a direct HTTPS file link into Music or Cinema. Follow the server import in Transfers."
+      },
+      {
+        "icon": "screens",
+        "title": "Your library, together in Academy",
+        "text": "Move between courses, books, audiobooks and research without leaving Academy."
+      },
+      {
+        "icon": "screens",
+        "title": "Faster tasks and flexible workspaces",
+        "text": "Add tasks with just a title. On Windows, arrange up to four apps, including Music and Cinema. Drag or minimize the player."
+      },
+      {
+        "icon": "screens",
+        "title": "Clearer answers and route history",
+        "text": "Daily and Health show replies next to your questions. In Daily, open Places to compare recorded routes over time."
+      }
+    ]
+  },
+  {
+    "version": "2.2.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Plan work and track predictions",
+        "text": "Organize work in Projects and revisit your predictions in Forecasts."
+      },
+      {
+        "icon": "screens",
+        "title": "Separate work from wellbeing",
+        "text": "Daily now maps synced routes and keeps them until you delete them. Health brings together sleep, meals and training."
+      },
+      {
+        "icon": "offline",
+        "title": "Learn in one place",
+        "text": "Find books and research in Academy alongside courses and your flashcards."
+      },
+      {
+        "icon": "screens",
+        "title": "Go straight to your playlists",
+        "text": "Choose Playlists to browse your collection by cover."
+      },
+      {
+        "icon": "updates",
+        "title": "Revisit past releases",
+        "text": "Open Settings to see what changed in this version and earlier releases."
+      }
+    ],
+    "date": "2026-12-27",
+    "build": 239
+  },
+  {
+    "version": "2.0.4",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "See Windows download progress",
+        "text": "Resume interrupted updates, follow progress in Transfers and download playlists for offline listening on Windows."
+      },
+      {
+        "icon": "screens",
+        "title": "Connect Chrome to Daily",
+        "text": "Get the extension in Settings → Downloads and sign in once. Active time by website syncs directly to your server."
+      },
+      {
+        "icon": "screens",
+        "title": "Keep recording places",
+        "text": "On Android, Daily can record location without a timer. Stop from the notification or Daily settings."
+      },
+      {
+        "icon": "updates",
+        "title": "Switch Shield modes",
+        "text": "VPN and Mesh stay within reach as you scroll on the web."
+      },
+      {
+        "icon": "screens",
+        "title": "Find your way around",
+        "text": "Explore the new app icons, a quieter phone navigation bar and a calendar view in Daily."
+      }
+    ],
+    "date": "2026-12-27",
+    "build": 238
+  },
+  {
+    "version": "2.0.3",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Step inside each game",
+        "text": "Play on dedicated boards with fewer distractions. Pause to adjust sound and touch feedback."
+      },
+      {
+        "icon": "updates",
+        "title": "Five games for today",
+        "text": "Open Brain Training for a short workout picked from your practice history. Replay the rounds you missed."
+      },
+      {
+        "icon": "screens",
+        "title": "New ways to play with numbers",
+        "text": "Build a number pyramid, wire a logic circuit or challenge someone in your household to a timed race."
+      }
+    ],
+    "date": "2026-12-27",
+    "build": 237
+  },
+  {
+    "version": "2.0.2",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "A fresh app library",
+        "text": "Find each app by its new icon. Explore the redesigned Games, Music and Cinema home screens."
+      },
+      {
+        "icon": "updates",
+        "title": "See what Shield blocks",
+        "text": "Choose categories on the VPN overview. On Windows and Android, switch to Mesh or open Chat right beside it."
+      },
+      {
+        "icon": "screens",
+        "title": "Keep watching while you work",
+        "text": "Cinema on Windows can float above other windows. Open the compact player while watching a title."
+      },
+      {
+        "icon": "updates",
+        "title": "Look closer at a stock",
+        "text": "Open a stock to explore its price history where available. Go back to your filtered list without leaving Markets."
+      }
+    ],
+    "date": "2026-12-27",
+    "build": 236
+  },
+  {
+    "version": "2.0.1",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Bring a project into LifeOS",
+        "text": "Open Settings to import a .lifeos package. On Windows, drop files into an open library or press Ctrl+/ for shortcuts."
+      },
+      {
+        "icon": "updates",
+        "title": "Follow your day",
+        "text": "Choose limits for individual apps and review your activity across devices in Daily."
+      },
+      {
+        "icon": "screens",
+        "title": "Practice a different opening",
+        "text": "Explore 99 chess lessons, try alternate lines and play three new math games in Games."
+      },
+      {
+        "icon": "updates",
+        "title": "Read and connect",
+        "text": "Follow links between books, news and Academy. View images from your selected Drive folder in Notes."
+      },
+      {
+        "icon": "screens",
+        "title": "Explore a portfolio",
+        "text": "Compare holdings in Markets and see how a mix of investments behaved over time."
+      }
+    ],
+    "date": "2026-12-27",
+    "build": 235
+  },
+  {
+    "version": "2.0.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Find your way around",
+        "text": "Open Academy for courses and research, Games for geography, and Shield to switch between VPN and Mesh."
+      },
+      {
+        "icon": "updates",
+        "title": "Your day at a glance",
+        "text": "Subscribe to a calendar and see your screen time, focus, steps and sleep together in Daily."
+      },
+      {
+        "icon": "screens",
+        "title": "Explore Markets",
+        "text": "Build a watchlist, compare historical returns and save your own strategy experiments."
+      },
+      {
+        "icon": "updates",
+        "title": "One place to import",
+        "text": "Open LifeOS Packages in Settings to copy the latest format prompt or import a package."
+      }
+    ],
+    "date": "2026-12-27",
+    "build": 234
+  },
+  {
+    "version": "1.63.1",
+    "date": "2026-12-20",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Windows",
+        "text": "Responsive navigation and continuous playback."
+      }
+    ]
+  },
+  {
+    "version": "1.63.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "A desktop workspace",
+        "text": "Switch apps with Ctrl+K, open Hobbies and click or press Space to pause Cinema."
+      },
+      {
+        "icon": "updates",
+        "title": "Shield in one click",
+        "text": "Connect from Windows and see a weekly summary of VPN time and blocked requests."
+      },
+      {
+        "icon": "screens",
+        "title": "One household network",
+        "text": "Join Mesh directly on Windows or Android to play over private addresses and chat securely."
+      },
+      {
+        "icon": "updates",
+        "title": "Windows updates",
+        "text": "LifeOS downloads new releases in the background. Choose Update when you’re ready."
+      }
+    ],
+    "date": "2026-12-20",
+    "build": 232
+  },
+  {
+    "version": "1.62.0",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "LifeOS for Windows",
+        "text": "Get the desktop app from your account on the web. Press Ctrl+K to switch apps."
+      },
+      {
+        "icon": "updates",
+        "title": "Your day across devices",
+        "text": "Enable PC app usage in Daily to see time by app and compare phone and computer activity."
+      },
+      {
+        "icon": "screens",
+        "title": "Private connections with Mesh",
+        "text": "Approve a game port or open live encrypted chats on Windows and Android. Manage connections on the web."
+      },
+      {
+        "icon": "updates",
+        "title": "Music stays in the right tab",
+        "text": "Opening a second LifeOS tab no longer takes over your song."
+      }
+    ],
+    "date": "2026-12-20",
+    "build": 230
+  },
+  {
+    "version": "1.61.1",
+    "highlights": [
+      {
+        "icon": "screens",
+        "title": "Continue here",
+        "text": "Switch devices while watching or within 30 minutes of pausing."
+      },
+      {
+        "icon": "cinema",
+        "title": "Quicker movie starts",
+        "text": "Less waiting for videos that need conversion."
+      },
+      {
+        "icon": "updates",
+        "title": "A simpler update popup",
+        "text": "The “Got it” button stays in reach as you scroll."
+      }
+    ],
+    "date": "2026-12-20",
+    "build": 229
+  },
+  {
+    "version": "1.61.0",
+    "highlights": [
+      {
+        "icon": "cinema",
+        "title": "Cinema on any screen",
+        "text": "Movies start automatically, episode queues fold by season, and Home lets you continue on another device."
+      },
+      {
+        "icon": "wallet",
+        "title": "Leave an expense unfinished",
+        "text": "Switch apps while entering a transaction and return to the same draft during this session."
+      },
+      {
+        "icon": "offline",
+        "title": "Open Android offline",
+        "text": "Stay signed in without a connection and play eligible downloads while their access is valid."
+      },
+      {
+        "icon": "passkey",
+        "title": "Sign in with just your passkey",
+        "text": "Verify with your device and skip the extra code. Password sign-in keeps its usual checks."
+      },
+      {
+        "icon": "notifications",
+        "title": "A quieter notification panel",
+        "text": "Open the panel to clear unread badges. Related alerts stay together and take you to the right page."
+      }
+    ],
+    "date": "2026-12-20",
+    "build": 228
+  },
+  {
+    "version": "1.60.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Release LifeOS 1.60.0 with shared library, Cinema collections, Music and Daily improvements"
+      }
+    ],
+    "date": "2026-12-20",
+    "build": 227
+  },
+  {
+    "version": "1.56.2",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep Cinema tabs on details and settings and show collection episode labels"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 226
+  },
+  {
+    "version": "1.56.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Publish the Android association Bitwarden verifies for native passkeys"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 225
+  },
+  {
+    "version": "1.56.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Organize Cinema, find captions, configure shared quotas and support autofill"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 224
+  },
+  {
+    "version": "1.55.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Improve all 12 apps, safeguard transfers and separate Morse status from alerts"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 223
+  },
+  {
+    "version": "1.54.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Fix radio queue autosave and compact Hobbies layouts, simplify Radio and release LifeOS 1.54.0"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 222
+  },
+  {
+    "version": "1.53.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Feature full series and movies in Cinema with private collection covers and ordered resume for 1.53.0"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 220
+  },
+  {
+    "version": "1.52.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Restore Hobbies touch and Back navigation and add real-time Morse messages, calls and Android alerts for 1.52.0"
+      }
+    ],
+    "date": "2026-12-17",
+    "build": 219
+  },
+  {
+    "version": "1.51.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Release LifeOS 1.51.0 with Hobbies studio, live radio, full article reading and uninterrupted Cinema controls"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 218
+  },
+  {
+    "version": "1.50.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Automatically import verified Cinema torrents into editable private collections and simplify title controls"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 211
+  },
+  {
+    "version": "1.49.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Automate Daily device imports and keep Cinema playing with offline subtitles"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 209
+  },
+  {
+    "version": "1.48.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep music playing between apps, streamline Home and save encrypted private journal drafts"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 170
+  },
+  {
+    "version": "1.47.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Make the Finance guide a regular page with matching web and Android destinations"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 169
+  },
+  {
+    "version": "1.46.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Show bounded API latency and error totals in owner server settings"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 168
+  },
+  {
+    "version": "1.45.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Check opted-in podcasts hourly with access checks and grouped wall alerts"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 167
+  },
+  {
+    "version": "1.44.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Allow approved focus profiles to start at a linked Daily routine step"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 166
+  },
+  {
+    "version": "1.43.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep fixed EPUB captions, local art and simple vector shapes together with reflow controls"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 165
+  },
+  {
+    "version": "1.42.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Manage optional app and feature PINs together in LifeOS settings"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 164
+  },
+  {
+    "version": "1.41.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Save checked course media for offline study in an unlocked session"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 163
+  },
+  {
+    "version": "1.40.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add working-memory practice and compare reaction timing by input and sign-in"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 162
+  },
+  {
+    "version": "1.39.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add an opt-in Daily Android home widget with selected summaries and protected shortcuts"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 161
+  },
+  {
+    "version": "1.38.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Give owners independent, privacy-preserving server diagnostics in Settings"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 160
+  },
+  {
+    "version": "1.37.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Queue private journal entries with versioned links to uploaded receipts"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 159
+  },
+  {
+    "version": "1.36.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Apply voluntary focus pauses to LifeOS app switches with short exceptions and essential routes"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 158
+  },
+  {
+    "version": "1.35.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Play a saved Music selection only on explicit focus starts and approved scheduled joins"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 157
+  },
+  {
+    "version": "1.34.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Gate releases on a restored household using the server migration plan and cross-app fingerprints"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 156
+  },
+  {
+    "version": "1.33.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Review household app permissions, file quotas and Cinema ratings from LifeOS Settings"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 155
+  },
+  {
+    "version": "1.32.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Assign the standalone household update its own Android release number"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 154
+  },
+  {
+    "version": "1.31.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add cited African journeys and independent movement layers to Atlas"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 152
+  },
+  {
+    "version": "1.30.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Prepare complete offline newspaper editions and protect corrections during read sync"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 151
+  },
+  {
+    "version": "1.29.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Protect Toolbox files on Android and verify browser interoperability"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 150
+  },
+  {
+    "version": "1.28.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Trace research terms to approved claims, methods and original pages over time"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 149
+  },
+  {
+    "version": "1.27.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep offline flashcard grades encrypted and replay conflict-free reviews once"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 148
+  },
+  {
+    "version": "1.26.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Stabilize illustrated books, follow EPUB direction and bound reader memory"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 147
+  },
+  {
+    "version": "1.25.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Schedule approved focus timers and count only attended minutes"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 146
+  },
+  {
+    "version": "1.24.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Estimate recipe costs from selected private expenses and suggest meals only by request"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 145
+  },
+  {
+    "version": "1.23.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep prompts private and bring the mood calendar and distraction inbox into Daily"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 144
+  },
+  {
+    "version": "1.22.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add opt-in voice notes, worry entries and search inside the private Daily journal"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 143
+  },
+  {
+    "version": "1.21.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add private Body progress photos with date comparisons and encrypted previews"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 142
+  },
+  {
+    "version": "1.20.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Let each phone opt in to quiet periods for private Daily plans and focus"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 141
+  },
+  {
+    "version": "1.19.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Separate account settings from Finance, integrate its guide and manage individual PINs"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 140
+  },
+  {
+    "version": "1.18.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Restore Android version checks, verified update requests, original articles and PDF export"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 139
+  },
+  {
+    "version": "1.18.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Start approved routines after sleep and shift changes and report private screen overlap"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 138
+  },
+  {
+    "version": "1.17.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Resume verified Android updates and renew APK response deadlines during transfer"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 137
+  },
+  {
+    "version": "1.17.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Run scheduled Daily routines across Android and web with private timers and explicit actions"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 136
+  },
+  {
+    "version": "1.16.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add private Atlas with historical snapshots, synchronized maps and verified regional downloads"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 135
+  },
+  {
+    "version": "1.15.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep Android Music in the foreground during playback and verify controls in optimized APKs"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 134
+  },
+  {
+    "version": "1.15.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Unify Daily on web and Android with protected health and focus history, planning and opt-in phone data"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 133
+  },
+  {
+    "version": "1.14.2",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Prepare signed Android updates silently and enable private PWA installation"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 132
+  },
+  {
+    "version": "1.14.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Pace anonymous YouTube imports, preserve playlists and distinguish server challenges from restricted media"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 131
+  },
+  {
+    "version": "1.14.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Build Newsroom with scheduled feeds, editions, corrections, reading lists and private offline pages"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 130
+  },
+  {
+    "version": "1.13.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add Toolbox batch recipes, private isolated file processing, calculators and verified exports"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 129
+  },
+  {
+    "version": "1.12.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Unify the phone app dock, notifications and permissions with persistent playback, Cinema PiP, steps and focus playlists"
+      }
+    ],
+    "date": "2026-12-16",
+    "build": 128
+  },
+  {
+    "version": "1.12.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Build a private research index with traceable sources, batch review, rollback and independent notebooks"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 127
+  },
+  {
+    "version": "1.11.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Redesign Music on phone and web, open the app library and silently sync current reading positions"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 126
+  },
+  {
+    "version": "1.10.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add Learning courses, validated imports, flashcard schedules and resumable exams"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 125
+  },
+  {
+    "version": "1.9.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Build Hobbies with household chess, offline analysis, Morse and adaptive cognitive exercises"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 124
+  },
+  {
+    "version": "1.8.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Keep screens active across tab switches, add Home and app favorites, simplify Music and import YouTube playlists"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 123
+  },
+  {
+    "version": "1.7.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Build Mind with cross-device intervals, local sound mixing, guided practice and a private journal"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 122
+  },
+  {
+    "version": "1.6.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add private Health logs, reviewed meal estimates and Health Connect step imports"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 121
+  },
+  {
+    "version": "1.5.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Build private Books libraries, accessible readers and audiobook playback with edition-specific offline notes"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 118
+  },
+  {
+    "version": "1.4.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Enable owner Cinema transfers, stop completed torrents and stream encrypted large offline videos"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 117
+  },
+  {
+    "version": "1.4.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Add private Music libraries, playback, podcasts and encrypted offline audio across web and Android"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 116
+  },
+  {
+    "version": "1.3.1",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Use the LifeOS mark on Android adaptive, round and themed launchers and browser tabs"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 113
+  },
+  {
+    "version": "1.3.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Ship Cinema 1.3 and fix LifeOS authenticator pairing, account photos and Finance navigation and dates"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 112
+  },
+  {
+    "version": "1.2.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Complete Finance 1.2 workflows, household security and historical pricing across web and Android"
+      }
+    ],
+    "date": "2026-12-15",
+    "build": 111
+  },
+  {
+    "version": "1.1.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Track EGX, US shares and Egyptian metals and publish Android 1.1.0 update details"
+      }
+    ],
+    "date": "2026-12-13",
+    "build": 108
+  },
+  {
+    "version": "1.0.0",
+    "highlights": [
+      {
+        "icon": "updates",
+        "title": "Release highlights",
+        "text": "Build household ExpenseLedger for Go, React and Android with private membership and Gitea releases"
+      }
+    ],
+    "date": "2026-12-13",
+    "build": 105
+  }
+]

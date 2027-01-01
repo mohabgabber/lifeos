@@ -1,0 +1,3869 @@
+{
+  "format": 1,
+  "checksums": "SHA-256, LF-normalized text, original binary bytes",
+  "scope": "Declared packages and checked-in assets. See THIRD_PARTY.md for separate runtime dependencies.",
+  "packages": [
+    {
+      "ecosystem": "go-sdk",
+      "name": "Go",
+      "version": "go1.27.5",
+      "role": "toolchain",
+      "source": "https://go.dev/dl/",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/Microsoft/go-winio",
+      "version": "v0.6.2",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/Microsoft/go-winio@v0.6.2",
+      "upstreamChecksum": "h1:F2VQgta7ecxGYO8k3ZZz3RS8fVIXVxONVUPlNERoyfY=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cf248820bf1178370bb4f1670a59f8748d46bc96d0f64080cd631511c6046409",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/emersion/go-ical",
+      "version": "v0.0.0-20261223184706-a50ced66ec10",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/emersion/go-ical@v0.0.0-20261223184706-a50ced66ec10",
+      "upstreamChecksum": "h1:xgKJtNF9HEnNIuOs7MjKb/KJCOaD/5dSf9zxKNqEhu0=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b7e9d2b3e4992366a9dc2d4f09b8de98e2e37ec728938a8ac8ab776781e147ad",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/go-webauthn/webauthn",
+      "version": "v0.18.2",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/go-webauthn/webauthn@v0.18.2",
+      "upstreamChecksum": "h1:0BeftmEHU7i3Dv0VFwBtidy/ba37Vcdjvqst9EYu8Sk=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "5e0435d30b066b2e518bc6e7b6980147f454044123bdc18fbe6a6c599160531c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/jackc/pgx/v5",
+      "version": "v5.13.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/jackc/pgx/v5@v5.13.0",
+      "upstreamChecksum": "h1:Hl08k64maU0nrRyVUEbwCnK6/gT0EhMrtAqBHz9/gA4=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "467f95e074fe23079a5623ed652619682692041b8551da27e3c2ddb9659a1507",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/nwaples/rardecode/v2",
+      "version": "v2.4.6",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/nwaples/rardecode/v2@v2.4.6",
+      "upstreamChecksum": "h1:ddDMXtry2leooYMOXn0F8RzCvt+9tfq6SpleiRRvS1o=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a853785796b4bd072bbc63afd3a510c8918198b4f778351b5a6ed71a3448f1e1",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/open-spaced-repetition/go-fsrs/v3",
+      "version": "v3.3.1",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/open-spaced-repetition/go-fsrs/v3@v3.3.1",
+      "upstreamChecksum": "h1:zKBIfL5ZmbJfSe4nXABkazrSw7BQufi5ghXTZWXsvq8=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2ec9e6e61ed82af824583c0f91c6103948ed527b727281bc9f51de46780ee4d7",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/shopspring/decimal",
+      "version": "v1.4.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/shopspring/decimal@v1.4.0",
+      "upstreamChecksum": "h1:bxl37RwXBklmTi0C79JfXCEBD1cqqHt0bbgBAGFp81k=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b92ba0f6ee02f2309628bfdadb123668a17c016e475ba477b857d33470d9d625",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/skip2/go-qrcode",
+      "version": "v0.0.0-20200617195104-da1b6568686e",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/skip2/go-qrcode@v0.0.0-20200617195104-da1b6568686e",
+      "upstreamChecksum": "h1:MRM5ITcdelLK2j1vwZ3Je0FKVCfqOLp5zO6trqMLYs0=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "4cdab772de606bdf53e174b2f5d6a2c398156380ca1f763122198cece531d02c",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/yuin/goldmark",
+      "version": "v1.8.7",
+      "role": "direct",
+      "source": "https://pkg.go.dev/github.com/yuin/goldmark@v1.8.7",
+      "upstreamChecksum": "h1:XT/tNqCIbabh0ln675w4x3dv04kQBKi8NwYqi9IJaxI=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c1d6f653c38c80294dc7994647ba0dcc508ce64a86996303c804efa2f7982bff",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/crypto",
+      "version": "v0.61.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/crypto@v0.61.0",
+      "upstreamChecksum": "h1:+NM0C+V6ik1W6g+IfnOCluS/oMe9xRcsUPWL5QRmLqU=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/image",
+      "version": "v0.49.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/image@v0.49.0",
+      "upstreamChecksum": "h1:Qtqdy1fMtVp/Lg1555q6Xv/m6KmImY62ehi5b+qsbxI=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/net",
+      "version": "v0.65.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/net@v0.65.0",
+      "upstreamChecksum": "h1:NiZK95UyWpPSIeZVsl5H2z+a8qIkbdgqW0FklA2Bpmw=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/sync",
+      "version": "v0.25.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/sync@v0.25.0",
+      "upstreamChecksum": "h1:dJnifr0nMV8/SBnBvdo4eSGGnrc3O4FFx6IqvtLcmRs=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/sys",
+      "version": "v0.51.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/sys@v0.51.0",
+      "upstreamChecksum": "h1:GiQbI5SIsPK6ijvHbEJTccHfVpu1NeUOzk2I0ojkU/s=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/term",
+      "version": "v0.49.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/term@v0.49.0",
+      "upstreamChecksum": "h1:oW3KVlANijdXEC55bgoaNdUeP5RwPj3Wlfc+I41q3+U=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "golang.org/x/text",
+      "version": "v0.45.0",
+      "role": "direct",
+      "source": "https://pkg.go.dev/golang.org/x/text@v0.45.0",
+      "upstreamChecksum": "h1:cld7bVBlRl50y3P0xk8sJHwwJGrV9w1Nl2dBJV9SHvs=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "911f8f5782931320f5b8d1160a76365b83aea6447ee6c04fa6d5591467db9dad",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "96f408bfae65bf137fc2525d3ecb030271c50c1e90799f87abf8846d8dd505cc",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/fxamacker/cbor/v2",
+      "version": "v2.9.4",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/fxamacker/cbor/v2@v2.9.4",
+      "upstreamChecksum": "h1:xwjVlxEMR3S605oUlgBjKLTTeGFciYPGYCtF/35LKGo=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "78cad457d5ea7318230f3d969d4cdf29cef45524a1fc8ca3a97646da1ad7a841",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/go-viper/mapstructure/v2",
+      "version": "v2.5.0",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/go-viper/mapstructure/v2@v2.5.0",
+      "upstreamChecksum": "h1:vM5IJoUAy3d7zRSVtIwQgBj7BiWtMPfmPEgAXnvj1Ro=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "22adc4abdece712a737573672f082fd61ac2b21df878efb87ffcff4354a07f26",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/go-webauthn/x",
+      "version": "v0.3.1",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/go-webauthn/x@v0.3.1",
+      "upstreamChecksum": "h1:1ff37z3XfmTTomkhlURgGizLIDyOvPgTt2t9nlzKLRo=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3b6f3112ab7231f5b47b7c6c2c626d0ed0622b787b508e732d2cecc4e448a463",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/golang-jwt/jwt/v5",
+      "version": "v5.3.1",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/golang-jwt/jwt/v5@v5.3.1",
+      "upstreamChecksum": "h1:kYf81DTWFe7t+1VvL7eS+jKFVWaUnK9cB1qbwn63YCY=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fe26ca41577b9b2b4448050a24b25e5753af66b5d5945d5d36094e7790bfcb2f",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/google/go-tpm",
+      "version": "v0.9.8",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/google/go-tpm@v0.9.8",
+      "upstreamChecksum": "h1:slArAR9Ft+1ybZu0lBwpSmpwhRXaa85hWtMinMyRAWo=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/google/uuid@v1.6.0",
+      "upstreamChecksum": "h1:NIvaJDMOsjHA8n1jAhLSgzrAzy1Hgr+hNrb57e+94F0=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0a8d61ed3cbfd5312326e8126c31ce9c627a283adc99131b56896d29ada04b2d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/jackc/pgpassfile",
+      "version": "v1.0.0",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/jackc/pgpassfile@v1.0.0",
+      "upstreamChecksum": "h1:/6Hmqy13Ss2zCq62VdNG8tM1wchn8zjSGOBJ6icpsIM=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "adb1663fda031df8f4344aa68f299fd87d80353e31339406742ded21dae65702",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/jackc/pgservicefile",
+      "version": "v0.0.0-20240606120523-5a60cdf6a761",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/jackc/pgservicefile@v0.0.0-20240606120523-5a60cdf6a761",
+      "upstreamChecksum": "h1:iCEnooe7UlwOQYpKFhBabPMi4aNAfoODPEFNiAnClxo=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fc505773403fe869ed64cc2235cdd13988a427bb7e3a7e7004a3f4b27420f8fc",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/jackc/puddle/v2",
+      "version": "v2.2.3",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/jackc/puddle/v2@v2.2.3",
+      "upstreamChecksum": "h1:f8HoREISb3l5eO9coPgK7U3hKLhWGokOFVcThl5jrao=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2d50e98a4900b4d6457a38d39c1432fdc156fc2f7b365f2e33ec9344acbb0057",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/philhofer/fwd",
+      "version": "v1.2.0",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/philhofer/fwd@v1.2.0",
+      "upstreamChecksum": "h1:e6DnBTl7vGY+Gz322/ASL4Gyp1FspeMvx1RNDoToZuM=",
+      "notices": [
+        {
+          "file": "LICENSE.md",
+          "sha256": "430da36bd967b28fc662f05e9245306da10941e93911052114a20ef10e4410f8",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/teambition/rrule-go",
+      "version": "v1.8.2",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/teambition/rrule-go@v1.8.2",
+      "upstreamChecksum": "h1:lIjpjvWTj9fFUZCmuoVDrKVOtdiyzbzc93qTmRVe/J8=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2c5aa8001e37c2ba4488e1c809772c9372623f2eaa0605b9abd8863cf7a3470f",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/tinylib/msgp",
+      "version": "v1.6.4",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/tinylib/msgp@v1.6.4",
+      "upstreamChecksum": "h1:mOwYbyYDLPj35mkA2BjjYejgJk9BuHxDdvRnb6v2ZcQ=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "17df22e31ef6a84f70909eed5185f41443a03dd05b14e8dec319d5c2bd7d7b3b",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "go",
+      "name": "github.com/x448/float16",
+      "version": "v0.8.4",
+      "role": "indirect",
+      "source": "https://pkg.go.dev/github.com/x448/float16@v0.8.4",
+      "upstreamChecksum": "h1:qLwI1I70+NjRFUR3zs1JPUCgaCXSh3SW62uAKT1mSBM=",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a555f1194fdac34da70fb416968f7e2217b02352c26c1eac2fa45fcb4290ae8d",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "flutter-sdk",
+      "name": "Flutter",
+      "version": "3.47.5",
+      "role": "toolchain",
+      "source": "https://github.com/flutter/flutter/tree/3.47.5",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "dart-sdk",
+      "name": "Dart",
+      "version": "3.13.4",
+      "role": "toolchain",
+      "source": "https://dart.dev/",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2cfa3ee8e7512e6d44c854b986510810fadc815f93f890373b3a81c1b6ccd256",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "android_file_picker",
+      "version": "2.4.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/android_file_picker/versions/2.4.1",
+      "upstreamChecksum": "f7f2815a7da15596137b59ab398475d03d3f85f498b505432dce09fce0a942da",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "archive",
+      "version": "4.7.1",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/archive/versions/4.7.1",
+      "upstreamChecksum": "2fda90592c0afd219c5e285618a98da835cd10df38372666093d25dfe457a2d0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "32f97d332eae7453ec4079858e6f1d74be85beeb6d3881068b47d02a379cccea",
+          "textHint": "MIT family"
+        },
+        {
+          "file": "LICENSE-other.md",
+          "sha256": "e508dc768958446e88c693a20889d4a079268bf634589b5999e3776d88fd9817",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "args",
+      "version": "2.7.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/args/versions/2.7.0",
+      "upstreamChecksum": "d0481093c50b1da8910eb0bb301626d4d8eb7284aa739614d2b394ee09e3ea04",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "async",
+      "version": "2.13.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/async/versions/2.13.1",
+      "upstreamChecksum": "e2eb0491ba5ddb6177742d2da23904574082139b07c1e33b8503b9f46f3e1a37",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "audio_service",
+      "version": "0.18.19",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/audio_service/versions/0.18.19",
+      "upstreamChecksum": "95f3267f3449eb5cf71c8fcf1d556f57af1e898e2dc5815fb168d1843653edb7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9cad5d44e82dccb45ceb822e16932e3a127db1960dc68b0e49a33ba7ab62477f",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "audio_service_platform_interface",
+      "version": "0.1.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/audio_service_platform_interface/versions/0.1.3",
+      "upstreamChecksum": "6283782851f6c8b501b60904a32fc7199dc631172da0629d7301e66f672ab777",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "160f8768e3bbab986314ac5cc28043bd49c131809c63b34ddc1c4511500aac84",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "audio_service_web",
+      "version": "0.1.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/audio_service_web/versions/0.1.4",
+      "upstreamChecksum": "b8ea9243201ee53383157fbccf13d5d2a866b5dda922ec19d866d1d5d70424df",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ec9b14bdd5e74617c4c51770cb9df4cea156a82e05867df7ae36049f252f31a9",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "audio_session",
+      "version": "0.2.4",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/audio_session/versions/0.2.4",
+      "upstreamChecksum": "f9e7711a0e24ca8b40f5d7ac374c3c6e55016f3157912badd18199cdbbca5c4d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "boolean_selector",
+      "version": "2.1.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/boolean_selector/versions/2.1.2",
+      "upstreamChecksum": "8aab1771e1243a5063b8b0ff68042d67334e3feab9e95b9490f9a6ebf73b42ea",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "characters",
+      "version": "1.4.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/characters/versions/1.4.1",
+      "upstreamChecksum": "faf38497bda5ead2a8c7615f4f7939df04333478bf32e4173fcb06d428b5716b",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "cli_util",
+      "version": "0.6.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/cli_util/versions/0.6.2",
+      "upstreamChecksum": "d074d976edc0137e8730a064b22c8e5ea25c7ef7dde32bd94ab736934fb815f5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "clock",
+      "version": "1.1.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/clock/versions/1.1.3",
+      "upstreamChecksum": "e51d50bca3217c9a9fa2b41a30e4a38971133f5f9ec7a3d57bae095007f1d28e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "code_assets",
+      "version": "1.2.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/code_assets/versions/1.2.1",
+      "upstreamChecksum": "bf394f466ba9205f1812a0433b392d6af280f155f56651eda7c18cc32ed493b8",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "collection",
+      "version": "1.19.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/collection/versions/1.19.1",
+      "upstreamChecksum": "2f5709ae4d3d59dd8f7cd309b4e023046b57d8a6c82130785d2b0e5868084e76",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "connectivity_plus",
+      "version": "7.3.2",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/connectivity_plus/versions/7.3.2",
+      "upstreamChecksum": "d7749fd36d8b404a4935612b94eca7c3ce3705377ab678e24ff2a4301436f741",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "connectivity_plus_platform_interface",
+      "version": "2.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/connectivity_plus_platform_interface/versions/2.1.0",
+      "upstreamChecksum": "3c09627c536d22fd24691a905cdd8b14520de69da52c7a97499c8be5284a32ed",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1f17ed03a3106daaf13e9d70869cb0735481ae553f029d08787b06380a64bc98",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "cross_file",
+      "version": "0.3.5+5",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/cross_file/versions/0.3.5+5",
+      "upstreamChecksum": "f141ea4f277af142a0356955707f6556f37b03947d39d55585981a06ca437bd6",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "crypto",
+      "version": "3.0.8",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/crypto/versions/3.0.8",
+      "upstreamChecksum": "e3626ae6270383c9e3a549f34c9e4cd26c09ae6a9adaab2bf4737a00340efdc4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "cryptography",
+      "version": "2.9.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/cryptography/versions/2.9.0",
+      "upstreamChecksum": "3eda3029d34ec9095a27a198ac9785630fe525c0eb6a49f3d575272f8e792ef0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "59899c6091b540582ed617e8eeaac4919dc985ccfc35459ee9752b699be5205b",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "csslib",
+      "version": "1.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/csslib/versions/1.0.2",
+      "upstreamChecksum": "09bad715f418841f976c77db72d5398dc1253c21fb9c0c7f0b0b985860b2d58e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "cupertino_ui",
+      "version": "1.1.8",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/cupertino_ui/versions/1.1.8",
+      "upstreamChecksum": "97e193a476a8aae209594f9378dfffe4912ab9a4fe9616a8caacdcb788a8133f",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "dbus",
+      "version": "0.8.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/dbus/versions/0.8.1",
+      "upstreamChecksum": "fe6b46eae35441227e9e750656d06a4f40c230fe96e4390da7d7ebc69a60f0b3",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "textHint": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "fake_async",
+      "version": "1.3.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/fake_async/versions/1.3.3",
+      "upstreamChecksum": "5368f224a74523e8d2e7399ea1638b37aecfca824a3cc4dfdf77bf1fa905ac44",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "ffi",
+      "version": "2.2.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/ffi/versions/2.2.0",
+      "upstreamChecksum": "6d7fd89431262d8f3125e81b50d3847a091d846eafcd4fdb88dd06f36d705a45",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "ffi_leak_tracker",
+      "version": "0.1.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/ffi_leak_tracker/versions/0.1.2",
+      "upstreamChecksum": "4093d4ef9ca06ffe2786e73bfb25e22aa92112b9bb4ec941f11e3e6b61489a97",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "332f290333e64ed007b4f59aeeebd8fd3ceaadfbfa226a6cf2a3ab1583281624",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "file",
+      "version": "7.0.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/file/versions/7.0.1",
+      "upstreamChecksum": "a3b4f84adafef897088c160faf7dfffb7696046cb13ae90b508c2cbc95d3b8d4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "f6df86b1412172537273e8e80ee2fb8a66aa7307ce0b39ea5ddab47ca41b8c49",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "file_picker",
+      "version": "13.6.3",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/file_picker/versions/13.6.3",
+      "upstreamChecksum": "97854995ab7735490bb57036332a65f035810141d370676ddec816fd361b2e38",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "6278994817bd65fa32404e53c3a62a09d824d3f9a71f7fadcaca3e4f02641d66",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "file_picker_darwin",
+      "version": "2.7.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/file_picker_darwin/versions/2.7.1",
+      "upstreamChecksum": "aaba39cfab1d393faeb2ab1dd7acbf5e7e0ec72d5dda536fced126a3a34a4e18",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "file_picker_linux",
+      "version": "2.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/file_picker_linux/versions/2.1.0",
+      "upstreamChecksum": "bb50ad23ba926b90b572705a7d13e1db4d84261e841d09d72218a749b292b678",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "file_picker_platform_interface",
+      "version": "4.5.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/file_picker_platform_interface/versions/4.5.0",
+      "upstreamChecksum": "9d94eb4c82bb1cc49a986fe8c463f320c65b429c0b47caa1d3e857645babb8d4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "file_picker_web",
+      "version": "4.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/file_picker_web/versions/4.4.0",
+      "upstreamChecksum": "8a1ed3d12401f10ec42a91a568b30207e7937a5a116956b83ba9301344c6da59",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "fixnum",
+      "version": "1.1.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/fixnum/versions/1.1.1",
+      "upstreamChecksum": "b6dc7065e46c974bc7c5f143080a6764ec7a4be6da1285ececdc37be96de53be",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "flutter",
+      "name": "flutter",
+      "version": "3.47.5",
+      "role": "direct main",
+      "source": "https://github.com/flutter/flutter/tree/3.47.5",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_cache_manager",
+      "version": "3.6.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_cache_manager/versions/3.6.0",
+      "upstreamChecksum": "d2be040b4d61122ad05b9d27c3f916d1e8cc9b22d04be9fcc58c52c4b80a3677",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c18c2b23af83fdb3dc1c857b1df7561f7807fc3667a01d9475878733258d840e",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_lints",
+      "version": "6.0.0",
+      "role": "direct dev",
+      "source": "https://pub.dev/packages/flutter_lints/versions/6.0.0",
+      "upstreamChecksum": "3105dc8492f6183fb076ccf1f351ac3d60564bff92e20bfc4af9cc1651f4e7e1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "flutter",
+      "name": "flutter_localizations",
+      "version": "3.47.5",
+      "role": "direct main",
+      "source": "https://github.com/flutter/flutter/tree/3.47.5",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_markdown_plus",
+      "version": "1.1.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/flutter_markdown_plus/versions/1.1.0",
+      "upstreamChecksum": "9c5b93d76d087b8f5f56313517d35d9e5e4b77ef6ea15201787f93ef39e45fcb",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_math_fork",
+      "version": "0.7.4",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/flutter_math_fork/versions/0.7.4",
+      "upstreamChecksum": "6d5f2f1aa57ae539ffb0a04bb39d2da67af74601d685a161aff7ce5bda5fa407",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "58d1e17ffe5109a7ae296caafcadfdbe6a7d176f0bc4ab01e12a689b0499d8bd",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_plugin_android_lifecycle",
+      "version": "2.0.35",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_plugin_android_lifecycle/versions/2.0.35",
+      "upstreamChecksum": "3854fe5e3bff0b113c658f260b90c95dea17c92db0f2addeac2e343dd9969785",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_secure_storage",
+      "version": "11.2.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/flutter_secure_storage/versions/11.2.0",
+      "upstreamChecksum": "d4e1fb6b2cb524868929e78dc0282fa000554b22060fb53789dc481c9fc95bb8",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_secure_storage_darwin",
+      "version": "0.4.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_secure_storage_darwin/versions/0.4.3",
+      "upstreamChecksum": "a031ceac9b070e62ef183cd7f7d1a8798ebde402d5049f0fe6eb3a51bd797a21",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3754c516086c62307896512b68024837bee5d2bea42a55cfd03f7448b92b06c8",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_secure_storage_linux",
+      "version": "3.0.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_secure_storage_linux/versions/3.0.3",
+      "upstreamChecksum": "caa75bd78f017422912e3a904933113b2428eb79f981ac37acd2dd2a700458ea",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_secure_storage_platform_interface",
+      "version": "2.1.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_secure_storage_platform_interface/versions/2.1.1",
+      "upstreamChecksum": "64951127f001f546891c86f414972bf49ef2c4c8a4c92c65f5790cc0c9100045",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_secure_storage_web",
+      "version": "2.1.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_secure_storage_web/versions/2.1.1",
+      "upstreamChecksum": "073a62b3aeb866ab4ce795f960413948e51e5a42a9b0c8333b6daf5bb3208a1c",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_secure_storage_windows",
+      "version": "4.2.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/flutter_secure_storage_windows/versions/4.2.2",
+      "upstreamChecksum": "471951813a97006d899db4948acc654a4f28c440083ea08178935ce20b173ec1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "55dafb084270616f95b9bea53654adda8bdcad95c022a83c4cf8769073f829fa",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "flutter_svg",
+      "version": "2.6.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/flutter_svg/versions/2.6.0",
+      "upstreamChecksum": "3122d9b4bca546250b635096913d35a5e7ffd646a71fc31f83460a74d6132ac8",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dc54ae36c905edfbf3c6678ee34d8da5989d7ccc7b993857a9d89db06a67eb18",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "flutter",
+      "name": "flutter_test",
+      "version": "3.47.5",
+      "role": "direct dev",
+      "source": "https://github.com/flutter/flutter/tree/3.47.5",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "flutter",
+      "name": "flutter_web_plugins",
+      "version": "3.47.5",
+      "role": "transitive",
+      "source": "https://github.com/flutter/flutter/tree/3.47.5",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "a598db94b6290ffbe10b5ecf911057b6a943351c727fdda9e5f2891d68700a20",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "glob",
+      "version": "2.2.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/glob/versions/2.2.0",
+      "upstreamChecksum": "218aeb56050c714f62a3182775320dfa04602b55074873e24e31bbd39bda96fb",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_cloud",
+      "version": "0.5.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/google_cloud/versions/0.5.0",
+      "upstreamChecksum": "b385e20726ef5315d302c5933bfb728103116c5be2d3d17094b01a82da538c1f",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b1d2870f1a00e4d7f56576e5f0870cba109e041f8af66866cf5b499478e654e7",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_identity_services_web",
+      "version": "0.3.3+1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/google_identity_services_web/versions/0.3.3+1",
+      "upstreamChecksum": "5d187c46dc59e02646e10fe82665fc3884a9b71bc1c90c2b8b749316d33ee454",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_sign_in",
+      "version": "7.2.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/google_sign_in/versions/7.2.0",
+      "upstreamChecksum": "521031b65853b4409b8213c0387d57edaad7e2a949ce6dea0d8b2afc9cb29763",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_sign_in_android",
+      "version": "7.2.20",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/google_sign_in_android/versions/7.2.20",
+      "upstreamChecksum": "a67815e872aaaccfca83fea047c3c930d9ba0ba4aade9aaf8dfd41960a63673d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_sign_in_ios",
+      "version": "6.4.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/google_sign_in_ios/versions/6.4.1",
+      "upstreamChecksum": "89d9ad2cf80c7fdaaa0a0a6b6980cea48655fdaa45f8ee1da009f9f2db457a2e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_sign_in_platform_interface",
+      "version": "3.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/google_sign_in_platform_interface/versions/3.1.0",
+      "upstreamChecksum": "7f59208c42b415a3cca203571128d6f84f885fead2d5b53eb65a9e27f2965bb5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "google_sign_in_web",
+      "version": "1.1.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/google_sign_in_web/versions/1.1.3",
+      "upstreamChecksum": "d473003eeca892f96a01a64fc803378be765071cb0c265ee872c7f8683245d14",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "googleapis_auth",
+      "version": "2.4.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/googleapis_auth/versions/2.4.0",
+      "upstreamChecksum": "2456534364fe2be73edb694a550daed1d29e9b88ebba2dae05e196c96db1e691",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "hooks",
+      "version": "2.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/hooks/versions/2.0.2",
+      "upstreamChecksum": "9a62a50b50b769a737bc0a8ff381f333529df3ab746b2f6b02e83760231455ba",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "21ae23b0b9ff67a2dc75ab085d1e8db8ac548c5faf370af17f28dd2ef3b52b7b",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "html",
+      "version": "0.15.8",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/html/versions/0.15.8",
+      "upstreamChecksum": "14b94413ed6af755e3df5780fb148bb3280e2062fbe68864a9b7ca5f88bc89c8",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "16a39991619e92f18680932da2a9199fdf7d95df3ecaedc52ea06218aabafd6f",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "http",
+      "version": "1.7.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/http/versions/1.7.0",
+      "upstreamChecksum": "79f17b885a65319586e991fd2a5adaf1cb5d42e2a5c284ed9eb214fb7fa0346c",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "http_parser",
+      "version": "4.1.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/http_parser/versions/4.1.3",
+      "upstreamChecksum": "4cd9cbf928bc9317e66a752acb5a2bc04b35a69d3297526d6e754eca29b672be",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "image",
+      "version": "4.13.1",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/image/versions/4.13.1",
+      "upstreamChecksum": "bc13f61f0f5cb77936e78ae5dae3800f442718dac5d2bc4654f03c239230ed0c",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "32e9713c6b00ce3b12c3e808d02acbcc2d5fea4724c6e89d82add72b005576b4",
+          "textHint": "MIT family"
+        },
+        {
+          "file": "LICENSE-other.md",
+          "sha256": "05cf9aa37c4c6c5350ef0d8e96be14cff22cef761aaf889cd5bf2cbae55b3a69",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "intl",
+      "version": "0.20.3",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/intl/versions/0.20.3",
+      "upstreamChecksum": "1ca20c894b1717686a2319b8548763d812bc0aabdac580420a44c5178c57a867",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "7e124af6a556f045cb3a20cafbdaa31602ac2c82cbcb3c3b15faaaf514b06028",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "5eb258078d275a51cae5dc4b4bed2743f86487905c442ae53fa918431ad23326",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "jni",
+      "version": "1.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/jni/versions/1.1.0",
+      "upstreamChecksum": "6b9ca0602fef0230e83149afbe3f9f8227e94f2bbe84a1da4f14d699742f402d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "jni_flutter",
+      "version": "1.0.4+1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/jni_flutter/versions/1.0.4+1",
+      "upstreamChecksum": "0dd33d67797560f66e961a6053882d4df54bd345bf063b8fe7ea133f7ad8b191",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b1fcb475d67817411f335ac92872507011e574c4cb29cfdaaf7707b75641932c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "jni_util",
+      "version": "1.0.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/jni_util/versions/1.0.0",
+      "upstreamChecksum": "1ba86da04a5f2bf18fde2edb235587e70c5b0fc5bd4ba955f46b00942c3fc35f",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b1fcb475d67817411f335ac92872507011e574c4cb29cfdaaf7707b75641932c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "js",
+      "version": "0.7.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/js/versions/0.7.2",
+      "upstreamChecksum": "53385261521cc4a0c4658fd0ad07a7d14591cf8fc33abbceae306ddb974888dc",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "efa4eaf6fdec22a36a61395ea70843db9ae815760bf663e068012c92b93c0184",
+          "textHint": "BSD family"
+        },
+        {
+          "file": "PATENTS",
+          "sha256": "5eb258078d275a51cae5dc4b4bed2743f86487905c442ae53fa918431ad23326",
+          "textHint": "Additional patent terms"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "just_audio",
+      "version": "0.10.6",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/just_audio/versions/0.10.6",
+      "upstreamChecksum": "e60aa97b233ddea025e13dfac59195207f528fa5e9e4a4a49a8c0766701e5fe6",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "63ce4443e916b27424700d7fe970003add9f54944daf732f2dbcc1d8caf1bbad",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "just_audio_media_kit",
+      "version": "2.1.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/just_audio_media_kit/versions/2.1.0",
+      "upstreamChecksum": "f3cf04c3a50339709e87e90b4e841eef4364ab4be2bdbac0c54cc48679f84d23",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "6b0382b16279f26ff69014300541967a356a666eb0b91b422f6862f6b7dad17e",
+          "textHint": "Unlicense"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "just_audio_platform_interface",
+      "version": "4.6.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/just_audio_platform_interface/versions/4.6.0",
+      "upstreamChecksum": "2532c8d6702528824445921c5ff10548b518b13f808c2e34c2fd54793b999a6a",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "just_audio_web",
+      "version": "0.4.16",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/just_audio_web/versions/0.4.16",
+      "upstreamChecksum": "6ba8a2a7e87d57d32f0f7b42856ade3d6a9fbe0f1a11fabae0a4f00bb73f0663",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2568490c678ba27cc8a405238637c4ba76adc632232f05dc1c36cbf59381dba4",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "leak_tracker",
+      "version": "11.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/leak_tracker/versions/11.0.2",
+      "upstreamChecksum": "33e2e26bdd85a0112ec15400c8cbffea70d0f9c3407491f672a2fad47915e2de",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "leak_tracker_flutter_testing",
+      "version": "3.0.10",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/leak_tracker_flutter_testing/versions/3.0.10",
+      "upstreamChecksum": "1dbc140bb5a23c75ea9c4811222756104fbcd1a27173f0c34ca01e16bea473c1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "leak_tracker_testing",
+      "version": "3.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/leak_tracker_testing/versions/3.0.2",
+      "upstreamChecksum": "8d5a2d49f4a66b49744b23b018848400d23e54caf9463f4eb20df3eb8acb2eb1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "08a004aa8956c3cf3b24f7f69c966247233953e18e6afaa61191ea47b7eb70f6",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "lints",
+      "version": "6.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/lints/versions/6.1.0",
+      "upstreamChecksum": "12f842a479589fea194fe5c5a3095abc7be0c1f2ddfa9a0e76aed1dbd26a87df",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "421fe78c3b5df297f8b4ab2c74f2450a274ee6d245a113091f6b9f90570af193",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "local_auth",
+      "version": "3.0.4",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/local_auth/versions/3.0.4",
+      "upstreamChecksum": "7086d17207bf055ffeccaa2877683507b9a240556aed26993a35461f233bb5fe",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "local_auth_android",
+      "version": "2.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/local_auth_android/versions/2.4.0",
+      "upstreamChecksum": "97696b6cf84fcb9fad8ad6bf590b368f7972d11ed0aef6ed6bca2dfbe349ef7e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "local_auth_darwin",
+      "version": "2.2.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/local_auth_darwin/versions/2.2.0",
+      "upstreamChecksum": "58dc116b40ffe4a414c78b76b65da571c6d640d7f7d72281033248927c172527",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "local_auth_platform_interface",
+      "version": "1.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/local_auth_platform_interface/versions/1.1.0",
+      "upstreamChecksum": "f98b8e388588583d3f781f6806e4f4c9f9e189d898d27f0c249b93a1973dd122",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "local_auth_windows",
+      "version": "2.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/local_auth_windows/versions/2.0.2",
+      "upstreamChecksum": "d72b8a441e5e6a679902f87c51529fcce65f442d77598484cf35454c3d733eda",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "logging",
+      "version": "1.3.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/logging/versions/1.3.0",
+      "upstreamChecksum": "c8245ada5f1717ed44271ed1c26b8ce85ca3228fd2ffdb75468ab01979309d61",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "dfb09c74e29386cd3e2719f32d4995d59526179753931d31840757c77fbf2791",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "markdown",
+      "version": "7.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/markdown/versions/7.4.0",
+      "upstreamChecksum": "da4d5fb01371422ff394014df98687f37f6c1378ee7bbee858050bd3edb222f5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0aa335b5e036b9efbb35ad7a35835cd32e4eb656c08bfe040550a9f6fa84fcc7",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "matcher",
+      "version": "0.12.20",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/matcher/versions/0.12.20",
+      "upstreamChecksum": "31bd099b47c10cd1aeb55146a2d46ce0277630ecef3f7dae54ad7873f36696cd",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "material_color_utilities",
+      "version": "0.13.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/material_color_utilities/versions/0.13.0",
+      "upstreamChecksum": "9c337007e82b1889149c82ed242ed1cb24a66044e30979c44912381e9be4c48b",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d103f246ef4c18dab8af0c1dcf6a8af884e5cff554da7261a48ac43c17d98f2e",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "material_ui",
+      "version": "1.14.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/material_ui/versions/1.14.0",
+      "upstreamChecksum": "78e38fa3f51c5210da9f4880a5ced6104286d03bec9852bc36339f204e80c626",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "media_kit",
+      "version": "1.2.6",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/media_kit/versions/1.2.6",
+      "upstreamChecksum": "ae9e79597500c7ad6083a3c7b7b7544ddabfceacce7ae5c9709b0ec16a5d6643",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2e3000f38718f050869d57540c288c661a446f64df1ba4ea4764df552b04a331",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "media_kit_libs_windows_video",
+      "version": "1.0.11",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/media_kit_libs_windows_video/versions/1.0.11",
+      "upstreamChecksum": "dff76da2778729ab650229e6b4ec6ec111eb5151431002cbd7ea304ff1f112ab",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2e3000f38718f050869d57540c288c661a446f64df1ba4ea4764df552b04a331",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "media_kit_video",
+      "version": "2.0.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/media_kit_video/versions/2.0.1",
+      "upstreamChecksum": "afaa509e7b7e0bf247557a3a740cde903a52c34ace9810f94500e127bd7b043d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2e3000f38718f050869d57540c288c661a446f64df1ba4ea4764df552b04a331",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "meta",
+      "version": "1.18.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/meta/versions/1.18.3",
+      "upstreamChecksum": "c82594181e3312f3d0695fc95aaaf7758d75b8d4ae2bbecf223b9fd5109a059d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b71519245009a3b8f126196a5408ec031e216e8e0d985085958c6543f82a8a2a",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "native_toolchain_c",
+      "version": "0.19.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/native_toolchain_c/versions/0.19.2",
+      "upstreamChecksum": "f9c168717100ae6d9fee9ffb0be379bf1f8b26b0f6bcbd4fdddcd931993a6a72",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "aa81abb1ac43e40d2f5a606385edd37e974a5858d4109f7f439dd43d964487a7",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "nested",
+      "version": "1.0.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/nested/versions/1.0.0",
+      "upstreamChecksum": "03bac4c528c64c95c722ec99280375a6f2fc708eec17c7b3f07253b626cd2a20",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "nm",
+      "version": "0.6.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/nm/versions/0.6.0",
+      "upstreamChecksum": "2ae480aa3379716b8bb58dfebb168e2919394c92b629efaaa0baaa5d140786e6",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+          "textHint": "MPL-2.0"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "objective_c",
+      "version": "9.5.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/objective_c/versions/9.5.0",
+      "upstreamChecksum": "b7fb95a6d9a4f009edd63dc5ac69f07420b23a16161c6dd8660290b59c602e8e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "package_config",
+      "version": "3.0.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/package_config/versions/3.0.0",
+      "upstreamChecksum": "ffcf4cf3d6c0b74ac43708d9f56625506e8a68aa935abe9d267a7330f320eb5d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0371d1da6a57fb791db29d29b95333429205f51f3cb2eb3a0c12d91838a38744",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "package_info_plus",
+      "version": "10.2.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/package_info_plus/versions/10.2.2",
+      "upstreamChecksum": "73ef2cd5c11a7548f9b7f6fc2a4f6113de2e64aa2a70de63feede95548822908",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "package_info_plus_platform_interface",
+      "version": "4.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/package_info_plus_platform_interface/versions/4.1.0",
+      "upstreamChecksum": "db762cb2f4f25ee60fb6359773861b0f199e00b90d237bd85a76a1e806b46ef4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3b38d48befd0af70b892e13d10c9e34679416c24a9277f962629951c64d71f4c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path",
+      "version": "1.9.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path/versions/1.9.1",
+      "upstreamChecksum": "75cca69d1490965be98c73ceaea117e8a04dd21217b37b292c9ddbec0d955bc5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_parsing",
+      "version": "1.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path_parsing/versions/1.1.0",
+      "upstreamChecksum": "883402936929eac138ee0a45da5b0f2c80f89913e6dc3bf77eb65b84b409c6ca",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "f4fc0fe1e273823b06540b3b948640ff81f3a5c5dc7088972eef662fe450ad77",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_provider",
+      "version": "2.1.6",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/path_provider/versions/2.1.6",
+      "upstreamChecksum": "a7f4874f987173da295a61c181b8ee71dab59b332a486b391babf26a1b884825",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_provider_android",
+      "version": "2.3.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path_provider_android/versions/2.3.1",
+      "upstreamChecksum": "69cbd515a62b94d32a7944f086b2f82b4ac40a1d45bebfc00813a430ab2dabcd",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_provider_foundation",
+      "version": "2.6.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path_provider_foundation/versions/2.6.0",
+      "upstreamChecksum": "2a376b7d6392d80cd3705782d2caa734ca4727776db0b6ec36ef3f1855197699",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_provider_linux",
+      "version": "2.2.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path_provider_linux/versions/2.2.2",
+      "upstreamChecksum": "58c2005f147315b11e9b4a7bc889cd5203e250cba8e3f012dae259b4972b5c16",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_provider_platform_interface",
+      "version": "2.1.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path_provider_platform_interface/versions/2.1.3",
+      "upstreamChecksum": "484838772624c3a4b94f1e44a3e19897fee738f2d5c4ce448443b0417f7c9dda",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "path_provider_windows",
+      "version": "2.3.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/path_provider_windows/versions/2.3.0",
+      "upstreamChecksum": "bd6f00dbd873bfb70d0761682da2b3a2c2fccc2b9e84c495821639601d81afe7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "pdfium_dart",
+      "version": "0.4.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/pdfium_dart/versions/0.4.3",
+      "upstreamChecksum": "7d09706ebac2acb4ad8e3ebf6030281a36be14f86ee2deaad9bd81d5c30d2e85",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "16f4c11b53a761752b6150fba4bfe9e6b99534be555611d56e09b763bca39273",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "pdfium_flutter",
+      "version": "0.4.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/pdfium_flutter/versions/0.4.3",
+      "upstreamChecksum": "98c310ea9bef76d4b08700784f3863098d3739c9ed340e99c61d448a25406d9c",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "16f4c11b53a761752b6150fba4bfe9e6b99534be555611d56e09b763bca39273",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "pdfrx",
+      "version": "3.0.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/pdfrx/versions/3.0.0",
+      "upstreamChecksum": "27ae6b9df86b6c0e091d00633acd699957a589bda9983cd5a74ddb47290fe9df",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3df1d6646461bed1374fd70548ffd9704087a8db5b3eb1a3f6fa5c186cb97aef",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "pdfrx_engine",
+      "version": "0.9.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/pdfrx_engine/versions/0.9.3",
+      "upstreamChecksum": "001090d220b2773747ce396f2bcda3d6ac9389d87f937ef12d64ed3a9e80e8b0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3df1d6646461bed1374fd70548ffd9704087a8db5b3eb1a3f6fa5c186cb97aef",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "petitparser",
+      "version": "7.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/petitparser/versions/7.0.2",
+      "upstreamChecksum": "91bd59303e9f769f108f8df05e371341b15d59e995e6806aefab827b58336675",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d2e8ffdbe89acbc10d5d1f2b03e7dbddf0a9f1742e809176682b62ef3d573b3e",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "pinenacl",
+      "version": "0.7.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/pinenacl/versions/0.7.0",
+      "upstreamChecksum": "75c313c8887b91e993e055740c865a25486db38e701aef9887a752a1ea2a19af",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "14cd126a80ee0e99ebd6e46ac5b8c7f929fecdcb1a01b8a0542552ea1f96589e",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "platform",
+      "version": "3.2.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/platform/versions/3.2.0",
+      "upstreamChecksum": "a36d119c13416516a7b5913fbe8af8531e11633d784c550b2125f76c758524ec",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "143839f62c9b7f88143ea9f688361c27050888acde7696b34e04414bd254fafc",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "plugin_platform_interface",
+      "version": "2.1.8",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/plugin_platform_interface/versions/2.1.8",
+      "upstreamChecksum": "4820fbfdb9478b1ebae27888254d445073732dae3d6ea81f0b7e06d5dedc3f02",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "posix",
+      "version": "6.5.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/posix/versions/6.5.4",
+      "upstreamChecksum": "613646d076944f3acc125830af935b48d4b8a57a388691547bbfd25b434f4d63",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "aaf6271abd048deb3125828613f1797b7556472de6c7acd7103bd43e9cb6a84b",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "provider",
+      "version": "6.1.6",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/provider/versions/6.1.6",
+      "upstreamChecksum": "5dbf77c164cf7730079b62deafe5b9c7f34a800fa2f6c50e60f4a3e5c0feee92",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "fccaeae95a39c93176de9321c734c90d8e36f465c48fcf278840844d8eab1af4",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "pub_semver",
+      "version": "2.2.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/pub_semver/versions/2.2.1",
+      "upstreamChecksum": "261236774e8b1d69cfc6b9eabbc96c40f25e7a2d6b171f3385d4f65d5734fb24",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "qr",
+      "version": "3.0.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/qr/versions/3.0.3",
+      "upstreamChecksum": "2c0189dca64a3ab08dda7acd7911c89af2374f08eb4eaded3e8ef4609f3b9c8b",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1d6c0bc8208cd835577eeb9195dc646f092728b62803abd60c404d984524abf7",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "qr_flutter",
+      "version": "4.1.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/qr_flutter/versions/4.1.0",
+      "upstreamChecksum": "5095f0fc6e3f71d08adef8feccc8cea4f12eec18a2e31c2e8d82cb6019f4b097",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1bc86cb2619634e54a97f88dd9c11fd99afcacd52c25bdf6f84c2700b4174203",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record",
+      "version": "7.2.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/record/versions/7.2.0",
+      "upstreamChecksum": "3bbb68002de8bb2fc7178b6c955254fa882e2fe4c33fa98db4b98dd662d8a1d6",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_android",
+      "version": "2.3.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_android/versions/2.3.0",
+      "upstreamChecksum": "68c8cb40628a460b2a8bdf746697bd798a71cca7b03b8dac20e752d50425900f",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_darwin",
+      "version": "2.0.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_darwin/versions/2.0.1",
+      "upstreamChecksum": "0ca6a91c80f0f676d8d5155b7870f7d6605b8be3b5ce3337ee8937ab03cf6393",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_linux",
+      "version": "2.2.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_linux/versions/2.2.0",
+      "upstreamChecksum": "a2c1680b908c899e8198ad46e553adbfba4d66fe41c1314705cf3afb888f8033",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_platform_interface",
+      "version": "2.2.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_platform_interface/versions/2.2.0",
+      "upstreamChecksum": "970b2a2c4ac4dc666adca8a41fefc3c4b0c62ef1dfc3c46ba5400def7155ac1a",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_use",
+      "version": "0.6.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_use/versions/0.6.0",
+      "upstreamChecksum": "2551bd8eecfe95d14ae75f6021ad0248be5c27f138c2ec12fcb52b500b3ba1ed",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1cda25a8de6880c5338de0b4a06ee89e8537c213eb1379c16a4c035bfd198b5c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_web",
+      "version": "2.2.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_web/versions/2.2.1",
+      "upstreamChecksum": "947a4f190d4e874ba66bbcdf41c55e7fbddc1192b84020e0fb7d8c1519b7c762",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "record_windows",
+      "version": "2.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/record_windows/versions/2.4.0",
+      "upstreamChecksum": "c708162ff3195e4b8898242410b66233a5081699f519226c4afe985d1eb877e0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "b0cbe4a6717dc8286d44792bd905fdc49f179b80af8d1543e4194e61766803a3",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "rxdart",
+      "version": "0.28.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/rxdart/versions/0.28.0",
+      "upstreamChecksum": "5c3004a4a8dbb94bd4bf5412a4def4acdaa12e12f269737a5751369e12d1a962",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "safe_local_storage",
+      "version": "2.0.8",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/safe_local_storage/versions/2.0.8",
+      "upstreamChecksum": "3cd690ddd02402b650d42c51151947ce7a7c876adf345b27d47349adcbd021bf",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d4cfdb498601b2872c7a09d06c62f92f5c751261bdb6fc4ce436940c7ccac78a",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx",
+      "version": "2.0.4",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/sherpa_onnx/versions/2.0.4",
+      "upstreamChecksum": "d890890e71eb3d3f32f40871df1b412e457bf82f1fd27094f7fdab0e285d8536",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_android_arm64",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_android_arm64/versions/2.0.4",
+      "upstreamChecksum": "8aab5f9db91711210e61eb059ac9f15d674101f595136a96aa07fc9feab84e92",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_android_armeabi",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_android_armeabi/versions/2.0.4",
+      "upstreamChecksum": "bd7750930cfa8248eae0249ef360b93e4ca59f1f783ebb08d11205078ea9f12c",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_android_x86",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_android_x86/versions/2.0.4",
+      "upstreamChecksum": "74559bcf881a3643e05c36043f48de6a329a3c061d1e1935c622129b019db3a0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_android_x86_64",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_android_x86_64/versions/2.0.4",
+      "upstreamChecksum": "9492bc2c14f1ad28bc338786371312ab852e0ddf9cea5f0bd21744f6d1dcca8e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_ios",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_ios/versions/2.0.4",
+      "upstreamChecksum": "80e6a595155acdcf12fa5027668b697979e97ae2b9cda05de640fa5b4e386a07",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_linux",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_linux/versions/2.0.4",
+      "upstreamChecksum": "7f35e104b32975f61bb29a812d97fba4544c3de9ea82eb0403ba10299eeabe49",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_macos",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_macos/versions/2.0.4",
+      "upstreamChecksum": "2ac069adc9a24f51c09d81b3fbb9dd0def250ee4d756f735b07cd8b31a97f5c7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_web",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_web/versions/2.0.4",
+      "upstreamChecksum": "428dfe500214efcdbac22cb449f1e77f52bd0907bedecba91fc2cb1a7a4196c5",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sherpa_onnx_windows",
+      "version": "2.0.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sherpa_onnx_windows/versions/2.0.4",
+      "upstreamChecksum": "775ce795b307bec27889e7776f4394fb3a89a11175e470e82be4c7aecf634683",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "textHint": "Apache family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "flutter",
+      "name": "sky_engine",
+      "version": "3.47.5",
+      "role": "transitive",
+      "source": "https://github.com/flutter/flutter/tree/3.47.5",
+      "upstreamChecksum": null,
+      "notices": [
+        {
+          "file": "license",
+          "sha256": "3c0040023a5789bf56d6bf41fd44f08b21758523d41f128fb7dd6beb398d1191",
+          "textHint": "Flutter engine aggregate"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "source_span",
+      "version": "1.10.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/source_span/versions/1.10.2",
+      "upstreamChecksum": "56a02f1f4cd1a2d96303c0144c93bd6d909eea6bee6bf5a0e0b685edbd4c47ab",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sqflite",
+      "version": "2.4.7",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sqflite/versions/2.4.7",
+      "upstreamChecksum": "311c7c29259ff1e8b7f56c5a4bce7095360d28b8a70e16a6c5bb2a3909ad51d7",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sqflite_android",
+      "version": "2.4.7",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sqflite_android/versions/2.4.7",
+      "upstreamChecksum": "d170983377e8fb34bb69c7c7390011a2925c9d830554cc65b359e9d1209a1b6f",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sqflite_common",
+      "version": "2.5.18+1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sqflite_common/versions/2.5.18+1",
+      "upstreamChecksum": "e0911e08f2acf12e55bbb411f8a79c2592fa8d27bbb5cd55163ecd80f7644162",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sqflite_darwin",
+      "version": "2.4.6",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sqflite_darwin/versions/2.4.6",
+      "upstreamChecksum": "6ef57df819b502e306d0b58ba6cb614952d294b825c003feba3c47764c20a825",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "sqflite_platform_interface",
+      "version": "2.4.4+1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/sqflite_platform_interface/versions/2.4.4+1",
+      "upstreamChecksum": "2d465ed58e4d7da95fddd92919ca1cd29cd19fe087b3165eac914bec6fe22437",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "c81f9454cf3107c116bc3c1fd22b7d751523a2b11e17cf90c0db3327d3c9e0da",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "stack_trace",
+      "version": "1.12.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/stack_trace/versions/1.12.2",
+      "upstreamChecksum": "277654b3034d17ac6f9f1cb5595db011b1d5d41e8806866db28e0abaa101c490",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff0b91d4f3c32b25cb6ec84985e8da89b0ba2a2b2f7eef353cda5e5423a20390",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "stream_channel",
+      "version": "2.1.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/stream_channel/versions/2.1.4",
+      "upstreamChecksum": "969e04c80b8bcdf826f8f16579c7b14d780458bd97f56d107d3950fdbeef059d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "string_scanner",
+      "version": "1.4.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/string_scanner/versions/1.4.1",
+      "upstreamChecksum": "921cd31725b72fe181906c6a94d987c78e3b98c2e205b397ea399d4054872b43",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "3c32b53167c7dae9190c38dab5dd9fe1789c53623ebc7d1babcb29914c5b3f16",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "synchronized",
+      "version": "3.6.1+3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/synchronized/versions/3.6.1+3",
+      "upstreamChecksum": "3a36b5dba31187941b52b68e13311f0d8c1b638b2864af50eaf2f91d249d072a",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "6d07c6bb60afb906049d507e19fcc4c6b59e35c0dd0f8a7302e87b3fb0576900",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "term_glyph",
+      "version": "1.2.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/term_glyph/versions/1.2.2",
+      "upstreamChecksum": "7f554798625ea768a7518313e58f83891c7f5024f88e46e7182a4558850a4b8e",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ea97a7558a7bd7cee4e2355f7529e3cbebb0dcbb546ddb9a90f10c9eb6b08da5",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "test_api",
+      "version": "0.7.12",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/test_api/versions/0.7.12",
+      "upstreamChecksum": "2a122cbe059f8b610d3a5415f42e255b6c17b1f21eee1d960f31080237fb4f11",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff1b9f0df9036c04be424b1e3ce12789bea880ad5ffc3a48e069ae2d40a087a4",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "timezone",
+      "version": "0.10.1",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/timezone/versions/0.10.1",
+      "upstreamChecksum": "dd14a3b83cfd7cb19e7888f1cbc20f258b8d71b54c06f79ac585f14093a287d1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d8f160d6dcdd4ec77522646d04c139d89d55910d6852792d2b441625763c012f",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "tuple",
+      "version": "2.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/tuple/versions/2.0.2",
+      "upstreamChecksum": "a97ce2013f240b2f3807bcbaf218765b6f301c3eff91092bcfa23a039e7dd151",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "9bc3a4d6be8548b2a59e7875f0ba53e7d2ad25e2feb652213ff05c2fd06f1c91",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "typed_data",
+      "version": "1.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/typed_data/versions/1.4.0",
+      "upstreamChecksum": "f9049c039ebfeb4cf7a7104a675823cd72dba8297f264b6637062516699fa006",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ff15faa32a2e638107b7789592b14426162a75ba620044ee2340a20ec6ce5e73",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "universal_platform",
+      "version": "1.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/universal_platform/versions/1.1.0",
+      "upstreamChecksum": "64e16458a0ea9b99260ceb5467a214c1f298d647c659af1bff6d3bf82536b1ec",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "cf11914e90878e688debf87209d60b94779f7ecac05adfbfb49d1cee479025c6",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "uri_parser",
+      "version": "3.0.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/uri_parser/versions/3.0.2",
+      "upstreamChecksum": "051c62e5f693de98ca9f130ee707f8916e2266945565926be3ff20659f7853ce",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2e3000f38718f050869d57540c288c661a446f64df1ba4ea4764df552b04a331",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher",
+      "version": "6.3.3",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/url_launcher/versions/6.3.3",
+      "upstreamChecksum": "e8cc955c97e06df9879140a1fe301f3d493f01b7c62dec7f46834be31d7e9fda",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_android",
+      "version": "6.3.35",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_android/versions/6.3.35",
+      "upstreamChecksum": "b8073b1e5173d63afe1a18985a75896d72f759d3bc1817eb1ae8d26e8527cceb",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_ios",
+      "version": "6.4.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_ios/versions/6.4.2",
+      "upstreamChecksum": "8faa1aab294f1ab4040b43660c887b0418d5fa4f0cffef76a484e6aa1092eb4a",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_linux",
+      "version": "3.2.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_linux/versions/3.2.3",
+      "upstreamChecksum": "10f86fef4c2c43563fa6c211ff9cf757adf4d3ab762c56bd430664a947d70cd0",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_macos",
+      "version": "3.2.6",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_macos/versions/3.2.6",
+      "upstreamChecksum": "5e835a3b869c2d70325349c81c5a45c28e20791265b67b2669da6b08c5cd5201",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_platform_interface",
+      "version": "2.3.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_platform_interface/versions/2.3.2",
+      "upstreamChecksum": "552f8a1e663569be95a8190206a38187b531910283c3e982193e4f2733f01029",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_web",
+      "version": "2.4.3",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_web/versions/2.4.3",
+      "upstreamChecksum": "85c81589622fbc87c1c683aaea164d3604a7777495a79d91e39ffcdec39ddb34",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "url_launcher_windows",
+      "version": "3.1.7",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/url_launcher_windows/versions/3.1.7",
+      "upstreamChecksum": "6c8c27735f7fe778dce3d6e534d3b480ca58ad82432514c9d8c43bf94290e665",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "uuid",
+      "version": "4.7.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/uuid/versions/4.7.0",
+      "upstreamChecksum": "83dbef912bd344d484f1fabbde8e38e83c81b1a78d77f15d22017325e12ba013",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "2656b23d5495d846ed19a6073c1d45b4dab26e9af306d28a81bb3a208f827e5b",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "vector_graphics",
+      "version": "1.3.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/vector_graphics/versions/1.3.2",
+      "upstreamChecksum": "51a00c9930636deb1c03e2ea7d47145fcc86e04a8824184f60596f4c94fd125a",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "vector_graphics_codec",
+      "version": "1.2.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/vector_graphics_codec/versions/1.2.0",
+      "upstreamChecksum": "023f3afd1b08d040406e7ccc324f5173c04762a59e374f29d04cef00a4940742",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "vector_graphics_compiler",
+      "version": "1.3.9",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/vector_graphics_compiler/versions/1.3.9",
+      "upstreamChecksum": "e0bf11fda98634712da8b3178e5d2ebee11193c6e774fac573052a3e096dc847",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "vector_math",
+      "version": "2.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/vector_math/versions/2.4.0",
+      "upstreamChecksum": "1d774bbdf6b72a0b12122fc1560c9c2d2a67db5a4a4cc2bd8a5c990ab20e3188",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player",
+      "version": "2.14.1",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/video_player/versions/2.14.1",
+      "upstreamChecksum": "07ae1e03f2d4c8e2e9a75ee678f90acbc4506d4458a9c628512d119a1eee5754",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_android",
+      "version": "2.13.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/video_player_android/versions/2.13.0",
+      "upstreamChecksum": "dbae03b7d74b30f2265f0d0c97849b26d2763811bbe6440b93ccd2281041c03a",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_avfoundation",
+      "version": "2.12.6",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/video_player_avfoundation/versions/2.12.6",
+      "upstreamChecksum": "0cfda676a6be169159cae63be46786d5cc1b13fbd69866246a254ce1349e444f",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_media_kit",
+      "version": "2.0.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/video_player_media_kit/versions/2.0.0",
+      "upstreamChecksum": "66c5f30e2700f4528154320e708f89f4a80075b2451bebc6fef73a15d63a3fca",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d71e17ed85e0fab91875651c7dc9ea87dc3f9e757e6a3f5cd24367c92c59e545",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_platform_interface",
+      "version": "6.9.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/video_player_platform_interface/versions/6.9.0",
+      "upstreamChecksum": "92c0fbabe20c788e71fd10d26cea998d0d253282e65d145aed0818731cf593ce",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "video_player_web",
+      "version": "2.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/video_player_web/versions/2.4.0",
+      "upstreamChecksum": "9f3c00be2ef9b76a95d94ac5119fb843dca6f2c69e6c9968f6f2b6c9e7afbdeb",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "vm_service",
+      "version": "15.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/vm_service/versions/15.4.0",
+      "upstreamChecksum": "89b11d62e1040ee681af3b4f1c97a803ecbf010c6e8b9c5896ee5b08c3bf7b78",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ad6a71997da90924b2cfb1fb47ec46537f70faf469efe016168794ae45ed6888",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "wakelock_plus",
+      "version": "1.8.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/wakelock_plus/versions/1.8.2",
+      "upstreamChecksum": "39a1d99085cf3190d41305bca05f0c0d77522f355f7f99bb648ee231192d9d68",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "ebff92b2e4105e903605f70bac0030c20b7a1d9d43fd73f8b8aed08ab070fcb9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "wakelock_plus_platform_interface",
+      "version": "1.7.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/wakelock_plus_platform_interface/versions/1.7.0",
+      "upstreamChecksum": "764c25504562abc8ac3406f5d175f126b276e6ba916c7c2675690b73368ca384",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "1a95201dd1f509289fbbf929f72be2a25fd73c799697e30f5e7782a9cabf5102",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "web",
+      "version": "1.1.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/web/versions/1.1.2",
+      "upstreamChecksum": "e119e82ac4795c7925103b7cf3768191f33941b99e7ccffbd6c645201d9f606b",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "aa913ff50d7542eb8cc35b9f48a80928ac6819ba9057f85d424655e3e8dc271c",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "webview_flutter",
+      "version": "4.14.1",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/webview_flutter/versions/4.14.1",
+      "upstreamChecksum": "d53e1ccf5516f25017e3c9d44c39034db352d20fa34fe200674270242c2c5111",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "webview_flutter_android",
+      "version": "4.14.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/webview_flutter_android/versions/4.14.1",
+      "upstreamChecksum": "4de8b3d1ff4ebe1bdb42e68a5e4f809194a3cb0117a8f495f590004f00da3964",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "7fcefafd580b82a90920d32c2365b4c59dfad934f0e1cf9a804def70443877ae",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "webview_flutter_platform_interface",
+      "version": "2.15.1",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/webview_flutter_platform_interface/versions/2.15.1",
+      "upstreamChecksum": "1221c1b12f5278791042f2ec2841743784cf25c5a644e23d6680e5d718824f04",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "webview_flutter_windows",
+      "version": "1.3.2",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/webview_flutter_windows/versions/1.3.2",
+      "upstreamChecksum": "d7250d1ec5f4f1754cf3d09c25248b991ba6b86bab7a531885aea68c42d93bb1",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0b09deb80c70a08af034bbf25f7b82aa5f46161e7fa26c732d58fbe67dc62cdd",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "webview_flutter_wkwebview",
+      "version": "3.27.2",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/webview_flutter_wkwebview/versions/3.27.2",
+      "upstreamChecksum": "acac45e0a8d7beb1d0805521f44842f406c46eb5a69410f53d935e3c62138afc",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "420f7739f169097f0aad1242045169cd643c8f1d94e62866fad265ae4c369b7d",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "win32",
+      "version": "6.4.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/win32/versions/6.4.0",
+      "upstreamChecksum": "a0b93865d5644f11cf6a8c3f6db909f1ec168958b5805f6cc684adea957cd63d",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "87ef8bccdd619f2345ba5b9026cf1d6cccb305e36ab83849a8a3af9293abde7e",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "windows_file_picker",
+      "version": "2.2.0",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/windows_file_picker/versions/2.2.0",
+      "upstreamChecksum": "b71e85917b0ec2bae23c2c08336c22384590231e6572cc61b6e1060eff66c892",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "12f7222de745bab3710ba88b59f33484ca423aa5e1deac9e56ed946706d5abab",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "xdg_directories",
+      "version": "1.1.0",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/xdg_directories/versions/1.1.0",
+      "upstreamChecksum": "7a3f37b05d989967cdddcbb571f1ea834867ae2faa29725fd085180e0883aa15",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "89519eca6f7b9529b35bdddd623a58c3af06a88c458dbd6531ddb4675acf75a9",
+          "textHint": "BSD family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "xml",
+      "version": "7.0.1",
+      "role": "direct main",
+      "source": "https://pub.dev/packages/xml/versions/7.0.1",
+      "upstreamChecksum": "67f0aff7be013d107995e9b75bf4e7f2c3ef2dfdb2c8e68024bba0a7fd5756a4",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "0be767174b97278f17da4923a74169e8645631f03ea3d8482ec3523c9b1a0dd3",
+          "textHint": "MIT family"
+        }
+      ]
+    },
+    {
+      "ecosystem": "pub",
+      "name": "yaml",
+      "version": "3.1.4",
+      "role": "transitive",
+      "source": "https://pub.dev/packages/yaml/versions/3.1.4",
+      "upstreamChecksum": "f67cdd8e07d3c6329146aaef1ba043542b3134c12489f553ca9a7435d1068aea",
+      "notices": [
+        {
+          "file": "LICENSE",
+          "sha256": "d47b93335401b052d79a2f5a3710e4cf7b5aed782faedf84d40fbdd6eb934ec7",
+          "textHint": "MIT family"
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "path": "campaigns/field-notes-v1.json",
+      "sha256": "8fca5ebd9db1c4a57f24f820af6ffee52d960d889585c0eb048b716faa748e41"
+    },
+    {
+      "path": "careers_data/ecb.json",
+      "sha256": "b56dc24b56e3dbf1df422d3429d84b955266af1d409cb60f55adab4fac708c47"
+    },
+    {
+      "path": "careers_data/missions.json",
+      "sha256": "4036e9b10c3f36297c9f5cd6dd70d171d8ff39a64aa551d62c069987c1ef0ee5"
+    },
+    {
+      "path": "contracts/course/course.schema.json",
+      "sha256": "a323cbfb855bf83afbca29afe208df35b6395dea66542d6260181583b9c50985"
+    },
+    {
+      "path": "contracts/course/example/course.json",
+      "sha256": "93ba80147b92560188e68e8ca0df16b0c48d493c6e78cc39542ece2d52636e9d"
+    },
+    {
+      "path": "contracts/course/example.lifeos-course",
+      "sha256": "d8c4d927b4860efae245efb4ab3446d430becce18f968d528694d9051df389e2"
+    },
+    {
+      "path": "contracts/course/manifest.schema.json",
+      "sha256": "e1552ef1ac7e2b2665904c2d92739f8db7189b3c8d75f2423e498fce5643e571"
+    },
+    {
+      "path": "contracts/research/authors.schema.json",
+      "sha256": "0ea1ba3cd8ab07f987cdb27f30ef059a9b92651526825c9dd5ef94db8da1df14"
+    },
+    {
+      "path": "contracts/research/claims.schema.json",
+      "sha256": "63d15d3e0c13a186914345892515eb11b9bef9b01cb4a6b992798bf9a189eb7e"
+    },
+    {
+      "path": "contracts/research/documents.schema.json",
+      "sha256": "08d5bcdcca3fd597f81d98f788353375c7fc8a958176b86cac34272b913c10a9"
+    },
+    {
+      "path": "contracts/research/edges.schema.json",
+      "sha256": "eb54ad65359c63d304255b790dc1dd88da703f453b70338dfff3592d998427e4"
+    },
+    {
+      "path": "contracts/research/example.lifeos-research",
+      "sha256": "7a573e7b53d2dd71078d90f7bbd986a41fdf8f31d3f91697a11d825f29e74b25"
+    },
+    {
+      "path": "contracts/research/exhibits.schema.json",
+      "sha256": "10bd9d4dc1d32cc05959e4e2318ccb8bc552394a47aa2a25ea03026f04cedc68"
+    },
+    {
+      "path": "contracts/research/hundred.lifeos-research",
+      "sha256": "bb454a761428799ab0c023332e52a51d4f28a351a6f99fb42ad2b0daa0452276"
+    },
+    {
+      "path": "contracts/research/invalid-digest.lifeos-research",
+      "sha256": "1a426884493f0770c0a5b33893a12cf9cf53c35298315ca71861ce3fb9c37c53"
+    },
+    {
+      "path": "contracts/research/manifest.schema.json",
+      "sha256": "43b2db7aa271decd3a811f1635e57490b20cb0b4c612766e8e342f6c86b29296"
+    },
+    {
+      "path": "contracts/research/passages.schema.json",
+      "sha256": "b74e3b66e638ca0d93a918c0923be395ba4069a9b9fc523745a6f8ef7460d855"
+    },
+    {
+      "path": "contracts/research/references.schema.json",
+      "sha256": "552fb85bda2d0a5f9739a416d78cc531495cbd8351024cd04902388b6ffe2ac4"
+    },
+    {
+      "path": "contracts/research/reused-revision.lifeos-research",
+      "sha256": "2b8c971dd0b2660c238171738419ec7dfc8463de35bddc29df4ce7003af0bc4e"
+    },
+    {
+      "path": "contracts/research/revision-2.lifeos-research",
+      "sha256": "d8fe76e0f87e65f1743707f9e17eeb3b625fb8999665f1eda67a1ab1c7864f3f"
+    },
+    {
+      "path": "contracts/research/terms.schema.json",
+      "sha256": "30c94e32d8daf5fd47ba936d926105d2f9a6bbb4bafe5c73b775807cb577439e"
+    },
+    {
+      "path": "docs/badges/android.svg",
+      "sha256": "da466d3bbdf6a3851f671812981b0f5d67afc23f64fa93c7a4514cb30cadd3c2"
+    },
+    {
+      "path": "docs/badges/chrome.svg",
+      "sha256": "b4a6d40eaad76d30204c8fe0d7f1c023bbc86f406d4e579aa9ac8fbe5c2d8776"
+    },
+    {
+      "path": "docs/badges/server.svg",
+      "sha256": "314cfd76afe650496402f2e5eccdd1e9d0d5f39c9050257eac05f98c9b8a435e"
+    },
+    {
+      "path": "docs/badges/windows.svg",
+      "sha256": "075b255b022bc35cffce7650c614622d82384a4f2aefcb1464047f1da8d0a7f6"
+    },
+    {
+      "path": "extension/daily/daily.js",
+      "sha256": "35eedaedefd89eea8004a9bf638255cdc05268ec3237bc30085976791fafc14d"
+    },
+    {
+      "path": "extension/daily/lifeos.png",
+      "sha256": "32702e0fae5cb3dbd21082d5274ae4cba641278131a2f1ec3306a34c0f53de01"
+    },
+    {
+      "path": "extension/daily/manifest.json",
+      "sha256": "0e3eb98af376fc09284d481ccdc53fe6b3dec5c7f936045b988ca4ce0b3af4c5"
+    },
+    {
+      "path": "extension/daily/picker.html",
+      "sha256": "90463f052de9888876e238cbde435fab2981abb65713b250ad1c992b43ddacb1"
+    },
+    {
+      "path": "extension/daily/picker.js",
+      "sha256": "39a092cc3b7315d20bb2a0142991edde06f983f5da99c82c5003e06a5f32d334"
+    },
+    {
+      "path": "internal/atlas/guide.json",
+      "sha256": "0f28b00a4ce1c2ebc0e746d4b0ee23e2bec42885ace2e54f1d340e9467210ff8"
+    },
+    {
+      "path": "internal/atlas/LICENSE",
+      "sha256": "7fa7e56c0db71105f4b59a6a0ac40225eb059876f85cd380383f7d7a066e68be"
+    },
+    {
+      "path": "internal/atlas/maps.json",
+      "sha256": "63a91db4e254dd884c3bd23552412dc7580c672b750f8bae0d08f247e5222f19"
+    },
+    {
+      "path": "internal/foods/products.json.gz",
+      "sha256": "08235e7bfa518ecb1405f6be441508b293b4d6c34c3acbc263a67e8364c92631"
+    },
+    {
+      "path": "internal/foods/sr2018.json.gz",
+      "sha256": "7c31218806df0ec51da3a86eabfb2d6fa1497539cfc614fc2933e78009d8b7ca"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/daily_summary_button.xml",
+      "sha256": "614e8b7e073ed3d6ff8bd8adb37694abe12baf085ad36670093452d98edc4ee0"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/daily_summary_panel.xml",
+      "sha256": "da9ce8c2b0933a997550b6c58830c0ac13e66e6ba47e402008675642e32d1044"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/launch_background.xml",
+      "sha256": "3d766b643b1a6405dc46a354712c9fbd051aae94d7dcdc33c9613287456cc5de"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/lifeos_glance_action.xml",
+      "sha256": "934b47af68ad3d678860a9b41d4a8f68bd0ab7f03595f039c94827ae728128ba"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/lifeos_glance_bg.xml",
+      "sha256": "f97b12ad93b2e20a22c2a84ebbd7d1fc815754f07a520ab46909cec4ed9ac86a"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/lifeos_glance_light.xml",
+      "sha256": "7df4b7a1880ec7f4134cd4ff1b19f9bfec245cbafa1f16eea9bbe284f4ed0455"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/lifeos_glance_transparent.xml",
+      "sha256": "271d0f1f5b1dc356bb1053a7cc43ad9e2f49871f891cd5275035ef197b589459"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/lifeos_mark.xml",
+      "sha256": "67aa989ef00cd7b87b1a877242e9cecea1dc8575a1dc0d342cbc6d70b012e960"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable/lifeos_monochrome.xml",
+      "sha256": "51e81ff041664b50a2a11c16ce507a6fd6762a9be6a697ec00ff02ff005fefd6"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/drawable-v21/launch_background.xml",
+      "sha256": "3d766b643b1a6405dc46a354712c9fbd051aae94d7dcdc33c9613287456cc5de"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/layout/daily_summary.xml",
+      "sha256": "76d65d5259feeba41acc5375375cf767c18ff2095aa2869d1350bc3f575b299a"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/layout/daily_widget.xml",
+      "sha256": "dff07acf1bb565c122d4367e4a4a1f13fef1536e8e6a8eacc70aefc9fe25a7d0"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/layout/lifeos_glance.xml",
+      "sha256": "4981dca98d8367ab7922f2eeef41db5b14b073f5f4dfe89895a27ec3475ba4d8"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi/lifeos_launcher.xml",
+      "sha256": "437004552bc5949040883f5d7dc336584a605e73a31133bb3b564663c0e68c54"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi-v26/lifeos_launcher.xml",
+      "sha256": "b86654935b68ca8c35aed3f1fec90265156293c75c8a9cc5b3bb59b931ece9f3"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/mipmap-anydpi-v33/lifeos_launcher.xml",
+      "sha256": "f3b63af03dd403ba0a7813063bca13520cb88ea410ccda5344cd770a85959f58"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/raw/co_gabber_expenseledger_playback_keep.xml",
+      "sha256": "3acf410884e6d9d7015b03053cdda03cceb640538d356d0ff17710010afdbaee"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/credential_links.xml",
+      "sha256": "45c6da151a0a762ab024b1cb4b59680d5bdf74f733f36c9741ac7baa9febadb7"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/lifeos_colors.xml",
+      "sha256": "19b2d17a1177e77e658b0c39be90fdba0c782a898ca0f82db8f48d70fc726924"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values/styles.xml",
+      "sha256": "937d7c82f539c72eb94fd3a3773f29b3d3fef1997213c92cb632298cedf4bda9"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/values-night/styles.xml",
+      "sha256": "8c5bad5152f217e837519f9c15211d19f39bd45f5f67faf6dd81cb4b299e518f"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/xml/daily_summary.xml",
+      "sha256": "f5ae979792d90daf70ea39932a1f5f72a4b7fc2d62090995bf79909b1109728c"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/xml/daily_widget.xml",
+      "sha256": "632a76472d1e83005a152dd42fadad26d69edf7bb5d6247b0cd2641215d476bd"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/xml/lifeos_glance.xml",
+      "sha256": "69900fb46e3073b30665444d41d79226c48d1e40dd3f7190b0bf3fe4534a619d"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/xml/media_network_policy.xml",
+      "sha256": "355040bde7e74f93c4ab0adbf8208ac331ae84f6448beb494a977217672f8a13"
+    },
+    {
+      "path": "mobile/android/app/src/main/res/xml/provider_paths.xml",
+      "sha256": "6f8c95ac5e7d4e4f77659c7e68d5cc87f5db4da31c74a9e75af3cb8929915138"
+    },
+    {
+      "path": "mobile/assets/brand/genesis.svg",
+      "sha256": "5379c8ee5a160bd2ea1e0a33403735a750348b91588d0ea692aebac3c106abd0"
+    },
+    {
+      "path": "mobile/assets/daily/dawn.png",
+      "sha256": "191d25f854beede5317bb83857fbd826d4120be5641317aad7769b7b669ffb69"
+    },
+    {
+      "path": "mobile/assets/daily/exercises.json",
+      "sha256": "92bc8e1dc8f083023edfdf3e10eae7e829e9f64d3d3631d7d268b438b38dc248"
+    },
+    {
+      "path": "mobile/assets/daily/gym_catalog.json",
+      "sha256": "5399df38feee55c51aa13424cf256e3a4be2ffc2f6442ffdeb5de8cce0c6c07b"
+    },
+    {
+      "path": "mobile/assets/hobbies/academy_lab.d.mts",
+      "sha256": "8ba80f99b3b1033b7191820dbcf7b1319f5730f46d4c7df1ad435b294aea8a35"
+    },
+    {
+      "path": "mobile/assets/hobbies/academy_lab.mjs",
+      "sha256": "5f59257d2b55c11763ca3f12b3f02ab33a510e442b7234135df6d534b4c7e4cd"
+    },
+    {
+      "path": "mobile/assets/hobbies/arena.css",
+      "sha256": "88637998016ea33ae4dae3ca45f0b3ebe93222dd1e79a07aa12c30c0c9c3b22f"
+    },
+    {
+      "path": "mobile/assets/hobbies/arena.html",
+      "sha256": "359f758a0d86e79b191fd729ee1dcdb60e19016183abeddbaedb9a3bedc1626e"
+    },
+    {
+      "path": "mobile/assets/hobbies/arena.js",
+      "sha256": "eb639c1d14b78de54f32476400061a55dd682888a664f4c9d4e1de172d1c6505"
+    },
+    {
+      "path": "mobile/assets/hobbies/careers_lab.gz",
+      "sha256": "fb281c2b13e853ec69f802aeba72251d1276342eb238688cdf5a90dd07b98eb6"
+    },
+    {
+      "path": "mobile/assets/hobbies/careers_runner.html",
+      "sha256": "b1bf05c704e2603535d9df16d7bee082d0e6baaa11c813ef64262262e1a836b3"
+    },
+    {
+      "path": "mobile/assets/hobbies/careers_worker.js",
+      "sha256": "e8effb52b8fb038a9c8a4d885782815958907bc94e4149164d2dd17627a647a6"
+    },
+    {
+      "path": "mobile/assets/hobbies/data.json",
+      "sha256": "8b3dc665efc4abdfc75a263f5a1261dcaa64328b2d121f806665b4418d063d93"
+    },
+    {
+      "path": "mobile/assets/hobbies/flags-LICENSE.txt",
+      "sha256": "e37d921a200e4788fb748a2580891a43b8aa77b525b1bb366a74b841b946e2ce"
+    },
+    {
+      "path": "mobile/assets/hobbies/flags.js",
+      "sha256": "21b02cbff15f3c9b5f9c39bbce9dd16fa0671775226945a8a92259adf3203af0"
+    },
+    {
+      "path": "mobile/assets/hobbies/morse.js",
+      "sha256": "6fd900cee4efc13c9d18b1258d44999493bd62760d5498bddd2a61f964735515"
+    },
+    {
+      "path": "mobile/assets/icons/atlas.png",
+      "sha256": "ae4be2614e5dc17286a6dcf68c41a60ff58cf9c59155678bcd2a56360a40e7f1"
+    },
+    {
+      "path": "mobile/assets/icons/careers.png",
+      "sha256": "98ebbdde84bb13d01b2cc44766d10aa8d69eded19a7ac12b9e9d91bdb49d9c4b"
+    },
+    {
+      "path": "mobile/assets/icons/cinema.png",
+      "sha256": "455b27eb06205e9f579febce6ed412c718f014ad5688358141edc237ee06b67b"
+    },
+    {
+      "path": "mobile/assets/icons/daily.png",
+      "sha256": "654263800cb2fbc50eb50b338ab7315e7c4fb978615e587d7f229333b4b930c4"
+    },
+    {
+      "path": "mobile/assets/icons/diary.png",
+      "sha256": "6dde06740aa4ad49ff1b1fa7b33a6caaaf6cc3e0ce663dcbb5b99bba3204aba8"
+    },
+    {
+      "path": "mobile/assets/icons/finance.png",
+      "sha256": "4e00cca4008356c92bf78197b76229a189cf982bdcb0fe353a5c258e397d6894"
+    },
+    {
+      "path": "mobile/assets/icons/forecasts.png",
+      "sha256": "f9650c7ba16dec0015b504044c9a65df4b3a5717e2b6670b87c1a4067166593b"
+    },
+    {
+      "path": "mobile/assets/icons/health.png",
+      "sha256": "97e49df3f251fd486cc5aabd7d75f81e98fafbad44d369bf488cdc7016a4125a"
+    },
+    {
+      "path": "mobile/assets/icons/hobbies.png",
+      "sha256": "b4f0900adaa5f5827522ee74e7e8cd338fef36e69449dd62aa2899ce0f10901c"
+    },
+    {
+      "path": "mobile/assets/icons/learning.png",
+      "sha256": "342ab6a7937404ed9684260a4712ebae5a425a18c2ff7a236e3d99f62ada1b2e"
+    },
+    {
+      "path": "mobile/assets/icons/markets.png",
+      "sha256": "cad5f7532ca8d370987ddb209ff19b9f1c0ccbbbe38e77b88afc408fd338fbd3"
+    },
+    {
+      "path": "mobile/assets/icons/mesh.png",
+      "sha256": "6ddb0a632a6a072160c7bdd7a3565aac283784bc2f666c26a2bbe578ea60e5ba"
+    },
+    {
+      "path": "mobile/assets/icons/music.png",
+      "sha256": "d855ff7f9b8ee26242fd1c0093c4ebe2d6991b175d21aae33b12b2c740d100c0"
+    },
+    {
+      "path": "mobile/assets/icons/projects.png",
+      "sha256": "0ed3313aefb3f9250d2294463b911db4a9fd5a7fac60d2a21a08591d1349675f"
+    },
+    {
+      "path": "mobile/assets/icons/research.png",
+      "sha256": "4e083eac73e4bda0e141e3582a51e4968724c9fa16d04b4f8138dd788eb3dcff"
+    },
+    {
+      "path": "mobile/assets/icons/settings.png",
+      "sha256": "58df53b89c48a66b519b53ba1ee993b61a75a51d47bd30c7b81ae183ebdb9663"
+    },
+    {
+      "path": "mobile/assets/icons/shield.png",
+      "sha256": "5a9b285ab93610b205e222c1a6eaea0f6df1fedd657ca33b216c7350a7e8190c"
+    },
+    {
+      "path": "mobile/assets/icons/toolbox.png",
+      "sha256": "9ad925f7ff5cb6fc559b40ed0bde5522cb553a742bb2b149723a9944baad9369"
+    },
+    {
+      "path": "mobile/assets/legal/LICENSE",
+      "sha256": "97e71fe61af5c0b93df4d00daea4631f0b9b0cf8aad3bdfae7c880d23c374f42"
+    },
+    {
+      "path": "mobile/assets/legal/NOTICE",
+      "sha256": "b86d0fb588abd3d13b0c620a25006694d71ad9da13525976d1a53d2ba5983e54"
+    },
+    {
+      "path": "mobile/assets/mind/brown.mp3",
+      "sha256": "0cf8585efed0bf3cc8878979aef5317332e7101cc58f41781faa4799f50b7f1c"
+    },
+    {
+      "path": "mobile/assets/mind/ocean.mp3",
+      "sha256": "0feae901b67479f2ebff70204f4745072866cbb02dacf91cf55b7111d09abc93"
+    },
+    {
+      "path": "mobile/assets/mind/piano.mp3",
+      "sha256": "8096dca94febd787d20687d9fd20f206502a7bb91a336208100db00d5eaea0e8"
+    },
+    {
+      "path": "mobile/assets/mind/pink.mp3",
+      "sha256": "100916558b1f8f94f1603a6482387d9571769212ec1c75394e1f84c69bfbf9f4"
+    },
+    {
+      "path": "mobile/assets/mind/rain.mp3",
+      "sha256": "ca232733176c694e5b039ff5811b7ff8187d94b8e1096122194b4d2ee5db9c84"
+    },
+    {
+      "path": "mobile/assets/mind/white.mp3",
+      "sha256": "3f16cb20ea45e8b6e2c113b40c27535a03a9010758ed85413f85e6c155182fe7"
+    },
+    {
+      "path": "mobile/assets/music/0.svg",
+      "sha256": "5fb166c443f0dd0990de321af966ca81c0f305287771c0f3f7beb95627b13fa7"
+    },
+    {
+      "path": "mobile/assets/music/1.svg",
+      "sha256": "32765eafca605d12dedb950ef5dff6bf2625ac96620c98346e21c0cc81228b32"
+    },
+    {
+      "path": "mobile/assets/music/2.svg",
+      "sha256": "d73122bae6e5888892e3396def35ee83442a95fbc59c8b8fa58cd1f0fe594b16"
+    },
+    {
+      "path": "mobile/assets/music/3.svg",
+      "sha256": "95a61bb8b098b6ed746dbdc347f513550aa7d82c51b5cfa346b1b568f95accbb"
+    },
+    {
+      "path": "mobile/assets/music/4.svg",
+      "sha256": "56dde2dae3db165744874edb188c3c28c659c251680ce39db060b9763ec86d25"
+    },
+    {
+      "path": "mobile/assets/music/5.svg",
+      "sha256": "a33b16918bacaeaffcb19dda1ee6c48deddf9ad8c190901b7eeb5edd127fd582"
+    },
+    {
+      "path": "mobile/assets/music/6.svg",
+      "sha256": "6ea3633ecb29e8159009706656a8d0a6866e830b436068840be4193aa485d5a1"
+    },
+    {
+      "path": "mobile/assets/music/7.svg",
+      "sha256": "64cf6219e46a58d5a964f3feb2c0efcc2e6c39c3a1423a773f34ff5873871c8b"
+    },
+    {
+      "path": "mobile/assets/updates/cat.svg",
+      "sha256": "c1c1c3812c98f472700a957943947fcad5bdf0e3f4bb1f58f792cd34e4ec7134"
+    },
+    {
+      "path": "mobile/assets/updates/history.json",
+      "sha256": "8513765ff8b5da544c5580974082123253485dc08448b1069f27f9aa2ba1ce56"
+    },
+    {
+      "path": "mobile/assets/updates/notes.json",
+      "sha256": "b519548ee7bc5c98d5d2bfd9d23a85575da856b7b5dc660c76d18809e97fde3c"
+    },
+    {
+      "path": "mobile/windows/runner/resources/app_icon.ico",
+      "sha256": "2158b2ab1e871f38053e7ef86eb0c0e8d1d9c584a05f70ef8946e018c768260b"
+    },
+    {
+      "path": "mobile/windows/WireGuard-LICENSE.txt",
+      "sha256": "fb2a821211c8d0022e3e630a126783b23b58c6dc21c1855154fc77c9c6452166"
+    },
+    {
+      "path": "portal/downloads.html",
+      "sha256": "877643abf3d1a55f49db61d10b6d6b153a5533353236c467000940d6913b35ee"
+    },
+    {
+      "path": "portal/downloads.js",
+      "sha256": "a7043ed661f9c932b25779de34ab7ebe417b3b582ddbf037e06d1eeea880f101"
+    },
+    {
+      "path": "portal/lifeos.svg",
+      "sha256": "7d2d3e854c85ee881b9b12c997220ed055fc07b3f0afbd8462028e46b2081762"
+    },
+    {
+      "path": "portal/robots.txt",
+      "sha256": "331ea9090db0c9f6f597bd9840fd5b171830f6e0b3ba1cb24dfa91f0c95aedc1"
+    },
+    {
+      "path": "portal/signin.html",
+      "sha256": "97c33a0817286275ec4c1b778ac8b2c691cf3d0fc5f887f7b4f6e43dd8ea09ee"
+    },
+    {
+      "path": "portal/signin.js",
+      "sha256": "7e7432ff9d11e3325e094cf6191b02e186020cda69cf82a1f527b684c5b30da2"
+    },
+    {
+      "path": "tools/careers-data/manifest.json",
+      "sha256": "8cdc4bfca66c069ab5a73e2ecfff9a8ff5038cae0c1d6b8ba10ccde30f2581fa"
+    },
+    {
+      "path": "tools/careers-data/v1.parquet",
+      "sha256": "4bd211bb117f991c9d10a61daab075edc54f8ec633fed8aae9dfcc2b25d57497"
+    },
+    {
+      "path": "workers/diary/Whisper-LICENSE",
+      "sha256": "b5d65a59060e68c4ff940e1eddfa6f94b2d68fdf58ed7f4dd57721c997e35e9d"
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+openapi: 3.1.0
+info:
+  title: LifeOS Cinema
+  version: 1.4.0
+servers:
+  - url: /api/v1/cinema
+security:
+  - session: []
+  - android: []
+paths:
+  /{action}:
+    post:
+      summary: Access, import, edit or play in the current scope
+      description: >-
+        Use the account session for access and PIN actions. Library actions require a scope.
+        A personal scope also requires the ephemeral grant issued by enter. Send secrets only
+        in the request body or the grant header. Errors and successes are private and no-store.
+        Catalog accepts a visible video id and optional owned collection id. It returns optional
+        image (base64 JPEG) and description fields. It is unavailable in the concealed scope.
+      parameters:
+        - in: path
+          name: action
+          required: true
+          schema:
+            type: string
+            enum: [access, policy, unlock, lock, pin, create, recover, challenge, enter, leave, library, collection, cover, catalog, begin, finish, metadata, progress, remove, restore, erase, stream, clear, lease, sources, preview, pull, transfers, render]
+        - $ref: '#/components/parameters/write'
+        - $ref: '#/components/parameters/scope'
+        - $ref: '#/components/parameters/grant'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id: {type: string}
+                asset: {type: string}
+                cursor: {type: string}
+                sequence: {type: string, writeOnly: true}
+                currentPassword: {type: string, writeOnly: true}
+                code: {type: string, writeOnly: true}
+                pin: {type: string, writeOnly: true}
+                confirmation: {type: string, writeOnly: true}
+                recovery: {type: string, writeOnly: true}
+                member: {type: string}
+                quotaMB: {type: integer, minimum: 1}
+                age: {type: integer, minimum: 0, maximum: 18}
+                enabled: {type: boolean}
+                quality: {enum: [copy, adaptive, 360p, 480p, 720p, 1080p, status, discard]}
+                purpose: {enum: [video, poster, backdrop, audio, captions]}
+                size: {type: integer, minimum: 1}
+                fingerprint: {type: string}
+                checksum: {type: string}
+                version: {type: integer}
+                confirm: {type: boolean}
+                shared: {type: boolean}
+                source: {type: string}
+                path: {type: string}
+                playing: {type: boolean}
+                metadata: {type: object}
+                progress: {type: object}
+                collection:
+                  type: object
+                  description: Rename or reorder an owned collection using its current revision and full ordered list of video IDs. A stale revision returns 409. To save a manual group for the first time, pass an empty id and revision zero with the ordered owned video IDs. The response provides the new id.
+                  required: [id]
+                  properties:
+                    id: {type: string}
+                    coverPhoto: {type: string, contentEncoding: base64}
+                    name: {type: string, minLength: 1, maxLength: 1000}
+                    revision: {type: integer, minimum: 0}
+                    items: {type: array, items: {type: string}, uniqueItems: true, minItems: 1, maxItems: 20000}
+                transfer:
+                  type: object
+                  description: Starting a transfer requires confirmation. Progress reports collection, imported and skipped counts and phase (adding, retry, storage or done). Use changes to poll the collection revision.
+      responses:
+        '200':
+          description: Operation result, private JSON
+          content:
+            application/json:
+              schema: {type: object}
+        default: {$ref: '#/components/responses/error'}
+  /chunk:
+    post:
+      summary: Append a 1 MiB part or the final shorter part
+      parameters:
+        - $ref: '#/components/parameters/write'
+        - $ref: '#/components/parameters/scope'
+        - $ref: '#/components/parameters/grant'
+        - {in: header, name: X-Upload, required: true, schema: {type: string}}
+        - {in: header, name: X-Offset, required: true, schema: {type: integer, minimum: 0, multipleOf: 1048576}}
+      requestBody:
+        required: true
+        content:
+          application/octet-stream: {}
+      responses:
+        '200':
+          description: Total received bytes and SHA-256 of this part
+        default: {$ref: '#/components/responses/error'}
+  /play/{token}:
+    get:
+      summary: Stream an authorized original or attached file
+      parameters:
+        - $ref: '#/components/parameters/token'
+        - {name: Range, in: header, schema: {type: string}}
+      responses:
+        '200': {description: Original content}
+        '206': {description: Authorized range}
+        '416': {description: Invalid range}
+        default: {$ref: '#/components/responses/error'}
+  /play/{token}/{file}:
+    get:
+      summary: Read an adaptive playlist, rendition or segment
+      parameters:
+        - $ref: '#/components/parameters/token'
+        - {name: file, in: path, required: true, schema: {type: string}}
+      responses:
+        '200': {description: HLS playlist or MPEG-TS segment}
+        '206': {description: Segment range}
+        default: {$ref: '#/components/responses/error'}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: ledger}
+    android: {type: http, scheme: bearer}
+  parameters:
+    token: {name: token, in: path, required: true, description: Opaque ticket bound to the requesting session, schema: {type: string}}
+    write: {in: header, name: X-Ledger, required: true, schema: {const: '1'}}
+    scope: {in: header, name: X-Cinema-Scope, schema: {enum: [library, personal]}}
+    grant: {in: header, name: X-Cinema-Grant, schema: {type: string}}
+  responses:
+    error:
+      description: Invalid request, expired access, missing resource, conflict or service failure
+      content:
+        application/json:
+          schema:
+            type: object
+            properties:
+              error: {type: string}
+              code: {type: string}
+              requestId: {type: string}

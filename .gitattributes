@@ -1,0 +1,8 @@
+*.sh text eol=lf
+*.nft text eol=lf
+*.go text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.dart text eol=lf
+*.Dockerfile text eol=lf
+Dockerfile text eol=lf

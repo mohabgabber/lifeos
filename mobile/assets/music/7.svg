@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0.23" y2="1"><stop offset="0" stop-color="#2d1747"/><stop offset="0.3333333333333333" stop-color="#bd535e"/><stop offset="0.6666666666666666" stop-color="#fbba6a"/><stop offset="1" stop-color="#2d1747"/></linearGradient>
+<linearGradient id="hill" x1="0" y1="0" x2="0.23" y2="1"><stop offset="0" stop-color="#99337a"/><stop offset="0.5" stop-color="#2d1747"/><stop offset="1" stop-color="#08081c"/></linearGradient>
+<linearGradient id="crest" x1="0" y1="0" x2="0.23" y2="1"><stop offset="0" stop-color="#fbba6a"/><stop offset="0.5" stop-color="#bd535e"/><stop offset="1" stop-color="#2d1747"/></linearGradient>
+<linearGradient id="disc" x1="0" y1="0" x2="0.23" y2="1"><stop offset="0" stop-color="#ffffdf"/><stop offset="0.5" stop-color="#fbba6a"/><stop offset="1" stop-color="#99337a"/></linearGradient>
+</defs>
+<rect width="400" height="400" fill="url(#sky)"/>
+<circle cx="0" cy="19" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="173" cy="36" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="346" cy="87" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="119" cy="172" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="292" cy="88" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="65" cy="38" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="238" cy="22" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="11" cy="40" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="184" cy="92" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="357" cy="178" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="130" cy="95" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="303" cy="46" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="76" cy="31" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="249" cy="50" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="22" cy="103" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="195" cy="190" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="368" cy="108" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="141" cy="60" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="314" cy="46" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="87" cy="66" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="260" cy="120" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="33" cy="5" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="206" cy="127" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="379" cy="80" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="152" cy="67" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="325" cy="88" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="98" cy="143" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="271" cy="29" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="44" cy="152" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="217" cy="106" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="390" cy="94" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="163" cy="116" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="336" cy="172" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="109" cy="59" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="282" cy="183" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="55" cy="138" r="0.8" fill="white" opacity="0.68"/>
+<circle cx="228" cy="127" r="1.7" fill="white" opacity="0.68"/>
+<circle cx="1" cy="150" r="0.8" fill="white" opacity="0.68"/>
+
+<circle cx="121" cy="160" r="84" fill="url(#disc)"/>
+<g transform="rotate(34 200 200)"><ellipse cx="178" cy="100" rx="139" ry="69" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="180" cy="107" rx="137" ry="71" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="182" cy="114" rx="135" ry="73" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="184" cy="121" rx="133" ry="75" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="186" cy="128" rx="131" ry="77" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="188" cy="135" rx="129" ry="79" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="190" cy="142" rx="127" ry="81" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="192" cy="149" rx="125" ry="83" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="194" cy="156" rx="123" ry="85" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="196" cy="163" rx="121" ry="87" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="198" cy="170" rx="119" ry="89" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="200" cy="177" rx="117" ry="91" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="202" cy="184" rx="115" ry="93" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="204" cy="191" rx="113" ry="95" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="206" cy="198" rx="111" ry="97" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="208" cy="205" rx="109" ry="99" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="210" cy="212" rx="107" ry="101" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="212" cy="219" rx="105" ry="103" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="214" cy="226" rx="103" ry="105" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="216" cy="233" rx="101" ry="107" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="218" cy="240" rx="99" ry="109" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="220" cy="247" rx="97" ry="111" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="222" cy="254" rx="95" ry="113" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="224" cy="261" rx="93" ry="115" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="226" cy="268" rx="91" ry="117" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="228" cy="275" rx="89" ry="119" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="230" cy="282" rx="87" ry="121" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="232" cy="289" rx="85" ry="123" stroke="url(#disc)" stroke-width="3" fill="none"/>
+<ellipse cx="234" cy="296" rx="83" ry="125" stroke="url(#disc)" stroke-width="3" fill="none"/></g>
+</svg>

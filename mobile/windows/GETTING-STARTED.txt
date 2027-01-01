@@ -1,0 +1,11 @@
+LifeOS for Windows x64
+
+LifeOS starts in the system tray when you sign in to Windows. Click the icon to open LifeOS. Closing the main window returns it to the tray. To exit, right-click the tray icon and choose Quit. Manage sign-in startup in Windows Settings > Apps > Startup.
+
+Open LifeOS from Start. Press Ctrl+P to find a command, Ctrl+K to switch apps, Ctrl+Home for Home or Ctrl+B to collapse the current workspace sidebar.
+In Cinema, click the picture or press Space to pause and resume. Use the arrow keys to seek, F for fullscreen and Escape to return. Choose Picture in picture to keep a video above other windows.
+
+Open Shield and click Connect for a private internet connection. To connect to household devices instead, open Mesh and select Join Mesh. Setup asks for administrator permission once to install the LifeOS Network service. Normal connections use this service. Only one network runs at a time. Disconnect in the same app, or quit LifeOS to stop the tunnel.
+Joined Mesh devices can reach one another on every port allowed by their own firewalls. Use the displayed private address for games. Both people must open the chat and compare safety codes. Chats clear when closed.
+
+New Windows releases download automatically while signed in. Select Update and approve Setup. To remove LifeOS use Windows Settings > Apps. The shared WireGuard client and WebView2 runtime are kept separately.

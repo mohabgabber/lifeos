@@ -1,0 +1,64 @@
+---
+- name: Switch to the approved server image
+  hosts: production
+  gather_facts: false
+  any_errors_fatal: true
+  tasks:
+    - name: Validate release identity
+      ansible.builtin.assert:
+        that:
+          - release_image is match('^ghcr[.]io/[a-z0-9._/-]+@sha256:[a-f0-9]{64}$')
+          - release_revision is match('^[a-f0-9]{40}$')
+          - release_tag is match('^v[0-9]+[.][0-9]+[.][0-9]+(-beta[.][0-9]+)?$')
+          - release_assets is match('^/.+/dist$')
+        quiet: true
+      no_log: true
+
+    - name: Prepare private upload area
+      ansible.builtin.tempfile:
+        state: directory
+        prefix: lifeos-downloads-
+      register: staging
+      no_log: true
+
+    - name: Install authenticated clients
+      no_log: true
+      block:
+        - name: Upload only the checked client set
+          ansible.builtin.copy:
+            src: "{{ release_assets }}/"
+            dest: "{{ staging.path }}/"
+            mode: "0600"
+            local_follow: false
+
+        - name: Validate signatures locally and stage clients for the matching server
+          ansible.builtin.command:
+            argv:
+              - python3
+              - -B
+              - /opt/lifeos/ci/release.py
+              - stage
+              - "{{ release_tag }}"
+              - "{{ release_revision }}"
+              - --folder
+              - "{{ staging.path }}"
+      always:
+        - name: Remove temporary uploads
+          ansible.builtin.file:
+            path: "{{ staging.path }}"
+            state: absent
+
+    - name: Prepare locally, back up, migrate a copy, activate and verify health
+      when: "'-beta.' not in release_tag"
+      ansible.builtin.command:
+        argv:
+          - python3
+          - /opt/lifeos/deployment/lifeos.py
+          - update
+          - --image
+          - "{{ release_image }}"
+          - --revision
+          - "{{ release_revision }}"
+      register: deployed
+      changed_when: "'Already on the requested release' not in deployed.stdout"
+      no_log: true

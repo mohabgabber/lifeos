@@ -1,0 +1,377 @@
+// Time on domains only. The worker never reads page content, titles or history.
+// All events take the same serialized path, including pause and account changes.
+const trusted = 'https://life.example.org'
+const storage = chrome.storage.local
+storage.setAccessLevel({ accessLevel: 'TRUSTED_CONTEXTS' })
+let queue = Promise.resolve()
+function serial(work) {
+  const task = queue.then(work)
+  queue = task.catch(() => {})
+  return task
+}
+async function foreground() {
+  if ((await chrome.idle.queryState(60)) !== 'active') return ''
+  const w = await chrome.windows.getLastFocused()
+  if (!w?.focused || w.incognito || w.type !== 'normal') return ''
+  const [tab] = await chrome.tabs.query({ active: true, windowId: w.id })
+  if (!tab?.url || tab.incognito) return ''
+  const u = new URL(tab.url)
+  if (!['https:', 'http:'].includes(u.protocol) || u.origin === trusted) return ''
+  const host = u.hostname.replace(/^www\./, '')
+  return host.length <= 180 &&
+    host.includes('.') &&
+    !host.endsWith('.local') &&
+    !/^[\d.]+$/.test(host)
+    ? host
+    : ''
+}
+function midnight(ms) {
+  const t = new Date(ms)
+  t.setHours(0, 0, 0, 0)
+  return t.getTime()
+}
+async function record() {
+  const { enabled, days = {} } = await storage.get(['enabled', 'days'])
+  if (!enabled || !(await storage.get('ticket')).ticket) return
+  const { sample } = await chrome.storage.session.get('sample')
+  const now = Date.now()
+  let changed = false
+  const host = await foreground().catch(() => '')
+  // A missed wake / suspend must never turn into hours of inferred browsing.
+  if (sample?.host && now > sample.at && now - sample.at < 90000) {
+    let at = sample.at
+    while (at < now) {
+      const day = midnight(at)
+      const next = new Date(day)
+      next.setDate(next.getDate() + 1)
+      // Some time zones skip midnight on the first day of daylight saving.
+      next.setHours(0, 0, 0, 0)
+      const stop = Math.min(next.getTime(), now)
+      if (stop <= at) break
+      const row = (days[day] ??= {
+        start: day,
+        zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+        values: {},
+      })
+      const key = 'site:' + sample.host
+      if (key in row.values || Object.keys(row.values).length < 700) {
+        row.values[key] = (row.values[key] || 0) + (stop - at) / 60000
+        row.end = stop
+        changed = true
+      }
+      at = stop
+    }
+  }
+  const first = new Date(now)
+  first.setDate(first.getDate() - 6)
+  first.setHours(0, 0, 0, 0)
+  for (const day of Object.keys(days))
+    if (+day < first.getTime()) {
+      delete days[day]
+      changed = true
+    }
+  if (changed) await storage.set({ days })
+  await chrome.storage.session.set({ sample: { host, at: now } })
+}
+const tick = () =>
+  serial(async () => {
+    await record()
+    await sendNow()
+  })
+chrome.tabs.onActivated.addListener(tick)
+chrome.tabs.onUpdated.addListener((_id, change, tab) => {
+  if (tab.active && change.url) tick()
+})
+chrome.windows.onFocusChanged.addListener(tick)
+chrome.idle.onStateChanged.addListener(tick)
+// The write-only ticket is never sent to a tab. Serialize disconnect and
+// upload so a revoked account cannot receive a later queued snapshot.
+async function upload(ticket, body) {
+  const response = await fetch(trusted + '/api/v1/daily/device-import', {
+    method: 'POST',
+    credentials: 'omit',
+    redirect: 'error',
+    cache: 'no-store',
+    signal: AbortSignal.timeout(15000),
+    headers: {
+      'Content-Type': 'application/json',
+      'X-Ledger': '1',
+      Authorization: 'Device ' + ticket,
+    },
+    body: JSON.stringify(body),
+  })
+  if ([401, 403, 423].includes(response.status)) {
+    await pause()
+    await storage.remove(['ticket', 'uploaded', 'lastSync'])
+    return false
+  }
+  if (!response.ok) throw Error('Sync unavailable')
+  return true
+}
+async function background(force = false) {
+  const {
+    enabled,
+    member,
+    device,
+    ticket,
+    lastSync = 0,
+    days = {},
+    uploaded = {},
+  } = await storage.get(['enabled', 'member', 'device', 'ticket', 'lastSync', 'days', 'uploaded'])
+  if (!enabled || !member || !ticket || !device || (!force && Date.now() - lastSync < 20000)) return
+  const all = Object.values(days).filter((d) => d.end)
+  const samples = all
+    .filter((d) => d.end > (uploaded[d.start] || 0))
+    .map((d) => ({
+      external: 'chrome/' + device + '/' + d.start,
+      entry: {
+        ...d,
+        kind: 'browser',
+        source: 'Chrome',
+        title: 'Browsing time',
+      },
+    }))
+  if (!samples.length && !force) return
+  if (await upload(ticket, { samples })) {
+    await storage.set({
+      lastSync: Date.now(),
+      uploaded: Object.fromEntries(all.map((d) => [d.start, d.end])),
+    })
+  }
+}
+async function revoke() {
+  const { ticket } = await storage.get('ticket')
+  if (ticket) await upload(ticket, { revoke: true })
+  await storage.remove(['ticket', 'uploaded', 'lastSync'])
+}
+
+async function start() {
+  await storage.set({ enabled: true, problem: '' })
+  await chrome.alarms.create('sample', { periodInMinutes: 1 })
+  await record()
+  await sendNow(true)
+}
+async function sendNow(force = false) {
+  try {
+    await background(force)
+    const { ticket } = await storage.get('ticket')
+    if (ticket) await storage.set({ problem: '' })
+  } catch {
+    await storage.set({ problem: 'Offline · retrying automatically' })
+  }
+}
+async function pause() {
+  await storage.set({ enabled: false })
+  await chrome.alarms.clear('sample')
+  await chrome.storage.session.remove(['sample', 'login'])
+}
+async function signIn() {
+  const nonce = crypto.randomUUID()
+  const { device } = await storage.get('device')
+  // The tab ID and nonce must both match, even if a link is copied elsewhere.
+  const tab = await chrome.tabs.create({ url: 'about:blank' })
+  await chrome.storage.session.set({
+    login: {
+      nonce,
+      tab: tab.id,
+      device: device || crypto.randomUUID(),
+      until: Date.now() + 600000,
+    },
+  })
+  await chrome.tabs.update(tab.id, {
+    url: trusted + '/#daily-connect/' + nonce,
+  })
+}
+chrome.runtime.onInstalled.addListener(({ reason }) =>
+  serial(async () => {
+    const { enabled, ticket } = await storage.get(['enabled', 'ticket'])
+    if (reason === 'install' || (reason === 'update' && enabled && !ticket)) await signIn()
+    else if (enabled && ticket) await start()
+  }),
+)
+chrome.runtime.onStartup.addListener(() =>
+  serial(async () => {
+    const { enabled, ticket } = await storage.get(['enabled', 'ticket'])
+    if (enabled && ticket) await start()
+  }),
+)
+chrome.alarms.onAlarm.addListener((alarm) => {
+  if (alarm.name === 'sample')
+    serial(async () => {
+      await record()
+      await sendNow()
+    })
+})
+chrome.runtime.onMessage.addListener((msg, from, reply) => {
+  if (from.url !== chrome.runtime.getURL('picker.html')) return
+  serial(async () => {
+    if (msg === 'clear') {
+      await pause()
+      await storage.remove('days')
+      await revoke()
+      await storage.clear()
+      await chrome.storage.session.clear()
+    }
+    if (msg === 'pause') await pause()
+    if (msg === 'login') await signIn()
+    if (msg === 'resume' && (await storage.get('ticket')).ticket) await start()
+    if (msg === 'retry') {
+      await record()
+      await sendNow(true)
+    }
+    const { enabled, member, ticket, lastSync, problem } = await storage.get([
+      'enabled',
+      'member',
+      'ticket',
+      'lastSync',
+      'problem',
+    ])
+    const { glance } = await chrome.storage.session.get('glance')
+    return {
+      glance:
+        enabled && member && glance?.member === member && glance.until > Date.now() ? glance : null,
+      enabled,
+      paired: !!member,
+      connected: !!ticket,
+      lastSync,
+      problem,
+    }
+  }).then(reply, () => reply({ error: true }))
+  return true
+})
+chrome.runtime.onMessageExternal.addListener((msg, from, reply) => {
+  if (from.origin !== trusted || from.frameId !== 0 || !from.tab || from.tab.incognito || !msg)
+    return
+  serial(async () => {
+    const { member, enabled, ticket, lastSync } = await storage.get([
+      'member',
+      'enabled',
+      'ticket',
+      'lastSync',
+    ])
+    if (msg.op === 'present') return { paired: !!(ticket && member && enabled) }
+    if (msg.op === 'glance' && member && member === msg.member && enabled && ticket) {
+      const allowances = Object.fromEntries(
+        Object.entries(msg.allowances || {})
+          .filter(([k, n]) => /^site:[a-z0-9.-]{1,180}$/i.test(k) && Number.isFinite(n) && n >= 0)
+          .slice(0, 400),
+      )
+      await chrome.storage.session.set({
+        glance: {
+          member,
+          until: Date.now() + 150000,
+          end: Number(msg.end) || 0,
+          allowances,
+        },
+      })
+      return { ok: true }
+    }
+    if (msg.op === 'capture' && member && member === msg.member && ticket) {
+      const key = 'capture-' + from.tab.id,
+        clip = (await chrome.storage.session.get(key))[key]
+      if (clip?.nonce !== msg.nonce || clip?.until < Date.now() || clip?.member !== member)
+        return { ok: false }
+      await chrome.storage.session.remove(key)
+      return clip
+    }
+    if (msg.op === 'sync') {
+      if (member && member !== msg.member) return { state: 'other' }
+      return {
+        state: ticket ? (enabled ? 'ready' : 'paused') : 'unpaired',
+        direct: true,
+        lastSync,
+      }
+    }
+    const { login } = await chrome.storage.session.get('login')
+    if (
+      !login ||
+      login.until < Date.now() ||
+      login.tab !== from.tab.id ||
+      login.nonce !== msg.nonce
+    )
+      return { ok: false }
+    if (msg.op === 'login') return { device: login.device, member: member || '' }
+    if (
+      msg.op !== 'finish' ||
+      msg.device !== login.device ||
+      !msg.member ||
+      typeof msg.member !== 'string' ||
+      (member && member !== msg.member) ||
+      !/^[a-zA-Z0-9_-]{43}$/.test(msg.ticket || '')
+    )
+      return { ok: false }
+    await chrome.storage.session.remove(['login', 'sample'])
+    // Never attribute pre-login, unpaired activity to the next person using the browser.
+    if (!member) {
+      const { days } = await storage.get('days')
+      if (days) await storage.set({ unassigned: days })
+      await storage.remove('days')
+    }
+    await storage.set({
+      member: msg.member,
+      device: login.device,
+      ticket: msg.ticket,
+      uploaded: {},
+      lastSync: 0,
+    })
+    await start()
+    return { ok: true }
+  }).then(reply, () => reply({ ok: false }))
+  return true
+})
+// A user gesture is required. No text, titles or page URLs are included in usage reports.
+const commands = {
+  Card: 'Make an Academy flashcard',
+  Project: 'Create a project task',
+  Event: 'Schedule in Daily',
+  Music: 'Import audio in Music',
+  Cinema: 'Import video in Cinema',
+}
+if (chrome.contextMenus) {
+  chrome.runtime.onInstalled.addListener(() => {
+    chrome.contextMenus.removeAll(() => {
+      for (const [id, title] of Object.entries(commands))
+        chrome.contextMenus.create({
+          id,
+          title,
+          contexts: ['page', 'link', 'selection', 'audio', 'video'],
+          documentUrlPatterns: ['http://*/*', 'https://*/*'],
+        })
+    })
+  })
+  chrome.contextMenus.onClicked.addListener((info, tab) =>
+    serial(async () => {
+      if (!tab || tab.incognito || !Object.hasOwn(commands, info.menuItemId)) return
+      const { member, ticket } = await storage.get(['member', 'ticket'])
+      if (!member || !ticket) {
+        await signIn()
+        return
+      }
+      const url = new URL(info.linkUrl || info.srcUrl || info.pageUrl)
+      if (
+        !['https:', 'http:'].includes(url.protocol) ||
+        url.username ||
+        url.password ||
+        url.origin === trusted
+      )
+        return
+      const nonce = crypto.randomUUID(),
+        dest = await chrome.tabs.create({ url: 'about:blank' })
+      await chrome.storage.session.set({
+        ['capture-' + dest.id]: {
+          member,
+          nonce,
+          until: Date.now() + 120000,
+          kind: info.menuItemId,
+          url: url.href.slice(0, 4096),
+          title: (tab.title || url.hostname).slice(0, 100),
+          text: (info.selectionText || '').slice(0, 3000),
+        },
+      })
+      await chrome.tabs.update(dest.id, {
+        url: trusted + '/?clip=' + nonce,
+      })
+    }),
+  )
+  chrome.tabs.onRemoved.addListener((id) => chrome.storage.session.remove('capture-' + id))
+}

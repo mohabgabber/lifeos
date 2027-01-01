@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:orientation="horizontal" android:background="@drawable/daily_summary_panel" android:padding="6dp">
+  <TextView android:id="@+id/daily_action" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textColor="#FFFFFF" android:textSize="16sp" android:textStyle="bold" android:text="Today"/>
+  <TextView android:id="@+id/daily_water" android:layout_width="76dp" android:layout_height="match_parent" android:gravity="center" android:textColor="#99F1D2" android:background="@drawable/daily_summary_button" android:layout_marginStart="5dp" android:text="+ Water"/>
+  <TextView android:id="@+id/daily_next" android:layout_width="48dp" android:layout_height="match_parent" android:gravity="center" android:textSize="26sp" android:textColor="#99F1D2" android:contentDescription="Change Daily shortcut" android:text="›"/>
+</LinearLayout>

@@ -1,0 +1,1009 @@
+openapi: 3.0.3
+info:
+  title: LifeOS Finance and household API
+  version: 1.4.0
+  description: Session access is rechecked on every operation. See API.md for conditional fields, visibility, upload limits and release compatibility.
+servers:
+  - url: /api
+security:
+  - cookie: []
+  - bearer: []
+paths:
+  /health:
+    get:
+      operationId: "getHealth"
+      security: []
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /status:
+    get:
+      operationId: "getStatus"
+      security: []
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /release:
+    get:
+      operationId: "getRelease"
+      security: []
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /app.apk:
+    get:
+      operationId: "getAppApk"
+      security: []
+      responses: {"200":{"description":"Success","content":{"application/vnd.android.package-archive":{"schema":{"type":"string","format":"binary"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /login:
+    post:
+      operationId: "postLogin"
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /setup:
+    post:
+      operationId: "postSetup"
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /join:
+    post:
+      operationId: "postJoin"
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /logout:
+    post:
+      operationId: "postLogout"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /link:
+    post:
+      operationId: checkPrivateLink
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"type":"object","required":["mode","token"],"properties":{"mode":{"enum":["join","verify-email"]},"token":{"type":"string"}}}}}}
+      responses: {"200":{"description":"Valid private link"},"default":{"$ref":"#/components/responses/Failure"}}
+  /profile:
+    post:
+      operationId: "postProfile"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /invites:
+    post:
+      operationId: "postInvites"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Credentials"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /invites/{id}:
+    delete:
+      operationId: "deleteInvitesId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /members/{id}:
+    delete:
+      operationId: "deleteMembersId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /members/{id}/reset:
+    post:
+      operationId: "postMembersIdReset"
+      description: "Reauthenticated owner sets a new password for an active member. Supply the owner factor if enabled."
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"allOf":[{"$ref":"#/components/schemas/Credentials"},{"type":"object","required":["currentPassword","password","confirmation"]}]}}}}
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /state:
+    get:
+      operationId: "getState"
+      parameters: [{"in":"query","name":"scope","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/State"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /records:
+    post:
+      operationId: "postRecords"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Record"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /records/{id}:
+    put:
+      operationId: "putRecordsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Record"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    delete:
+      operationId: "deleteRecordsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /rates:
+    post:
+      operationId: "postRates"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /export:
+    get:
+      operationId: "getExport"
+      parameters: [{"in":"query","name":"from","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"to","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"category","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"text/csv":{"schema":{"type":"string","format":"binary"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /import:
+    post:
+      operationId: "postImport"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"multipart/form-data":{"schema":{"$ref":"#/components/schemas/Upload"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /documents:
+    post:
+      operationId: "postDocuments"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"multipart/form-data":{"schema":{"$ref":"#/components/schemas/Upload"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /documents/{id}:
+    get:
+      operationId: "getDocumentsId"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/octet-stream":{"schema":{"type":"string","format":"binary"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    delete:
+      operationId: "deleteDocumentsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /documents/{id}/replace:
+    post:
+      operationId: "postDocumentsIdReplace"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"multipart/form-data":{"schema":{"$ref":"#/components/schemas/Upload"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /documents/{id}/review:
+    put:
+      operationId: "putDocumentsIdReview"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/preferences:
+    get:
+      operationId: "getV1Preferences"
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    put:
+      operationId: "putV1Preferences"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/household:
+    get:
+      operationId: "getV1Household"
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/household/members/{id}:
+    put:
+      operationId: "putV1HouseholdMembersId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/household/transfer:
+    post:
+      operationId: "postV1HouseholdTransfer"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/profile:
+    get:
+      operationId: "getV1Profile"
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/profile/avatar:
+    get:
+      operationId: "getV1ProfileAvatar"
+      responses: {"200":{"description":"Success","content":{"image/jpeg":{"schema":{"type":"string","format":"binary"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    post:
+      operationId: "postV1ProfileAvatar"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/profileInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/profile/email/start:
+    post:
+      operationId: "postV1ProfileEmailStart"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/profileInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/profile/email/confirm:
+    post:
+      operationId: "postV1ProfileEmailConfirm"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/profileInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/profile/email/cancel:
+    post:
+      operationId: "postV1ProfileEmailCancel"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/profileInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security:
+    get:
+      operationId: "getV1Security"
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/lock:
+    post:
+      operationId: "postV1SecurityLock"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/unlock:
+    post:
+      operationId: "postV1SecurityUnlock"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/pin:
+    post:
+      operationId: "postV1SecurityPin"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/revoke:
+    post:
+      operationId: "postV1SecurityRevoke"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/totp/start:
+    post:
+      operationId: "postV1SecurityTotpStart"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/totp/confirm:
+    post:
+      operationId: "postV1SecurityTotpConfirm"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/totp/disable:
+    post:
+      operationId: "postV1SecurityTotpDisable"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/securityInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys:
+    get:
+      operationId: "getV1SecurityPasskeys"
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys/register/start:
+    post:
+      operationId: "postV1SecurityPasskeysRegisterStart"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/passkeyInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys/register/finish:
+    post:
+      operationId: "postV1SecurityPasskeysRegisterFinish"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/passkeyInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys/remove:
+    post:
+      operationId: "postV1SecurityPasskeysRemove"
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/passkeyInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys/login/start:
+    post:
+      operationId: "postV1SecurityPasskeysLoginStart"
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/passkeyInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys/login/finish:
+    post:
+      operationId: "postV1SecurityPasskeysLoginFinish"
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/passkeyInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/security/passkeys/login/factor:
+    post:
+      operationId: "postV1SecurityPasskeysLoginFactor"
+      security: []
+      parameters: [{"$ref":"#/components/parameters/Write"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/passkeyInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments:
+    get:
+      operationId: "getV1FinanceInstruments"
+      parameters: [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"venue","required":false,"schema":{"type":"string"}},{"in":"query","name":"kind","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}},{"in":"query","name":"cursor","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Instruments"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/quote:
+    get:
+      operationId: "getV1FinanceInstrumentsIdQuote"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/coverage:
+    get:
+      operationId: "getV1FinanceInstrumentsIdCoverage"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}},{"in":"query","name":"basis","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/history:
+    get:
+      operationId: "getV1FinanceInstrumentsIdHistory"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}},{"in":"query","name":"from","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"to","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"interval","required":false,"schema":{"type":"string"}},{"in":"query","name":"basis","required":false,"schema":{"type":"string"}},{"in":"query","name":"currency","required":false,"schema":{"type":"string"}},{"in":"query","name":"cursor","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/History"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/import:
+    post:
+      operationId: "postV1FinanceInstrumentsIdImport"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/barImport"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/identity:
+    get:
+      operationId: "getV1FinanceInstrumentsIdIdentity"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    post:
+      operationId: "postV1FinanceInstrumentsIdIdentity"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/listingSchedule"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/backfills:
+    get:
+      operationId: "getV1FinanceInstrumentsIdBackfills"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    post:
+      operationId: "postV1FinanceInstrumentsIdBackfills"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/backfillRange"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/instruments/{id}/backfills/{job}:
+    post:
+      operationId: "postV1FinanceInstrumentsIdBackfillsJob"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}},{"in":"path","name":"job","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/backfillControl"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/valuation:
+    get:
+      operationId: "getV1FinanceValuation"
+      parameters: [{"in":"query","name":"as_of","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}},{"in":"query","name":"mode","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Valuation"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/watchlists:
+    get:
+      operationId: "getV1FinanceWatchlists"
+      parameters: [{"in":"query","name":"q","required":false,"schema":{"type":"string"}},{"in":"query","name":"venue","required":false,"schema":{"type":"string"}},{"in":"query","name":"kind","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}},{"in":"query","name":"cursor","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Instruments"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/watchlists/{id}:
+    put:
+      operationId: "putV1FinanceWatchlistsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    delete:
+      operationId: "deleteV1FinanceWatchlistsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/transactions:
+    get:
+      operationId: "getV1FinanceTransactions"
+      parameters: [{"in":"query","name":"from","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"to","required":false,"schema":{"type":"string","format":"date"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}},{"in":"query","name":"accountId","required":false,"schema":{"type":"string"}},{"in":"query","name":"kind","required":false,"schema":{"type":"string"}},{"in":"query","name":"cursor","required":false,"schema":{"type":"string"}},{"in":"query","name":"limit","required":false,"schema":{"type":"integer","minimum":1,"maximum":200}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Journal"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    post:
+      operationId: "postV1FinanceTransactions"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/journalInput"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/transactions/{id}/reverse:
+    post:
+      operationId: "postV1FinanceTransactionsIdReverse"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Empty"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/certificates/{id}:
+    get:
+      operationId: "getV1FinanceCertificatesId"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/certificates:
+    post:
+      operationId: "postV1FinanceCertificates"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/CertificateTerms"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/certificates/{id}/redeem:
+    post:
+      operationId: "postV1FinanceCertificatesIdRedeem"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/certificateAction"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/certificates/{id}/renewal:
+    post:
+      operationId: "postV1FinanceCertificatesIdRenewal"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/certificateAction"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/certificates/{id}/resume:
+    post:
+      operationId: "postV1FinanceCertificatesIdResume"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/certificateAction"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/positions/{id}:
+    get:
+      operationId: "getV1FinancePositionsId"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/positions:
+    post:
+      operationId: "postV1FinancePositions"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EquityOpening"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/positions/{id}/events:
+    post:
+      operationId: "postV1FinancePositionsIdEvents"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/EquityOrder"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/performance:
+    get:
+      operationId: "getV1FinancePerformance"
+      parameters: [{"in":"query","name":"from","required":true,"schema":{"type":"string","format":"date"}},{"in":"query","name":"to","required":true,"schema":{"type":"string","format":"date"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}},{"in":"query","name":"accountId","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/alerts:
+    get:
+      operationId: "getV1FinanceAlerts"
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/alerts/{id}:
+    put:
+      operationId: "putV1FinanceAlertsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Alert"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    delete:
+      operationId: "deleteV1FinanceAlertsId"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/holdings/{id}/prices:
+    get:
+      operationId: "getV1FinanceHoldingsIdPrices"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+    post:
+      operationId: "postV1FinanceHoldingsIdPrices"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"$ref":"#/components/parameters/RequestKey"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Price"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/schedules/{id}/calendar:
+    get:
+      operationId: "getV1FinanceSchedulesIdCalendar"
+      parameters: [{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"$ref":"#/components/schemas/Calendar"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/schedules/{id}/next:
+    put:
+      operationId: "putV1FinanceSchedulesIdNext"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/ScheduleChange"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/accounts/{id}/archive:
+    put:
+      operationId: "putV1FinanceAccountsIdArchive"
+      parameters: [{"$ref":"#/components/parameters/Write"},{"in":"path","name":"id","required":true,"schema":{"type":"string"}}]
+      requestBody: {"required":true,"content":{"application/json":{"schema":{"$ref":"#/components/schemas/Archive"}}}}
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+  /v1/finance/plans:
+    post:
+      operationId: savePrivatePlan
+      parameters:
+        - {name: X-LifeOS-Device, in: header, required: true, schema: {type: string}}
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string, maxLength: 256}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PrivatePlan'}
+      responses:
+        '200': {description: Saved or previously accepted under this key}
+        '409': {description: Record, currency, session or operation has changed}
+        default: {$ref: '#/components/responses/Failure'}
+  /v1/finance/plans/status:
+    post:
+      operationId: checkPrivatePlanSave
+      parameters:
+        - {name: X-LifeOS-Device, in: header, required: true, schema: {type: string}}
+        - {name: Idempotency-Key, in: header, required: true, schema: {type: string, maxLength: 256}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/PrivatePlan'}
+      responses:
+        '200':
+          description: Read-only receipt lookup
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, enum: [posted, unposted, different]}
+        default: {$ref: '#/components/responses/Failure'}
+  /v1/finance/budgets:
+    get:
+      operationId: "getV1FinanceBudgets"
+      parameters: [{"in":"query","name":"month","required":false,"schema":{"type":"string"}},{"in":"query","name":"scope","required":false,"schema":{"type":"string"}}]
+      responses: {"200":{"description":"Success","content":{"application/json":{"schema":{"type":"object"}}}},"default":{"$ref":"#/components/responses/Failure"}}
+components:
+  securitySchemes:
+    cookie: {type: apiKey, in: cookie, name: ledger}
+    bearer: {type: http, scheme: bearer}
+  parameters:
+    Write: {in: header, name: X-Ledger, required: true, schema: {type: string, enum: ['1']}}
+    RequestKey: {in: header, name: Idempotency-Key, required: true, schema: {type: string, minLength: 1, maxLength: 256}}
+  responses:
+    Failure:
+      description: Access denied, invalid request, version conflict or unavailable service
+      content:
+        application/json:
+          schema: {type: object, properties: {error: {type: string}}}
+  schemas:
+    PrivatePlan:
+      description: Send the record ID and original version together for updates. Use the same operation key and payload for retries and status checks.
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required: [kind, name, amount, visibility, currency]
+          properties:
+            kind: {type: string, enum: [budget]}
+            id: {type: string, maxLength: 128}
+            version: {type: integer, minimum: 1}
+            visibility: {type: string, enum: [private]}
+            currency: {type: string}
+            name: {type: string}
+            amount: {type: string}
+            note: {type: string}
+            category: {type: string}
+            rollover: {type: string, enum: [none, surplus, balance]}
+            startMonth: {type: string}
+            threshold: {type: integer, minimum: 1, maximum: 100}
+        - type: object
+          additionalProperties: false
+          required: [kind, name, amount, visibility, currency]
+          properties:
+            kind: {type: string, enum: [goal]}
+            id: {type: string, maxLength: 128}
+            version: {type: integer, minimum: 1}
+            visibility: {type: string, enum: [private]}
+            currency: {type: string}
+            name: {type: string}
+            amount: {type: string}
+            note: {type: string}
+            saved: {type: string}
+            endDate: {type: string}
+        - type: object
+          additionalProperties: false
+          required: [kind, name, amount, visibility, currency, subtype]
+          properties:
+            kind: {type: string, enum: [account]}
+            id: {type: string, maxLength: 128}
+            version: {type: integer, minimum: 1}
+            visibility: {type: string, enum: [private]}
+            currency: {type: string}
+            name: {type: string}
+            amount: {type: string}
+            note: {type: string}
+            subtype: {type: string, enum: [bank, cash, wallet, savings, asset, liability]}
+            provider: {type: string, maxLength: 120}
+            rail: {type: string, maxLength: 100}
+            creditLimit: {type: string}
+            displayOrder: {type: integer, minimum: 0, maximum: 999999}
+            date: {type: string}
+        - type: object
+          additionalProperties: false
+          required: [kind, name, amount, visibility, currency, id, version, accountId, accountVersion, nextDate, date, action]
+          properties:
+            kind: {type: string, enum: [recurring]}
+            id: {type: string, maxLength: 128}
+            version: {type: integer, minimum: 1}
+            visibility: {type: string, enum: [private]}
+            currency: {type: string}
+            name: {type: string}
+            amount: {type: string}
+            accountId: {type: string, maxLength: 128}
+            accountVersion: {type: integer, minimum: 1}
+            nextDate: {type: string, format: date}
+            date: {type: string, format: date}
+            action: {type: string, enum: [amount, skip, reset, future, resetFuture]}
+    Decimal:
+      type: "string"
+      pattern: "^-?[0-9]+(\\.[0-9]+)?$"
+      example: "125.50"
+    Record:
+      type: "object"
+      required: ["kind","name"]
+      properties:
+        id: {"type":"string"}
+        owner: {"type":"string"}
+        version: {"type":"integer"}
+        kind: {"type":"string"}
+        name: {"type":"string"}
+        visibility: {"type":"string"}
+        memberId: {"type":"string"}
+        note: {"type":"string"}
+        currency: {"type":"string"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+        date: {"type":"string","format":"date"}
+        endDate: {"type":"string","format":"date"}
+        subtype: {"type":"string"}
+        category: {"type":"string"}
+        shop: {"type":"string"}
+        rail: {"type":"string"}
+        accountId: {"type":"string"}
+        toId: {"type":"string"}
+        toAmount: {"$ref":"#/components/schemas/Decimal"}
+        documentId: {"type":"string"}
+        quantity: {"$ref":"#/components/schemas/Decimal"}
+        weight: {"$ref":"#/components/schemas/Decimal"}
+        weightUnit: {"type":"string"}
+        metalBasis: {"type":"string"}
+        metalPriceType: {"type":"string"}
+        referencePrice: {"$ref":"#/components/schemas/Decimal"}
+        spotPrice: {"$ref":"#/components/schemas/Decimal"}
+        quoteDate: {"type":"string","format":"date"}
+        acquisitionFees: {"$ref":"#/components/schemas/Decimal"}
+        workmanship: {"$ref":"#/components/schemas/Decimal"}
+        resaleDeduction: {"$ref":"#/components/schemas/Decimal"}
+        price: {"$ref":"#/components/schemas/Decimal"}
+        purity: {"type":"string"}
+        ticker: {"type":"string"}
+        market: {"type":"string"}
+        cost: {"$ref":"#/components/schemas/Decimal"}
+        rate: {"$ref":"#/components/schemas/Decimal"}
+        basis: {"type":"string"}
+        frequency: {"type":"string"}
+        paused: {"type":"boolean"}
+        blocked: {"type":"boolean"}
+        saved: {"$ref":"#/components/schemas/Decimal"}
+        provider: {"type":"string"}
+        displayOrder: {"type":"integer"}
+        archived: {"type":"boolean"}
+        hasHistory: {"type":"boolean"}
+        creditLimit: {"$ref":"#/components/schemas/Decimal"}
+        journalKind: {"type":"string"}
+        subcategory: {"type":"string"}
+        tags: {"type":"array","items":{"type":"string"}}
+        rollover: {"type":"string"}
+        startMonth: {"type":"string"}
+        threshold: {"type":"integer"}
+        nextDate: {"type":"string"}
+        lastDate: {"type":"string"}
+        sourceId: {"type":"string"}
+        recurringOrigin: {"type":"boolean"}
+        exceptionDate: {"type":"string"}
+        exceptionAmount: {"$ref":"#/components/schemas/Decimal"}
+        exceptions: {"type":"array","items":{"$ref":"#/components/schemas/OccurrenceChange"}}
+        futureDate: {"type":"string"}
+        futureAmount: {"$ref":"#/components/schemas/Decimal"}
+        timeZone: {"type":"string"}
+        reminderDays: {"type":"integer"}
+        reminderEnabled: {"type":"boolean"}
+    OccurrenceChange:
+      type: "object"
+      properties:
+        date: {"type":"string","format":"date"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+    ScheduleChange:
+      type: "object"
+      required: ["version","date","action"]
+      properties:
+        version: {"type":"integer"}
+        date: {"type":"string","format":"date"}
+        action: {"type":"string"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+    ScheduledDay:
+      type: "object"
+      properties:
+        date: {"type":"string","format":"date"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+        exception: {"type":"boolean"}
+        skipped: {"type":"boolean"}
+    journalSplit:
+      type: "object"
+      properties:
+        category: {"type":"string"}
+        subcategory: {"type":"string"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+    journalInput:
+      type: "object"
+      required: ["kind","name","date","accountId","amount"]
+      properties:
+        kind: {"type":"string"}
+        name: {"type":"string"}
+        accountId: {"type":"string"}
+        toId: {"type":"string"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+        toAmount: {"$ref":"#/components/schemas/Decimal"}
+        currency: {"type":"string"}
+        fee: {"$ref":"#/components/schemas/Decimal"}
+        date: {"type":"string","format":"date"}
+        note: {"type":"string"}
+        category: {"type":"string"}
+        shop: {"type":"string"}
+        rail: {"type":"string"}
+        documentId: {"type":"string"}
+        visibility: {"type":"string"}
+        memberId: {"type":"string"}
+        direction: {"type":"string"}
+        subcategory: {"type":"string"}
+        tags: {"type":"array","items":{"type":"string"}}
+        splits: {"type":"array","items":{"$ref":"#/components/schemas/journalSplit"}}
+    historyPoint:
+      type: "object"
+      properties:
+        date: {"type":"string","format":"date"}
+        at: {"type":"string","format":"date-time"}
+        close: {"$ref":"#/components/schemas/Decimal"}
+        open: {"$ref":"#/components/schemas/Decimal"}
+        high: {"$ref":"#/components/schemas/Decimal"}
+        low: {"$ref":"#/components/schemas/Decimal"}
+        volume: {"type":"string"}
+        sellPrice: {"$ref":"#/components/schemas/Decimal"}
+        source: {"type":"string"}
+        revision: {"type":"integer"}
+        partial: {"type":"boolean"}
+        nativeClose: {"$ref":"#/components/schemas/Decimal"}
+        fxRate: {"$ref":"#/components/schemas/Decimal"}
+        fxSource: {"type":"string"}
+        fxDate: {"type":"string","format":"date"}
+        fxVersion: {"type":"integer"}
+    listing:
+      type: "object"
+      properties:
+        archiveAllowed: {"type":"boolean"}
+        sessionState: {"type":"string"}
+        sessionOpen: {"type":"string"}
+        sessionClose: {"type":"string"}
+        id: {"type":"string"}
+        ticker: {"type":"string"}
+        venue: {"type":"string"}
+        kind: {"type":"string"}
+        name: {"type":"string"}
+        currency: {"type":"string"}
+        unit: {"type":"string"}
+        zone: {"type":"string"}
+        isin: {"type":"string"}
+        watched: {"type":"boolean"}
+        status: {"type":"string"}
+        price: {"$ref":"#/components/schemas/Decimal"}
+        sellPrice: {"$ref":"#/components/schemas/Decimal"}
+        asOf: {"type":"string","format":"date-time"}
+        sessionDate: {"type":"string","format":"date"}
+        source: {"type":"string"}
+        changePct: {"$ref":"#/components/schemas/Decimal"}
+    barImport:
+      type: "object"
+      properties:
+        csv: {"type":"string"}
+        source: {"type":"string"}
+        basis: {"type":"string"}
+        preview: {"type":"boolean"}
+    certificateAction:
+      type: "object"
+      required: ["version"]
+      properties:
+        version: {"type":"integer"}
+        interest: {"$ref":"#/components/schemas/Decimal"}
+        penalty: {"$ref":"#/components/schemas/Decimal"}
+        renew: {"type":"boolean"}
+    CertificateTerms:
+      type: "object"
+      required: ["name","fundingId","amount","date","endDate","rate","basis","frequency","dayCount"]
+      properties:
+        name: {"type":"string"}
+        issuer: {"type":"string"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+        currency: {"type":"string"}
+        fundingId: {"type":"string"}
+        accountId: {"type":"string"}
+        date: {"type":"string","format":"date"}
+        endDate: {"type":"string","format":"date"}
+        rate: {"$ref":"#/components/schemas/Decimal"}
+        basis: {"type":"string"}
+        frequency: {"type":"string"}
+        dayCount: {"type":"string"}
+        steps: {"type":"array","items":{"$ref":"#/components/schemas/CertificateStep"}}
+        reinvest: {"type":"boolean"}
+        renew: {"type":"boolean"}
+        note: {"type":"string"}
+        documentId: {"type":"string"}
+        visibility: {"type":"string"}
+        memberId: {"type":"string"}
+    CertificateStep:
+      type: "object"
+      properties:
+        date: {"type":"string","format":"date"}
+        rate: {"$ref":"#/components/schemas/Decimal"}
+    EquityOpening:
+      type: "object"
+      required: ["name","market","ticker","accountId","date","quantity","price"]
+      properties:
+        name: {"type":"string"}
+        market: {"type":"string"}
+        ticker: {"type":"string"}
+        accountId: {"type":"string"}
+        date: {"type":"string","format":"date"}
+        quantity: {"$ref":"#/components/schemas/Decimal"}
+        price: {"$ref":"#/components/schemas/Decimal"}
+        commission: {"$ref":"#/components/schemas/Decimal"}
+        visibility: {"type":"string"}
+        memberId: {"type":"string"}
+        note: {"type":"string"}
+    EquityOrder:
+      type: "object"
+      required: ["kind","date","version"]
+      properties:
+        kind: {"type":"string"}
+        date: {"type":"string","format":"date"}
+        quantity: {"$ref":"#/components/schemas/Decimal"}
+        price: {"$ref":"#/components/schemas/Decimal"}
+        commission: {"$ref":"#/components/schemas/Decimal"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+        numerator: {"oneOf":[{"type":"integer","minimum":1},{"type":"string","pattern":"^[0-9]+$"}]}
+        denominator: {"oneOf":[{"type":"integer","minimum":1},{"type":"string","pattern":"^[0-9]+$"}]}
+        note: {"type":"string"}
+        version: {"type":"integer"}
+    listingSchedule:
+      type: "object"
+      properties:
+        securityId: {"type":"string"}
+        version: {"type":"integer"}
+        name: {"type":"string"}
+        source: {"type":"string"}
+        reason: {"type":"string"}
+        periods: {"type":"array","items":{"$ref":"#/components/schemas/listingPeriod"}}
+    listingPeriod:
+      type: "object"
+      properties:
+        ticker: {"type":"string"}
+        from: {"type":"string","format":"date"}
+        until: {"type":"string","format":"date"}
+    backfillRange:
+      type: "object"
+      required: ["from","to"]
+      properties:
+        from: {"type":"string","format":"date"}
+        to: {"type":"string","format":"date"}
+        basis: {"type":"string"}
+    backfillControl:
+      type: "object"
+      required: ["version","action"]
+      properties:
+        version: {"type":"integer"}
+        action: {"type":"string"}
+    passkeyInput:
+      type: "object"
+      properties:
+        id: {"type":"string"}
+        requestId: {"type":"string"}
+        name: {"type":"string"}
+        currentPassword: {"type":"string"}
+        code: {"type":"string"}
+        credential: {}
+    profileInput:
+      type: "object"
+      properties:
+        email: {"type":"string"}
+        token: {"type":"string"}
+        currentPassword: {"type":"string"}
+        code: {"type":"string"}
+        image: {"type":"string"}
+        remove: {"type":"boolean"}
+    securityInput:
+      type: "object"
+      properties:
+        id: {"type":"string"}
+        currentPassword: {"type":"string"}
+        pin: {"type":"string"}
+        confirmation: {"type":"string"}
+        code: {"type":"string"}
+    State:
+      type: "object"
+      properties:
+        records: {"type":"array","items":{"$ref":"#/components/schemas/Record"}}
+        netWorth: {"$ref":"#/components/schemas/Decimal"}
+    Archive:
+      type: "object"
+      required: ["version","archived"]
+      properties:
+        version: {"type":"integer"}
+        archived: {"type":"boolean"}
+    Alert:
+      type: "object"
+      required: ["direction","threshold","enabled"]
+      properties:
+        direction: {"type":"string"}
+        threshold: {"$ref":"#/components/schemas/Decimal"}
+        enabled: {"type":"boolean"}
+    Price:
+      type: "object"
+      properties:
+        reason: {"type":"string"}
+        price: {"$ref":"#/components/schemas/Decimal"}
+        effectiveAt: {"type":"string","format":"date-time"}
+        expiresAt: {"type":"string","format":"date-time"}
+    Credentials:
+      type: "object"
+      properties:
+        name: {"type":"string"}
+        email: {"type":"string"}
+        password: {"type":"string"}
+        household: {"type":"string"}
+        currency: {"type":"string"}
+        setupKey: {"type":"string"}
+        token: {"type":"string"}
+        currentPassword: {"type":"string"}
+        code: {"type":"string"}
+        confirmation: {"type":"string"}
+        locale: {"type":"string"}
+        timeZone: {"type":"string"}
+        role: {"type":"string"}
+    History:
+      type: "object"
+      properties:
+        instrument: {"$ref":"#/components/schemas/listing"}
+        items: {"type":"array","items":{"$ref":"#/components/schemas/historyPoint"}}
+        nextCursor: {"type":"string"}
+        missingFxDates: {"type":"array","items":{"type":"string"}}
+    Instruments:
+      type: "object"
+      properties:
+        items: {"type":"array","items":{"$ref":"#/components/schemas/listing"}}
+        nextCursor: {"type":"string"}
+    Calendar:
+      type: "object"
+      properties:
+        version: {"type":"integer"}
+        items: {"type":"array","items":{"$ref":"#/components/schemas/ScheduledDay"}}
+    Valuation:
+      type: "object"
+      properties:
+        netWorth: {"$ref":"#/components/schemas/Decimal"}
+        currency: {"type":"string"}
+        partial: {"type":"boolean"}
+        excluded: {"type":"array","items":{"type":"string"}}
+        asOf: {"type":"string","format":"date-time"}
+    Entry:
+      type: "object"
+      properties:
+        kind: {"type":"string"}
+        name: {"type":"string"}
+        accountId: {"type":"string"}
+        toId: {"type":"string"}
+        amount: {"$ref":"#/components/schemas/Decimal"}
+        toAmount: {"$ref":"#/components/schemas/Decimal"}
+        currency: {"type":"string"}
+        fee: {"$ref":"#/components/schemas/Decimal"}
+        date: {"type":"string","format":"date"}
+        note: {"type":"string"}
+        category: {"type":"string"}
+        shop: {"type":"string"}
+        rail: {"type":"string"}
+        documentId: {"type":"string"}
+        visibility: {"type":"string"}
+        memberId: {"type":"string"}
+        direction: {"type":"string"}
+        subcategory: {"type":"string"}
+        tags: {"type":"array","items":{"type":"string"}}
+        splits: {"type":"array","items":{"$ref":"#/components/schemas/journalSplit"}}
+        id: {"type":"string"}
+        reversedBy: {"type":"string"}
+        reversalOf: {"type":"string"}
+        canReverse: {"type":"boolean"}
+    Journal:
+      type: "object"
+      properties:
+        transactions: {"type":"array","items":{"$ref":"#/components/schemas/Entry"}}
+        nextCursor: {"type":"string"}
+    Upload:
+      type: "object"
+      required: ["file"]
+      properties:
+        file: {"type":"string","format":"binary"}
+        scan: {"type":"string"}
+        rotate: {type: string}
+        straighten: {type: string}
+        crop: {type: string, description: JSON crop rectangle in percentages}
+        scanKey: {type: string, minLength: 16, maxLength: 128, description: Retry key for new scans on POST /documents only}
+        scanDevice: {type: string, description: Required with scanKey and bound to the current session}
+        accountId: {"type":"string"}
+        confirm: {"type":"string"}
+        revision: {"type":"string"}
+        sha256: {"type":"string"}
+        confirmShared: {"type":"string"}
+    Empty:
+      type: "object"
+      properties: {}

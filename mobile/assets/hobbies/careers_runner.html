@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob: https://cdn.jsdelivr.net/pyodide/v0.29.3/full/; worker-src blob:; connect-src https://cdn.jsdelivr.net/pyodide/v0.29.3/full/; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Work Lab Python</title>
+<style>
+body{margin:auto;padding:0 16px 60px;max-width:980px;background:#0a1320;color:#e7f0fa;font:15px/1.55 system-ui,sans-serif;color-scheme:dark}
+header{background:#0a1320f8;position:sticky;top:0;padding:16px 0;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button{border:1px solid #305064;background:#132636;color:#e4f5fc;font:inherit;cursor:pointer;border-radius:10px;padding:8px 15px}
+button:disabled{opacity:.45}#run{background:#6de7c8;color:#08221e;font-weight:bold}strong{color:#70e0c3;margin-right:16px}
+article{padding:18px;border-radius:14px;margin-bottom:18px;border:1px solid #253849;background:#101d2c}
+pre,textarea{font:14px/1.6 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:#81dfcb}
+textarea{width:100%;box-sizing:border-box;border:1px solid #243849;border-radius:8px;background:#07131e;color:#e4f2ff;margin-top:16px;resize:vertical;padding:10px}
+p{white-space:pre-line;overflow-wrap:anywhere}img{max-width:100%;display:block;border-radius:9px}small{color:#acbfd1}.err{color:#ffa791}
+</style></head><body>
+<header><button id="run">Run all</button><button id="stop">Restart</button><small id="status" role="status">Ready</small></header>
+<small>Python runs inside this device. First use downloads the runtime and modules. Only run trusted cells. Edits here last for this session. Save changes in the notebook editor.</small>
+<main></main>
+<script>
+const decode=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)))
+const data=JSON.parse(decode('__PAYLOAD__'))
+data.series=data.series.map(row=>Object.fromEntries(data.columns.map((name,i)=>[name,row[i]])))
+const source=URL.createObjectURL(new Blob([decode('__WORKER__')],{type:'text/javascript'}))
+const statusBox=document.querySelector('#status'),run=document.querySelector('#run'),stop=document.querySelector('#stop')
+const jobs=[]
+let worker,seq=0,timer
+function reset(text){
+ clearTimeout(timer);worker?.terminate();worker=null;seq=0;finish(text)
+}
+function finish(text){
+ statusBox.textContent=text;run.disabled=false;stop.textContent='Restart'
+ for(const j of jobs)j.button.disabled=j.input.disabled=false
+}
+function execute(ids){
+ if(run.disabled)return
+ if(!worker){
+  try{worker=new Worker(source)}catch{reset('Python is unavailable. Try the browser notebook.');return}
+  worker.onerror=()=>reset('Python could not start. Check your connection and restart.')
+ }
+ run.disabled=true;stop.textContent='Interrupt'
+ for(const j of jobs)j.button.disabled=j.input.disabled=true
+ const next=()=>{
+  clearTimeout(timer)
+  if(!ids.length){finish('Finished');return}
+  const job=jobs[ids.shift()],id=++seq
+  job.out.replaceChildren()
+  statusBox.textContent='Running cell '+job.n+'…'
+  job.label.textContent='In ['+id+']'
+  timer=setTimeout(()=>reset('Stopped after 90 seconds. Check the network or simplify the cell.'),90000)
+  worker.onmessage=e=>{
+    const response=e.data
+    if(response?.id!==id)return
+    clearTimeout(timer)
+    const output=document.createElement('pre')
+    output.textContent=String(response.output||'').slice(0,48000)
+    if(response.error){output.className='err';output.textContent+=String(response.error).slice(-6000)}
+    job.out.append(output)
+    if(Array.isArray(response.images))for(const data of response.images.slice(0,4)){
+      if(typeof data!=='string'||data.length>2800000||!/^[A-Za-z0-9+/=]+$/.test(data))continue
+      const img=document.createElement('img');img.alt='Python chart';img.src='data:image/png;base64,'+data;job.out.append(img)
+    }
+    if(response.error)finish('Check cell '+job.n)
+    else next()
+  }
+  worker.postMessage({id,series:data.series,code:(id===1||job===jobs[0]?data.params+'\n':'')+job.input.value})
+ }
+ next()
+}
+for(const cell of data.cells){
+ const content=Array.isArray(cell.source)?cell.source.join(''):String(cell.source||'')
+ const root=document.querySelector('main')
+ if(cell.cell_type==='markdown'){const p=document.createElement('p');p.textContent=content;root.append(p);continue}
+ const article=document.createElement('article'),input=document.createElement('textarea'),button=document.createElement('button'),label=document.createElement('strong'),out=document.createElement('div')
+ const index=jobs.length
+ label.textContent='In [ ]';input.value=content;input.rows=Math.min(16,Math.max(3,content.split('\n').length+1))
+ input.setAttribute('aria-label','Cell '+(index+1))
+ button.textContent='Run';button.onclick=()=>execute([index])
+ input.onkeydown=e=>{if(e.shiftKey&&e.key==='Enter'){e.preventDefault();execute([index])}}
+ jobs.push({n:index+1,label,input,out,button})
+ article.append(label,button,input,out);root.append(article)
+}
+run.onclick=()=>execute(jobs.map((_,i)=>i))
+stop.onclick=()=>reset('Kernel restarted')
+addEventListener('pagehide',()=>{worker?.terminate();URL.revokeObjectURL(source)})
+</script></body></html>

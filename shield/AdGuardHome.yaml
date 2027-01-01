@@ -1,0 +1,62 @@
+http:
+  address: 127.0.0.1:3000
+users: []
+dns:
+  bind_hosts: [127.0.0.1]
+  port: 5353
+  anonymize_client_ip: true
+  upstream_dns:
+    - https://cloudflare-dns.com/dns-query
+  upstream_timeout: 2s
+  bootstrap_dns: [1.1.1.1, 1.0.0.1]
+  allowed_clients: [127.0.0.0/8]
+  enable_dnssec: true
+  cache_size: 8388608
+  cache_enabled: true
+  ratelimit: 0
+  use_private_ptr_resolvers: false
+  edns_client_subnet:
+    enabled: false
+clients:
+  persistent:
+    - name: Family
+      ids: [127.0.0.2]
+      upstreams: [https://family.cloudflare-dns.com/dns-query]
+      use_global_settings: false
+      filtering_enabled: true
+      safe_search:
+        enabled: true
+        google: true
+        bing: true
+        youtube: true
+        duckduckgo: true
+      ignore_querylog: true
+      ignore_statistics: true
+    - name: AdGuard
+      ids: [127.0.0.3]
+      upstreams: [https://unfiltered.adguard-dns.com/dns-query]
+      use_global_settings: true
+      ignore_querylog: true
+      ignore_statistics: true
+    - name: Cloudflare
+      ids: [127.0.0.4]
+      upstreams: [https://cloudflare-dns.com/dns-query]
+      use_global_settings: true
+      ignore_querylog: true
+      ignore_statistics: true
+querylog:
+  enabled: false
+  file_enabled: false
+statistics:
+  enabled: false
+log:
+  enabled: false
+filtering:
+  filtering_enabled: true
+  protection_enabled: true
+  filters_update_interval: 0
+  blocking_mode: nxdomain
+filters: []
+user_rules:
+  - "||blocked.lifeos.invalid^"
+schema_version: 29
