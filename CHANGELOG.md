@@ -1,12 +1,10 @@
 # LifeOS changes
 
-## 2.8.0 · Unreleased preview
-
-Work in progress. Inclusion here does not establish platform verification or publication.
+## 2.8.0
 
 - Introduce Core and Full self-hosting options with installation checks, a private owner key, deployment diagnostics and database recovery tooling.
 - Separate Stable and Beta updates by installation and server. Manual package exports continue to use Stable.
-- Prepare reusable public build checks and an opt-in release pipeline with protected Ansible deployment.
+- Add automated build checks and an opt-in release pipeline with protected Ansible deployment.
 - Route the floating timer to Daily and retire the standalone Mind, Markets, Forecasts and Research screens. Keep tools in the correct workspace and refresh the Projects icon.
 - Revise Daily spacing, timeline and floating timer behavior, and expand Journal writing tools.
 - Include the LifeOS Noncommercial Public Source License 1.0, the copyright notice and version-specific source links in shared builds.

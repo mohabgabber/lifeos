@@ -2,7 +2,7 @@
 
 Start with a [working HTTPS server](../deployment/README.md). Native applications share the Flutter project in this directory. The browser companion has a separate Manifest V3 package.
 
-**Preview availability.** This checkout does not promise a published installer. If your operator has staged signed releases, sign in to that server's portal for downloads. The first owner can use a local development build to enroll the household.
+Sign in to your server’s portal to download the installers your operator provides. To build the clients yourself or set up the first household, follow the steps below.
 
 ## Build preparation
 
