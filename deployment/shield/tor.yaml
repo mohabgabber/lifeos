@@ -6,7 +6,7 @@ services:
   shield-tor:
     build:
       context: ../..
-      dockerfile: shield/Tor.Dockerfile
+      dockerfile: deployment/shield/Tor.Dockerfile
     restart: unless-stopped
     network_mode: service:shield
     cap_drop: [ALL]

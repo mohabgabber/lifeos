@@ -9,7 +9,7 @@ import { webcrypto } from 'node:crypto'
 
 const android = fileURLToPath(
   new URL(
-    '../app/android/app/src/main/java/co/gabber/expenseledger/LocalArchive.java',
+    '../android/app/src/main/java/co/gabber/expenseledger/LocalArchive.java',
     import.meta.url,
   ),
 )

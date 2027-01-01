@@ -10,5 +10,5 @@ FROM debian:bookworm-slim
 RUN apt-get update && apt-get install -y --no-install-recommends ca-certificates wireguard-tools iproute2 nftables && rm -rf /var/lib/apt/lists/*
 COPY --from=build /gateway /usr/local/bin/gateway
 COPY --from=build /ShieldLink.exe /opt/ShieldLink.exe
-COPY shield/start.sh shield/gateway.nft /opt/
+COPY deployment/shield/start.sh deployment/shield/gateway.nft /opt/
 ENTRYPOINT ["/bin/sh","/opt/start.sh"]

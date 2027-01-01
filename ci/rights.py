@@ -11,7 +11,7 @@ from urllib.request import url2pathname
 
 ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app"
-DOCS = ROOT / "docs"
+LEGAL = ROOT / "ci" / "legal"
 
 
 def text(p):
@@ -107,8 +107,8 @@ def asset_files():
         "app/assets/**/*", "app/windows/*LICENSE*", "app/windows/runner/resources/*",
         "app/android/app/src/main/res/**/*", "backend/internal/atlas/*", "backend/internal/foods/*.gz",
         "backend/campaigns/*.json", "backend/contracts/**/*.lifeos-*", "backend/contracts/**/*.json", "backend/careers_data/*.json",
-        "tools/careers-data/*.parquet", "tools/careers-data/manifest.json", "web/*",
-        "backend/extension/daily/*", "workers/diary/*LICENSE*", "docs/badges/*.svg",
+        "backend/tools/careers-data/*.parquet", "backend/tools/careers-data/manifest.json", "web/*",
+        "backend/extension/daily/*", "backend/workers/diary/*LICENSE*",
     )
     for p in sorted({p for pattern in patterns for p in ROOT.glob(pattern) if p.is_file()}):
         if p.parent == APP / "assets" and p.suffix == ".go":
@@ -151,12 +151,12 @@ def main():
     records, notices = inventory()
     output = ["LifeOS | Third-party attribution texts", "",
               "Each listed component retains its own terms. See THIRD_PARTY.md for asset attribution",
-              "and docs/third-party-inventory.json for versions, scope, links and lockfile checksums.",
+              "and ci/legal/third-party-inventory.json for versions, scope, links and lockfile checksums.",
               "This list includes development tools and dependencies targeting other platforms.", "",
               text(ROOT / "THIRD_PARTY.md"), ""]
     for name in ("backend/internal/atlas/LICENSE", "app/assets/hobbies/flags-LICENSE.txt",
-                 "tools/careers-data/NOTICE.md", "app/windows/WireGuard-LICENSE.txt",
-                 "workers/diary/Whisper-LICENSE"):
+                 "backend/tools/careers-data/NOTICE.md", "app/windows/WireGuard-LICENSE.txt",
+                 "backend/workers/diary/Whisper-LICENSE"):
         output.extend(["=" * 80, name, "", text(ROOT / name), ""])
     for mark, (body, titles) in notices.items():
         output.extend(["=" * 80, *titles, "SHA-256 " + mark, "", body, ""])
@@ -164,7 +164,7 @@ def main():
         ("third-party-inventory.json", json.dumps(records, ensure_ascii=False, indent=2) + "\n"),
         ("third-party-notices.txt", "\n".join(output)),
     ):
-        path = DOCS / name
+        path = LEGAL / name
         if args.check:
             if normalized(path) != content.encode():
                 raise SystemExit(f"{name} differs from the resolved inventory")

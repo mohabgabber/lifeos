@@ -12,7 +12,7 @@ Run commands from the repository root unless a step changes directories. The [Go
 
 ## Project icons
 
-The vector source lives in `tools/app-icons.mjs`. Use Node with `@resvg/resvg-js` 2.6.2. Set `ONLY_ICON=projects` and run `node tools/app-icons.mjs sizes.png` to update the Projects tile and inspect the preview. Leave the preview file out of source control.
+The vector source lives in `app/tool/app-icons.mjs`. Use Node with `@resvg/resvg-js` 2.6.2. Set `ONLY_ICON=projects` and run `node app/tool/app-icons.mjs sizes.png` to update the Projects tile and inspect the preview. Leave the preview file out of source control.
 
 ## Prepare a change
 

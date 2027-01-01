@@ -21,21 +21,21 @@ build command. Run the audio check on a compatible machine.
 
 ```sh
 set -eu
-python3 -B workers/diary/test_worker.py
+python3 -B backend/workers/diary/test_worker.py
 export DIARY_MODEL=${DIARY_MODEL:-base}
 image="lifeos-diary-stt:$DIARY_MODEL-1"
-docker build --build-arg MODEL="$DIARY_MODEL" -t "$image" workers/diary
+docker build --build-arg MODEL="$DIARY_MODEL" -t "$image" backend/workers/diary
 docker run --name diary-qa -d --network none --init --read-only --cap-drop ALL \
   --security-opt no-new-privileges --cpus 2 --memory 1400m --memory-swap 1400m \
   --pids-limit 24 --ulimit core=0 "$image"
 trap 'docker rm -f diary-qa >/dev/null' EXIT
 # Use a synthetic mono PCM16 WAV at 16 kHz, e.g. a spoken "hello".
-docker exec -i diary-qa python -B -c "$(cat workers/diary/smoke.py)" hello < hello.wav
+docker exec -i diary-qa python -B -c "$(cat backend/workers/diary/smoke.py)" hello < hello.wav
 ```
 
 ## Connect
 
-For managed installations, use [the operator guide](../../deployment/README.md#full-and-individual-workers).
+For managed installations, use [the operator guide](../../../deployment/README.md#full-and-individual-workers).
 A Full installation includes transcription. To add only this worker to an
 existing Core installation, run `python3 deployment/lifeos.py update --enable transcription`.
 Use a synthetic test recording to check the result.

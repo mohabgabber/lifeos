@@ -26,7 +26,7 @@ const series = lines.map(([date, ...fields], i) => {
   });
   return record;
 });
-const output = new URL("../backend/careers_data/", import.meta.url);
+const output = new URL("../careers_data/", import.meta.url);
 mkdirSync(output, { recursive: true });
 const data = JSON.stringify(series) + "\n";
 writeFileSync(new URL("ecb.json", output), data);

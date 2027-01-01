@@ -9,7 +9,7 @@ import javax.crypto.spec.GCMParameterSpec;
 import javax.crypto.spec.PBEKeySpec;
 import javax.crypto.spec.SecretKeySpec;
 
-/** LOSV1 envelope checked by tools/verify-local-archive.mjs. No staged plaintext files. */
+/** LOSV1 envelope checked by app/tool/verify-local-archive.mjs. No staged plaintext files. */
 public final class LocalArchive {
     private LocalArchive() {}
     private static final byte[] MAGIC = { 'L', 'O', 'S', 'V', '1' };

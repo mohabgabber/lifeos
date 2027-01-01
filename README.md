@@ -69,7 +69,7 @@ Use matching versions of the server and clients. Keep Stable as the default. Bet
 | Go API and database | [Backend feature map](backend/README.md) · [SQL](backend/sql/) · [API reference](docs/API.md) |
 | Windows and Android | [Flutter app](app/) |
 | Browser | [Sign-in and downloads](web/) · [Daily extension](backend/extension/daily/) |
-| Hosting | [Deployment](deployment/) · [Optional workers](workers/) |
+| Hosting | [Deployment](deployment/) · [Optional workers](backend/workers/) |
 
 ## Help improve LifeOS
 

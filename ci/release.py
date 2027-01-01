@@ -124,7 +124,7 @@ def assemble(folder, info, prepared):
     for name in (installer_name(info), "LifeOS-Browser.zip"):
         shutil.copyfile(prepared / name, folder / name)
     for name in ("third-party-notices.txt", "third-party-inventory.json"):
-        shutil.copyfile(ROOT / "docs" / name, folder / name)
+        shutil.copyfile(ROOT / "ci" / "legal" / name, folder / name)
     installer = folder / installer_name(info)
     with zipfile.ZipFile(folder / "LifeOS-Browser.zip") as archive:
         require(sorted(archive.namelist()) == sorted(["manifest.json", "daily.js", "lifeos.png", "picker.js", "picker.html"])

@@ -15,7 +15,7 @@ For structured content, use [the example](../backend/contracts/course/example/co
 Build the archive from the repository root.
 
 ~~~sh
-go run tools/pack-course.go backend/contracts/course/example example.lifeos-course
+go run backend/tools/pack-course.go backend/contracts/course/example example.lifeos-course
 ~~~
 
 The tool writes a ZIP with a [versioned manifest](../backend/contracts/course/manifest.schema.json) and SHA-256 checksums. A [ready-to-import example](../backend/contracts/course/example.lifeos-course) is included. Maximums are 192 MiB per course archive, 256 MiB expanded, 4096 attachments (128 MiB each), a 512 KiB manifest, 12000 cards and 12 MiB of course JSON. Individual non-package media can be up to 2 GiB subject to available space. The server validates entries, references and question keys again at approval. A preview remains private to the uploader. An unchanged hash is a duplicate. Use a higher revision with the same package ID for an update and keep lesson, question and card IDs stable. History and notes stay attached to the course. Deletion removes all revisions.

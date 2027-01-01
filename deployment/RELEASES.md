@@ -22,7 +22,7 @@ Build from a clean checkout. Run local checks, verify distribution rights and pr
 
 ## Verify and install downloads
 
-Download every client asset from the same release into an empty directory, including `third-party-notices.txt` and `third-party-inventory.json`. Exclude GitHub's auto-generated source archives. Use an independently trusted checkout with the correct public key and supply the complete 40-character source revision. The public workflow also places the notices alongside LifeOS.exe in Windows setup, inside the Android APK under `assets/flutter_assets/assets/legal/`, and in `/usr/share/doc/lifeos/` in the server image. For an independent Android release, copy `docs/third-party-notices.txt` into `app/assets/legal/` before packaging.
+Download every client asset from the same release into an empty directory, including `third-party-notices.txt` and `third-party-inventory.json`. Exclude GitHub's auto-generated source archives. Use an independently trusted checkout with the correct public key and supply the complete 40-character source revision. The public workflow also places the notices alongside LifeOS.exe in Windows setup, inside the Android APK under `assets/flutter_assets/assets/legal/`, and in `/usr/share/doc/lifeos/` in the server image. For an independent Android release, copy `ci/legal/third-party-notices.txt` into `app/assets/legal/` before packaging.
 
 ```sh
 python3 -B ci/release.py verify v2.8.0 COMMIT --folder /private/path/dist

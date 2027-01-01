@@ -12,7 +12,7 @@ Reminders are optional. Only the selected sign-in session can claim the latest t
 
 ## Sound and practice
 
-Play mix starts audio explicitly. White, brown and pink noise, rain, ocean and piano are original synthesized loops. They are bundled for offline use after the first unlock. Run `node tools/mind-audio.mjs` with ffmpeg installed to regenerate both copies. An optional local file stays on the device. Web decoding is limited to 48 MiB per local clip. Saved mixes contain the levels and timing only. A zero sleep timer loops until stopped. Android stops on an audio interruption or headphone disconnect. Background playback requires the system to keep the session alive. Leaving Mind or locking it stops playback.
+Play mix starts audio explicitly. White, brown and pink noise, rain, ocean and piano are original synthesized loops. They are bundled for offline use after the first unlock. Run `node app/tool/mind-audio.mjs` with ffmpeg installed to regenerate both copies. An optional local file stays on the device. Web decoding is limited to 48 MiB per local clip. Saved mixes contain the levels and timing only. A zero sleep timer loops until stopped. Android stops on an audio interruption or headphone disconnect. Background playback requires the system to keep the session alive. Leaving Mind or locking it stops playback.
 
 Guided practice uses timed text prompts. Breathing modes support motion reduction and optional haptics on supported devices. Switching sections ends an unfinished meditation. Check-ins show daily averages of mood, stress and optional sleep in local time.
 

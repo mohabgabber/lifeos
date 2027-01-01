@@ -29,7 +29,7 @@ cd app
 flutter test --no-pub tool/preview.dart
 ```
 
-This writes three PNG files into `docs/`. The renderer uses the Flutter SDK's Roboto fonts and installed Windows fonts where available. If it cannot locate the SDK, set `FLUTTER_ROOT` to your SDK folder or pass `--dart-define=LIFEOS_PREVIEW_FONT=/path/to/font.ttf` to supply a fallback font. The phone view uses an Android layout in the Flutter test environment.
+This writes three PNG files into `app/build/preview/`. The renderer uses the Flutter SDK's Roboto fonts and installed Windows fonts where available. If it cannot locate the SDK, set `FLUTTER_ROOT` to your SDK folder or pass `--dart-define=LIFEOS_PREVIEW_FONT=/path/to/font.ttf` to supply a fallback font. The phone view uses an Android layout in the Flutter test environment.
 
 For a separate set of screenshots at 140% text scale, append `--dart-define=LIFEOS_PREVIEW_LARGE_TEXT=true`. These go to `app/build/large-text/` so the published images stay unchanged.
 

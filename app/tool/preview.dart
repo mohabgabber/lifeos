@@ -234,7 +234,7 @@ void main() {
             final data = await image.toByteData(format: ui.ImageByteFormat.png);
             final file = large
                 ? File('build/large-text/$screen.png')
-                : File('../docs/$screen.png');
+                : File('build/preview/$screen.png');
             await file.parent.create(recursive: true);
             await file.writeAsBytes(
               data!.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),

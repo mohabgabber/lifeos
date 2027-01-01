@@ -22,7 +22,7 @@ If a transfer stops, select the same file to resume. The Windows and Android cli
 
 ## Processing service
 
-Build `workers/toolbox/Dockerfile` in that directory as `lifeos-toolbox:1`. Use the isolated network and existing private runtime environment on the household Docker host. The host-specific provisioning script expects the existing internal control network and a working Transmission configuration. It installs a private worker and adds `LIFEOS_TOOLBOX_WORKER` and `LIFEOS_TOOLBOX_KEY` to the server's runtime environment for the next release. Never expose the service through the public proxy.
+Build `backend/workers/toolbox/Dockerfile` in that directory as `lifeos-toolbox:1`. Use the isolated network and existing private runtime environment on the household Docker host. The host-specific provisioning script expects the existing internal control network and a working Transmission configuration. It installs a private worker and adds `LIFEOS_TOOLBOX_WORKER` and `LIFEOS_TOOLBOX_KEY` to the server's runtime environment for the next release. Never expose the service through the public proxy.
 
 The service authenticates a binary packet describing one typed step with generated filenames. No client path or command line is executed. The parser subprocess receives a fresh scratch directory on tmpfs, no service key, no network sockets and resource limits. The container has no host filesystem mounts, runs with a read-only root and no Linux capabilities, and processes one request at a time. Use a disposable, network-disabled instance and run `check.py` inside it for synthetic smoke checks. The checks do not access household content.
 
@@ -30,7 +30,7 @@ The service authenticates a binary packet describing one typed step with generat
 
 On Android, open Files and expand **Local files**. On Windows, use the workshop for local checksums. Pick a document or ZIP, then calculate its SHA-256 checksum, protect a copy or open a protected .los file. Choose a local storage location if you want the files to stay entirely on your device. A cloud-backed file provider may transfer them. Opening produces a readable copy. A protected copy exposes its filename. Keep your passphrase separately. It cannot be recovered.
 
-The phone accepts files up to 10 MiB, including the 49 bytes added when protecting a copy. Existing archives from the retired web client use the same passphrase and file format. From the repository root, run `node tools/verify-local-archive.mjs` with the project JDK on PATH. The compatibility check uses synthetic data to exercise the Web Crypto fixture and the Android `LocalArchive.java` implementation.
+The phone accepts files up to 10 MiB, including the 49 bytes added when protecting a copy. Existing archives from the retired web client use the same passphrase and file format. From the repository root, run `node app/tool/verify-local-archive.mjs` with the project JDK on PATH. The compatibility check uses synthetic data to exercise the Web Crypto fixture and the Android `LocalArchive.java` implementation.
 
 ## Visual PDF redaction
 
@@ -40,10 +40,10 @@ The sheet setting retains the original full-sheet coordinates. The visible setti
 
 ## LifeOS 2.2.0 worker rollout
 
-Use the **same source revision as the API**, including `workers/toolbox/process.py`. No extra dependencies or host permissions are required. Existing installations must keep their current secrets, isolated network and previous worker tag. The initial provisioner assumes image tag 1 and rewrites environment files. Skip it during upgrades.
+Use the **same source revision as the API**, including `backend/workers/toolbox/process.py`. No extra dependencies or host permissions are required. Existing installations must keep their current secrets, isolated network and previous worker tag. The initial provisioner assumes image tag 1 and rewrites environment files. Skip it during upgrades.
 
-1. Build from `workers/toolbox` with an immutable release tag such as `lifeos-toolbox:2.2.0`.
-2. Run the worker under its normal sandbox constraints, with a disposable 64-hex-character key and Docker networking disabled. Feed `workers/toolbox/check.py` to Python inside that container. The script uses loopback. Do not point this suite at the production worker.
+1. Build from `backend/workers/toolbox` with an immutable release tag such as `lifeos-toolbox:2.2.0`.
+2. Run the worker under its normal sandbox constraints, with a disposable 64-hex-character key and Docker networking disabled. Feed `backend/workers/toolbox/check.py` to Python inside that container. The script uses loopback. Do not point this suite at the production worker.
 3. After the suite passes, retain a deployment override selecting the exact verified image. Pass it **after** the production base compose file on every recreate in the existing `lifeos-tools` project. Preserve all other overrides. Leave the port private. Check the resulting image ID and verify that an unauthenticated POST to the internal /step endpoint returns 403 before enabling the new API.
 4. Revert the API and worker override to their previous versions together for rollback. Keep pending originals. Jobs using newer tools can be retried once a compatible worker returns.
 

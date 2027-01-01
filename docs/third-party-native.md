@@ -9,7 +9,7 @@ Run from the repository root after preparing the installer. Include each fetched
 ```powershell
 $base = "app/build/windows/x64"
 $deps = "$env:LOCALAPPDATA/LifeOS-Build"
-py -B tools/rights_native.py --revision (git rev-parse HEAD) --windows "$base/runner/Release" --nuget "$base/packages" --nuget "$base/plugins/webview_flutter_windows/packages" --extra "$deps/wireguard-amd64-1.1.1.msi" --extra "$deps/MicrosoftEdgeWebView2RuntimeInstallerX64.exe" --extra $installer --output "$env:TEMP/lifeos-windows-review"
+py -B ci/rights_native.py --revision (git rev-parse HEAD) --windows "$base/runner/Release" --nuget "$base/packages" --nuget "$base/plugins/webview_flutter_windows/packages" --extra "$deps/wireguard-amd64-1.1.1.msi" --extra "$deps/MicrosoftEdgeWebView2RuntimeInstallerX64.exe" --extra $installer --output "$env:TEMP/lifeos-windows-review"
 ```
 
 Inspect every DLL, EXE and MSI hash and retained notice in the report. Compare against installer inputs and an extracted setup. Check Microsoft redistributable grants for the actual toolchain, [WebView2](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution) and DLLs. Separate build-only NuGet headers from redistributed libraries. Collect native PDFium, graphics, codec, ONNX Runtime and speech dependency notices independently.
@@ -21,7 +21,7 @@ For libmpv the report records embedded build markers. [mpv describes its GPL and
 Run on the build machine before deleting Gradle caches. Supply the full release APK and its matching Android Gradle Plugin dependency report. If the signed APK is produced elsewhere, retain the unsigned hash and compare the signed package contents, including ABI splits, separately.
 
 ```sh
-python3 -B tools/rights_native.py --revision "$(git rev-parse HEAD)" \
+python3 -B ci/rights_native.py --revision "$(git rev-parse HEAD)" \
   --apk app/build/app/outputs/flutter-apk/app-release.apk \
   --metadata app/build/app/intermediates/metadata_library_dependencies_report/release/collectReleaseDependencies/dependencies.pb \
   --output "$RUNNER_TEMP/lifeos-android-review"

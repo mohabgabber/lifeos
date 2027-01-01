@@ -6,7 +6,7 @@ services:
       CINEMA_WORKER_KEY: ${CINEMA_WORKER_KEY:?set a separate random worker key}
     networks: [encoding]
   encoder:
-    build: ./workers/cinema
+    build: ./backend/workers/cinema
     environment:
       CINEMA_WORKER_KEY: ${CINEMA_WORKER_KEY:?set a separate random worker key}
     networks: [encoding]

@@ -50,7 +50,7 @@ Direct playback works without a worker. Use `deployment/compose/cinema.yaml` alo
 
 ## Optional lawful transfers
 
-Available to the assigned adult in Downloads or Add videos. The production overlay requires ops/transmission/provision.sh before connecting the app. Use a dedicated [Transmission 4 RPC service](https://github.com/transmission/transmission/blob/4.0.6/docs/rpc-spec.md) for a single authorized member. Give it a separately quota-limited `/stage` volume, independent credentials and an isolated network. Block access from peers and the downloader to private networks, metadata services and the host. Disable hooks and unneeded services. Never share a Docker socket, app credentials, database or media root. Only the Go API needs RPC access and a read-only view of this staging directory. Reject configuration changes that expose RPC publicly.
+Available to the assigned adult in Downloads or Add videos. The production overlay requires deployment/services/transmission/provision.sh before connecting the app. Use a dedicated [Transmission 4 RPC service](https://github.com/transmission/transmission/blob/4.0.6/docs/rpc-spec.md) for a single authorized member. Give it a separately quota-limited `/stage` volume, independent credentials and an isolated network. Block access from peers and the downloader to private networks, metadata services and the host. Disable hooks and unneeded services. Never share a Docker socket, app credentials, database or media root. Only the Go API needs RPC access and a read-only view of this staging directory. Reject configuration changes that expose RPC publicly.
 
 Configure these variables on the API only, all prefixed `LIFEOS_TRANSMISSION_`.
 

@@ -1,10 +1,10 @@
 #!/bin/sh
 # Usage as root on an isolated Linux test runner
-# sh shield/check-linux.sh /absolute/path/to/gateway /absolute/path/to/AdGuardHome
+# sh deployment/shield/check-linux.sh /absolute/path/to/gateway /absolute/path/to/AdGuardHome
 set -eu
 if [ "${1:-}" != "--child" ]; then
   export ORIGINAL_NET="$(readlink /proc/self/ns/net)" ORIGINAL_MNT="$(readlink /proc/self/ns/mnt)"
-  export repo="$(cd "$(dirname "$0")/.." && pwd -P)"
+  export repo="$(cd "$(dirname "$0")/../.." && pwd -P)"
   export gateway="$(realpath "$1")" agh="$(realpath "$2")"
   test -x "$gateway" && test -x "$agh"
   exec unshare --net --mount --fork --kill-child sh "$0" --child
@@ -57,7 +57,7 @@ wg genkey >/run/secrets/gateway_private
 wg genkey >/run/secrets/client
 wg pubkey </run/secrets/gateway_private >/run/gw
 wg pubkey </run/secrets/client >/run/pub
-nft -f "$repo/shield/gateway.nft"
+nft -f "$repo/deployment/shield/gateway.nft"
 ip link add wg0 type wireguard
 wg set wg0 listen-port 51820 private-key /run/secrets/gateway_private
 ip addr add 10.73.0.1/24 dev wg0
@@ -114,7 +114,7 @@ PY
 python3 /run/udp.py 127.0.0.1 5454 & workers="$!"
 # The real AdGuard Home binary uses a loopback fixture upstream, with no external route.
 mkdir /run/agh
-sed -e 's|https://cloudflare-dns.com/dns-query|127.0.0.1:5454|g' -e 's|https://unfiltered.adguard-dns.com/dns-query|127.0.0.1:5454|' "$repo/shield/AdGuardHome.yaml" >/run/agh/AdGuardHome.yaml
+sed -e 's|https://cloudflare-dns.com/dns-query|127.0.0.1:5454|g' -e 's|https://unfiltered.adguard-dns.com/dns-query|127.0.0.1:5454|' "$repo/deployment/shield/AdGuardHome.yaml" >/run/agh/AdGuardHome.yaml
 "$agh" -c /run/agh/AdGuardHome.yaml -w /run/agh --check-config
 "$agh" -c /run/agh/AdGuardHome.yaml -w /run/agh --no-check-update & dns=$!; workers="$workers $dns"
 sleep 1

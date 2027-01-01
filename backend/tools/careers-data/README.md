@@ -5,7 +5,7 @@
 ## Read the release
 
 ```sh
-uv run --python 3.12 --with duckdb==1.4.4 python tools/careers-data/warehouse.py btc-2025-04-07 --start 2025-04-07T00:00:00Z --asof 2025-04-07T00:05:00Z --columns observed available_at value volume
+uv run --python 3.12 --with duckdb==1.4.4 python backend/tools/careers-data/warehouse.py btc-2025-04-07 --start 2025-04-07T00:00:00Z --asof 2025-04-07T00:05:00Z --columns observed available_at value volume
 ```
 
 The query verifies the Parquet file, projects recognized columns and filters by dataset, start and availability before returning records. Times are UTC. Rows are ordered by availability. Maximum excerpt size is 50,000 rows. To avoid spoilers, do not expose the full warehouse in an active blind exercise. The standalone catalog is for open research. The Time machine applies separate replay boundaries.
@@ -13,7 +13,7 @@ The query verifies the Parquet file, projects recognized columns and filters by 
 ## Refresh and provenance
 
 ```sh
-uv run --python 3.12 --with duckdb==1.4.4 python tools/careers-data/snapshot.py /path/to/source-cache
+uv run --python 3.12 --with duckdb==1.4.4 python backend/tools/careers-data/snapshot.py /path/to/source-cache
 ```
 
 The acquisition script reads a caller-selected cache or downloads each missing source. The script writes the compact `catalogSnapshot.json` to the supplied source cache for independent review. Keep this file outside the repository and client bundles. GitHub ranges are pinned to a commit. The standing ECB and Treasury links can change. An unmatched hash stops a normal rebuild. The released Parquet file remains independently accessible even after a provider revision.
@@ -23,8 +23,8 @@ For a reviewed update, create a fresh input directory, check provider rights and
 ## Verification and optional infrastructure benchmark
 
 ```sh
-uv run --python 3.12 --with duckdb==1.4.4 python tools/careers-data/test_warehouse.py
-uv run --python 3.12 --with duckdb==1.4.4 --with psutil python tools/careers-data/benchmark.py
+uv run --python 3.12 --with duckdb==1.4.4 python backend/tools/careers-data/test_warehouse.py
+uv run --python 3.12 --with duckdb==1.4.4 --with psutil python backend/tools/careers-data/benchmark.py
 ```
 
 For a separate disposable QuestDB instance on loopback port 8812, configure the benchmark environment with `QDB_USER` and `QDB_PASSWORD`. Include `--with psycopg[binary]` before `python` and append `--questdb --questdb-pid PID --questdb-root PATH` after the script. Use a dedicated scratch database and the actual server process and data directory. The script creates fresh, randomly named tables and removes only those it created. No service starts during application deployment.

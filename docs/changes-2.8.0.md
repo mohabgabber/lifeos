@@ -52,11 +52,11 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 ## Third-party rights and source records
 
 - [THIRD_PARTY.md](../THIRD_PARTY.md)
-- [docs/third-party-inventory.json](../docs/third-party-inventory.json)
+- [ci/legal/third-party-inventory.json](../ci/legal/third-party-inventory.json)
 - [docs/third-party-native.md](../docs/third-party-native.md)
-- [docs/third-party-notices.txt](../docs/third-party-notices.txt)
-- [tools/rights.py](../tools/rights.py)
-- [tools/rights_native.py](../tools/rights_native.py)
+- [ci/legal/third-party-notices.txt](../ci/legal/third-party-notices.txt)
+- [ci/rights.py](../ci/rights.py)
+- [ci/rights_native.py](../ci/rights_native.py)
 
 ## Ownership, matching source and offline license access
 
@@ -86,7 +86,7 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 
 - [app/assets/icons/projects.png](../app/assets/icons/projects.png)
 - [app/lib/app_icons.dart](../app/lib/app_icons.dart)
-- [tools/app-icons.mjs](../tools/app-icons.mjs)
+- [app/tool/app-icons.mjs](../app/tool/app-icons.mjs)
 
 ## Work Lab embeds Markets and Forecasts within Quant Lab with separate PIN checks
 
@@ -117,7 +117,7 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [app/lib/diary_audio.dart](../app/lib/diary_audio.dart)
 - [app/lib/diary_references.dart](../app/lib/diary_references.dart)
 - [app/test/diary_test.dart](../app/test/diary_test.dart)
-- [workers/diary/README.md](../workers/diary/README.md)
+- [backend/workers/diary/README.md](../backend/workers/diary/README.md)
 
 ## Daily spacing, timeline layout, floating timers and focus controls
 
@@ -214,7 +214,7 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [backend/music/model/music_match.go](../backend/music/model/music_match.go)
 - [backend/music/service/music_match.go](../backend/music/service/music_match.go)
 - [backend/music/music_match.go](../backend/music/music_match.go)
-- [tools/refresh_foods.py](../tools/refresh_foods.py)
+- [backend/tools/refresh_foods.py](../backend/tools/refresh_foods.py)
 
 ## Client setup, QR scanning, navigation, theme and connectivity
 
@@ -447,12 +447,12 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [app/tool/update_probe.dart](../app/tool/update_probe.dart)
 - [app/tool/windows_index.dart](../app/tool/windows_index.dart)
 - [app/tool/windows_records_check.dart](../app/tool/windows_records_check.dart)
-- [narration/README.md](../narration/README.md)
-- [narration/install.sh](../narration/install.sh)
-- [ops/transmission/compose.yaml](../ops/transmission/compose.yaml)
-- [ops/transmission/provision.sh](../ops/transmission/provision.sh)
-- [ops/youtube/compose.yaml](../ops/youtube/compose.yaml)
-- [ops/youtube/provision.sh](../ops/youtube/provision.sh)
+- [backend/workers/narration/README.md](../backend/workers/narration/README.md)
+- [backend/workers/narration/install.sh](../backend/workers/narration/install.sh)
+- [deployment/services/transmission/compose.yaml](../deployment/services/transmission/compose.yaml)
+- [deployment/services/transmission/provision.sh](../deployment/services/transmission/provision.sh)
+- [deployment/services/youtube/compose.yaml](../deployment/services/youtube/compose.yaml)
+- [deployment/services/youtube/provision.sh](../deployment/services/youtube/provision.sh)
 - [backend/packages/package_records.go](../backend/packages/package_records.go)
 - [backend/system/model/performance.go](../backend/system/model/performance.go)
 - [backend/finance/model/position_prices.go](../backend/finance/model/position_prices.go)
@@ -464,7 +464,7 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [backend/finance/model/receipts_ocr.go](../backend/finance/model/receipts_ocr.go)
 - [backend/daily/model/schedule_calendar.go](../backend/daily/model/schedule_calendar.go)
 - [backend/shield/shield.go](../backend/shield/shield.go)
-- [shield/README.md](../shield/README.md)
+- [deployment/shield/README.md](../deployment/shield/README.md)
 - [backend/integration/shield/shield_test.go](../backend/integration/shield/shield_test.go)
 - [backend/markets/model/stock_cache.go](../backend/markets/model/stock_cache.go)
 - [backend/markets/stock_cache.go](../backend/markets/stock_cache.go)
@@ -473,8 +473,8 @@ Server code and SQL live in `backend/`, native clients in `app/`, and the sign-i
 - [backend/markets/stock_test.go](../backend/markets/stock_test.go)
 - [backend/finance/service/valuation.go](../backend/finance/service/valuation.go)
 - [backend/finance/model/valuation.go](../backend/finance/model/valuation.go)
-- [workers/toolbox/compose.yaml](../workers/toolbox/compose.yaml)
-- [workers/toolbox/provision.sh](../workers/toolbox/provision.sh)
+- [backend/workers/toolbox/compose.yaml](../backend/workers/toolbox/compose.yaml)
+- [backend/workers/toolbox/provision.sh](../backend/workers/toolbox/provision.sh)
 
 ## Retired screens, illustrations and tests
 

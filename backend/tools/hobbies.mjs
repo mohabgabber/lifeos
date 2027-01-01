@@ -1,7 +1,7 @@
 import { fieldGuide } from './hobbyCurriculum.mjs'
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-process.chdir(fileURLToPath(new URL('../', import.meta.url)))
+process.chdir(fileURLToPath(new URL('../../', import.meta.url)))
 const morse = {}
 const sequence = 'KMURESNAPTLWI.JZ=FOY,VG5/Q9H38B?427C1D60X'
 const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,?/=+-@!:;()'

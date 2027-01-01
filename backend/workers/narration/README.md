@@ -2,9 +2,9 @@
 
 ## Installation
 
-Use the [Full profile or select the narration worker](../deployment/README.md#full-and-individual-workers) for a managed installation. The standalone installer below supports older deployments.
+Use the [Full profile or select the narration worker](../../../deployment/README.md#full-and-individual-workers) for a managed installation. The standalone installer below supports older deployments.
 
-Run `bash narration/install.sh` on the Docker host while LifeOS is running. The helper finds its internal `*_private` Docker network, builds `lifeos-listen:1`, and starts an unprivileged, read-only worker with no host port. It keeps a prior worker until the new worker answers `GET /health`. Set `LIFEOS_LISTEN` on the Go service only if using a private endpoint other than `http://lifeos-listen:8091`. Never publish the renderer or point LifeOS at an untrusted endpoint. Build the image again to update the server model. This worker needs a 2 GiB limit and two logical CPUs. The server migration in [app_storage.sql](../backend/sql/app_storage.sql) adds the sealed clip and passage tables. No third-party API credentials are needed.
+Run `bash backend/workers/narration/install.sh` on the Docker host while LifeOS is running. The helper finds its internal `*_private` Docker network, builds `lifeos-listen:1`, and starts an unprivileged, read-only worker with no host port. It keeps a prior worker until the new worker answers `GET /health`. Set `LIFEOS_LISTEN` on the Go service only if using a private endpoint other than `http://lifeos-listen:8091`. Never publish the renderer or point LifeOS at an untrusted endpoint. Build the image again to update the server model. This worker needs a 2 GiB limit and two logical CPUs. The server migration in [app_storage.sql](../../sql/app_storage.sql) adds the sealed clip and passage tables. No third-party API credentials are needed.
 
 ## Downloading an offline voice
 

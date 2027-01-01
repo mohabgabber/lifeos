@@ -27,14 +27,14 @@
 !NOTICE
 !LICENSE
 !THIRD_PARTY.md
-!docs/third-party-notices.txt
-!docs/third-party-inventory.json
-!shield/Dockerfile
-!shield/Tor.Dockerfile
-!shield/start.sh
-!shield/gateway.nft
+!ci/legal/third-party-notices.txt
+!ci/legal/third-party-inventory.json
+!deployment/shield/Dockerfile
+!deployment/shield/Tor.Dockerfile
+!deployment/shield/start.sh
+!deployment/shield/gateway.nft
 
 **/.env*
 **/*.key
 **/*.p12
-shield/secrets/
+deployment/shield/secrets/

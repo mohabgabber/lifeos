@@ -125,14 +125,14 @@ class DeploymentTest(unittest.TestCase):
         # anchors the build contexts for both services.
         result = subprocess.run(
             ["docker", "compose", "-p", "lifeos-shield", "-f", "deployment/compose/shield.yaml",
-             "-f", "shield/tor.yaml", "config", "--format", "json"],
+             "-f", "deployment/shield/tor.yaml", "config", "--format", "json"],
             cwd=lifeos.ROOT, capture_output=True, text=True, check=True,
             env={**self.stack.env, "SHIELD_HOST": "gateway.example.org", "SHIELD_IMAGE_TAG": "test"})
         services = json.loads(result.stdout)["services"]
         for service, filename in (("shield", "Dockerfile"), ("shield-tor", "Tor.Dockerfile")):
             build = services[service]["build"]
             dockerfile = Path(build["context"]) / build["dockerfile"]
-            self.assertEqual(dockerfile.resolve(), lifeos.ROOT / "shield" / filename)
+            self.assertEqual(dockerfile.resolve(), lifeos.ROOT / "deployment/shield" / filename)
             self.assertTrue(dockerfile.is_file())
 
     @unittest.skipUnless(shutil.which("docker"), "Docker CLI not installed")
@@ -157,9 +157,12 @@ class DeploymentTest(unittest.TestCase):
                 self.assertEqual(set(services), {"app", "db"})
             else:
                 self.assertEqual(set(services), {"app", "db", "narration", "encoder", "diary-stt", "audio-encoder"})
-                for encoder in ("encoder", "audio-encoder"):
-                    self.assertEqual(Path(services[encoder]["build"]["context"]).resolve(),
-                                     lifeos.ROOT / "workers/cinema")
+                workers = {"encoder": "cinema", "audio-encoder": "cinema",
+                           "diary-stt": "diary", "narration": "narration"}
+                for service, directory in workers.items():
+                    context = Path(services[service]["build"]["context"]).resolve()
+                    self.assertEqual(context, lifeos.ROOT / "backend/workers" / directory)
+                    self.assertTrue((context / "Dockerfile").is_file())
                 for name, service in services.items():
                     if name == "app":
                         continue

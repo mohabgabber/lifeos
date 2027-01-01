@@ -14,8 +14,8 @@ Start with the [walkthrough](tour.md) to see how LifeOS works on Windows and And
 
 - **Planning and wellbeing** — [Daily](DAILY.md), [Health](HEALTH.md) and [Finance](FINANCE.md)
 - **Learning and practice** — [Academy](LEARNING.md), [Work Lab](../backend/careers_data/README.md), [Games](HOBBIES.md) and [Atlas](ATLAS.md)
-- **Media** — [Cinema](CINEMA.md), [Music](MUSIC.md), [Imports](YOUTUBE.md) and [Narration](../narration/README.md)
-- **Utilities** — [Shield](../shield/README.md) and [Toolbox](TOOLBOX.md)
+- **Media** — [Cinema](CINEMA.md), [Music](MUSIC.md), [Imports](YOUTUBE.md) and [Narration](../backend/workers/narration/README.md)
+- **Utilities** — [Shield](../deployment/shield/README.md) and [Toolbox](TOOLBOX.md)
 
 Some feature documents record earlier versions. The [Mind](MIND.md), [Research](RESEARCH.md) and [older update](UPDATES.md) notes are historical. The current web portal handles sign-in and downloads. Use the native clients for the workspace.
 

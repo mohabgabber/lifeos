@@ -1,7 +1,7 @@
 """Pack an Academy folder, upgrade a legacy archive or verify a .lifeos file.
 
-python tools/lifeos_package.py SOURCE OUTPUT.academy.lifeos
-python tools/lifeos_package.py --check OUTPUT.academy.lifeos
+python backend/tools/lifeos_package.py SOURCE OUTPUT.academy.lifeos
+python backend/tools/lifeos_package.py --check OUTPUT.academy.lifeos
 """
 import argparse
 import hashlib

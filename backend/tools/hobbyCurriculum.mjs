@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 
 export function fieldGuide() {
   const read = (file) =>
-    JSON.parse(readFileSync(new URL('../backend/internal/atlas/' + file, import.meta.url), 'utf8'))
+    JSON.parse(readFileSync(new URL('../internal/atlas/' + file, import.meta.url), 'utf8'))
   const { places } = read('guide.json')
   return {
     land: read('maps.json').land,

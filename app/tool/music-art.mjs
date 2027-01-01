@@ -1,4 +1,4 @@
-// Shared original sleeve designs. Run with node tools/music-art.mjs.
+// Shared original sleeve designs. Run with node app/tool/music-art.mjs.
 import { mkdirSync, writeFileSync } from 'node:fs'
 const colors = [
   ['201058', '8661fb', 'fc94b9', 'fff2ad', 'e45596'],
@@ -99,7 +99,7 @@ function sleeve([night, mid, dawn, sun, edge], index) {
     '</svg>\n',
   ].join('\n')
 }
-for (const path of ['../app/assets/music/']) {
+for (const path of ['../assets/music/']) {
   const dir = new URL(path, import.meta.url)
   mkdirSync(dir, { recursive: true })
   colors.forEach((palette, i) => writeFileSync(new URL(i + '.svg', dir), sleeve(palette, i)))
