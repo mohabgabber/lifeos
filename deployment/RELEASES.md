@@ -29,7 +29,7 @@ python3 -B deployment/ci/release.py verify v2.8.0 COMMIT --folder /private/path/
 python3 -B deployment/ci/release.py stage v2.8.0 COMMIT --folder /private/path/dist
 ```
 
-The first command verifies the Ed25519 signature of `SHA256SUMS`, checks each file and verifies both Windows signatures. The second command is for a Linux operator using the installation account. Use `--state` if the installation has a custom directory. The Ansible deployment already runs these checks.
+The first command verifies the Ed25519 signature of `SHA256SUMS`, checks each file and verifies both Windows signatures. The second command is for a Linux operator using the installation account. Use `--state` if the installation has a custom directory. The Ansible deployment already runs these checks. The production host needs outbound HTTPS access to GitHub Releases and its asset redirects. Ansible sends the verified SHA-256 values over SSH. The host downloads the files directly, checks each digest and verifies signatures again before activation.
 
 Stable files live in `releases/versions/COMMIT/stable`. The matching server revision selects the entire directory. A failed update reactivates the prior server with its previous downloads. Keep these directories when rolling back. Restore verified client files from the original release on a fresh host. The downloads are separate from the database backup. The server generates the Android incremental block index from the signed universal APK. Windows uses the signed content-defined block map inside `windows.json`. Both clients can fall back to full downloads.
 
