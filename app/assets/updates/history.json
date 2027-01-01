@@ -1660,7 +1660,7 @@
       {
         "icon": "updates",
         "title": "Release highlights",
-        "text": "Build household ExpenseLedger for Go, React and Android with private membership and Gitea releases"
+        "text": "Build LifeOS for households with private membership and Android support"
       }
     ],
     "date": "2026-12-13",
